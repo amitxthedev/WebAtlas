@@ -114,8 +114,8 @@ async function main(){
       if (exists.length) continue;
       await conn.query(
         `INSERT INTO resources (id,name,domain,url,category_id,category_label,type,pricing,pricing_detail,description,long_description,logo,preview,tags,is_new,featured,status,date_label,published_at,problems,notes,created_at,updated_at)
-         VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
-        [r.id,r.name,domain,r.url,r.category_id,r.category_label,r.type,r.pricing,r.pricing_detail || null,r.description,r.long_description || r.description,null,null,tags,r.is_new?1:0,r.featured?1:0,r.status,'2026-12-20', '2026-12-20 00:00:00', JSON.stringify([]), JSON.stringify([]), now(), now()]
+         VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
+        [r.id,r.name,domain,r.url,r.category_id,r.category_label,r.type,r.pricing,r.pricing_detail || null,r.description,r.long_description || r.description,null,null,tags,r.is_new?1:0,r.featured?1:0,r.status,'2026-12-20','2026-12-20 00:00:00',JSON.stringify([]),JSON.stringify([]),now(),now()]
       );
       added++;
       console.log('Added:', r.name);
@@ -128,3 +128,5 @@ async function main(){
 }
 
 main().catch((e)=>{ console.error(e); process.exit(1); });
+
+
