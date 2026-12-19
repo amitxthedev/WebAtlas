@@ -1,4 +1,4 @@
-{
+﻿{
     "name":  "webatlas-server",
     "version":  "1.0.0",
     "private":  true,
@@ -11,7 +11,8 @@
                     "db:seed":  "node src/db/seed.js",
                     "test":  "node --test --test-concurrency=1",
                     "db:seed:full":  "node src/db/seed-full-catalog.js",
-                    "db:reset:catalog":  "node src/db/reset-catalog.js"
+                    "db:reset:catalog":  "node src/db/reset-catalog.js",
+                    "db:add:more":  "node src/db/add-more-resources.js"
                 },
     "dependencies":  {
                          "cors":  "^2.8.5",
