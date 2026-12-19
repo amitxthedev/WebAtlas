@@ -1,0 +1,129 @@
+﻿import { pathToFileURL } from 'url';
+import { pool } from './pool.js';
+
+const statements = [
+`CREATE TABLE IF NOT EXISTS users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  google_id VARCHAR(255) UNIQUE,
+  name VARCHAR(255) NOT NULL,
+  email VARCHAR(255) NOT NULL UNIQUE,
+  avatar_url TEXT,
+  role ENUM('user','admin') NOT NULL DEFAULT 'user',
+  status ENUM('active','disabled') NOT NULL DEFAULT 'active',
+  last_login_at TIMESTAMP NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+)`,
+`CREATE TABLE IF NOT EXISTS categories (
+  id VARCHAR(100) PRIMARY KEY,
+  name VARCHAR(255) NOT NULL,
+  slug VARCHAR(255) NOT NULL UNIQUE,
+  icon VARCHAR(100),
+  visible TINYINT(1) NOT NULL DEFAULT 1,
+  sort_order INT NOT NULL DEFAULT 0,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+)`,
+`CREATE TABLE IF NOT EXISTS resources (
+  id VARCHAR(150) PRIMARY KEY,
+  name VARCHAR(255) NOT NULL,
+  domain VARCHAR(255),
+  url TEXT NOT NULL,
+  category_id VARCHAR(100),
+  category_label VARCHAR(255),
+  type VARCHAR(100) NOT NULL DEFAULT 'Website',
+  pricing VARCHAR(100) NOT NULL DEFAULT 'Free',
+  pricing_detail VARCHAR(255),
+  description TEXT,
+  long_description TEXT,
+  logo TEXT,
+  preview TEXT,
+  tags JSON,
+  is_new TINYINT(1) NOT NULL DEFAULT 0,
+  featured TINYINT(1) NOT NULL DEFAULT 0,
+  status ENUM('published','draft') NOT NULL DEFAULT 'published',
+  date_label VARCHAR(50),
+  published_at DATETIME NULL,
+  problems JSON,
+  notes JSON,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  CONSTRAINT fk_resources_category FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE SET NULL
+)`,
+`CREATE TABLE IF NOT EXISTS collections (
+  id VARCHAR(150) PRIMARY KEY,
+  title VARCHAR(255) NOT NULL,
+  description TEXT,
+  image TEXT,
+  featured TINYINT(1) NOT NULL DEFAULT 0,
+  status ENUM('published','draft') NOT NULL DEFAULT 'published',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+)`,
+`CREATE TABLE IF NOT EXISTS collection_resources (
+  collection_id VARCHAR(150) NOT NULL,
+  resource_id VARCHAR(150) NOT NULL,
+  sort_order INT NOT NULL DEFAULT 0,
+  PRIMARY KEY (collection_id, resource_id),
+  CONSTRAINT fk_cr_collection FOREIGN KEY (collection_id) REFERENCES collections(id) ON DELETE CASCADE,
+  CONSTRAINT fk_cr_resource FOREIGN KEY (resource_id) REFERENCES resources(id) ON DELETE CASCADE
+)`,
+`CREATE TABLE IF NOT EXISTS submissions (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(255) NOT NULL,
+  url TEXT NOT NULL,
+  domain VARCHAR(255),
+  category VARCHAR(255),
+  submitted_by VARCHAR(255),
+  email VARCHAR(255),
+  note TEXT,
+  status ENUM('pending','approved','rejected') NOT NULL DEFAULT 'pending',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+)`,
+`CREATE TABLE IF NOT EXISTS click_events (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  resource_id VARCHAR(150),
+  resource_name VARCHAR(255),
+  event_type VARCHAR(100) NOT NULL,
+  source_page VARCHAR(255),
+  meta JSON,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+)`,
+`CREATE TABLE IF NOT EXISTS search_events (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  query VARCHAR(500) NOT NULL,
+  results_count INT NOT NULL DEFAULT 0,
+  source_page VARCHAR(255),
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+)`,
+`CREATE TABLE IF NOT EXISTS saved_resources (
+  user_id INT NOT NULL,
+  resource_id VARCHAR(150) NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (user_id, resource_id),
+  CONSTRAINT fk_sr_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  CONSTRAINT fk_sr_resource FOREIGN KEY (resource_id) REFERENCES resources(id) ON DELETE CASCADE
+)`,
+"CREATE TABLE IF NOT EXISTS settings (\n  `key` VARCHAR(100) PRIMARY KEY,\n  value_json JSON,\n  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP\n)"
+];
+
+async function ensureColumn(table, column, definition) {
+  const [rows] = await pool.query(
+    'SELECT COUNT(*) AS c FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND COLUMN_NAME = ?',
+    [table, column]
+  );
+  if (!rows[0].c) await pool.query(`ALTER TABLE \`${table}\` ADD COLUMN \`${column}\` ${definition}`);
+}
+
+export async function initDb() {
+  for (const sql of statements) {
+    await pool.query(sql);
+  }
+  await ensureColumn('resources', 'published_at', 'DATETIME NULL');
+  await ensureColumn('resources', 'problems', 'JSON');
+  await ensureColumn('resources', 'notes', 'JSON');
+}
+
+const isMain = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
+if (isMain) {
+  initDb()
+    .then(() => { console.log('MySQL DB initialized'); process.exit(0); })
+    .catch((err) => { console.error(err); process.exit(1); });
+}

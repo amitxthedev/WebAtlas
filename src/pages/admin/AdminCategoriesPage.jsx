@@ -1,0 +1,27 @@
+﻿import { useEffect, useState } from 'react';
+import { Plus, X } from 'lucide-react';
+import { api } from '../../utils/api.js';
+
+export default function AdminCategoriesPage() {
+  const [rows, setRows] = useState([]);
+  const [open, setOpen] = useState(false);
+  const [form, setForm] = useState({ id:'', name:'', slug:'', visible:true, sort_order:0 });
+  const [mode, setMode] = useState('add');
+  const load = async () => { try { const d = await api('/api/categories'); setRows(d.items || []); } catch {} };
+  useEffect(() => { load(); }, []);
+  const openAdd = () => { setMode('add'); setForm({ id:'', name:'', slug:'', visible:true, sort_order: rows.length+1 }); setOpen(true); };
+  const openEdit = (r) => { setMode('edit'); setForm({ ...r, visible: !!r.visible }); setOpen(true); };
+  const save = async () => {
+    const payload = { ...form, id: form.id || form.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,''), slug: form.slug || form.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'') };
+    if (mode==='add') await api('/api/categories', { method:'POST', body: JSON.stringify(payload) }); else await api(`/api/categories/${form.id}`, { method:'PUT', body: JSON.stringify(payload) });
+    setOpen(false); load();
+  };
+  const del = async (id) => { if(!confirm('Delete category?')) return; await api(`/api/categories/${id}`,{method:'DELETE'}); load(); };
+  return (
+    <main className="flex-1 p-md lg:p-xl max-w-[1440px] w-full mx-auto space-y-lg">
+      <div className="flex items-center justify-end"><button type="button" onClick={openAdd} className="inline-flex items-center gap-xs bg-primary text-on-primary hover:bg-primary-hover px-md py-2 rounded-full font-label text-label-md"><Plus className="w-4 h-4" strokeWidth={1.5} /><span>Add Category</span></button></div>
+      <section className="bg-surface border border-border rounded-2xl overflow-hidden"><div className="overflow-x-auto"><table className="w-full text-left border-collapse min-w-[700px]"><thead><tr className="border-b border-border font-mono text-mono-xs text-text-secondary uppercase"><th className="py-3 px-lg font-medium">Category</th><th className="py-3 px-md font-medium">Slug</th><th className="py-3 px-md font-medium">Visibility</th><th className="py-3 px-lg font-medium text-right">Actions</th></tr></thead><tbody className="divide-y divide-border font-body text-body-sm">{rows.map((r)=>(<tr key={r.id} className="hover:bg-surface-elevated"><td className="py-3.5 px-lg font-label text-label-md text-on-surface">{r.name}</td><td className="py-3.5 px-md font-mono text-mono-xs text-text-secondary">{r.slug}</td><td className="py-3.5 px-md"><span className={`font-mono text-mono-xs px-2 py-0.5 rounded-full border ${r.visible ? 'bg-accent-surface text-on-accent-surface border-border':'bg-surface-elevated text-text-secondary border-border'}`}>{r.visible?'Visible':'Hidden'}</span></td><td className="py-3.5 px-lg text-right"><div className="inline-flex gap-xs"><button type="button" onClick={()=>openEdit(r)} className="px-3 py-1 rounded-full bg-background border border-border font-label text-label-md">Edit</button><button type="button" onClick={()=>del(r.id)} className="px-3 py-1 rounded-full bg-background border border-border font-label text-label-md text-text-secondary">Delete</button></div></td></tr>))}</tbody></table></div></section>
+      {open && <div className="fixed inset-0 z-[60] flex items-center justify-center p-md bg-black/75"><div className="w-full max-w-md bg-surface border border-border rounded-2xl p-lg space-y-md"><div className="flex items-center justify-between"><h2 className="font-display text-headline-sm text-on-surface">{mode==='add'?'Add':'Edit'} Category</h2><button type="button" onClick={()=>setOpen(false)} className="w-8 h-8 rounded-lg border border-border bg-background flex items-center justify-center text-text-secondary"><X className="w-4 h-4" strokeWidth={1.5} /></button></div><label className="block space-y-1.5"><span className="font-label text-label-md">Category Name</span><input value={form.name} onChange={(e)=>setForm(p=>({...p,name:e.target.value}))} className="w-full bg-background border border-border rounded-xl px-md py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-0 outline-none" /></label><label className="block space-y-1.5"><span className="font-label text-label-md">Slug</span><input value={form.slug} onChange={(e)=>setForm(p=>({...p,slug:e.target.value}))} className="w-full bg-background border border-border rounded-xl px-md py-2 font-mono text-mono-xs text-on-surface focus:border-primary focus:ring-0 outline-none" /></label><label className="flex items-center justify-between p-md rounded-xl bg-background border border-border"><span className="font-label text-label-md">Visible in public sidebar</span><input type="checkbox" checked={!!form.visible} onChange={(e)=>setForm(p=>({...p,visible:e.target.checked}))} className="rounded bg-surface border-border text-primary focus:ring-0" /></label><div className="flex justify-end gap-sm pt-sm"><button type="button" onClick={()=>setOpen(false)} className="px-lg py-2 rounded-full bg-surface-elevated border border-border font-label text-label-md">Cancel</button><button type="button" onClick={save} className="px-lg py-2 rounded-full bg-primary text-on-primary font-label text-label-md">Save Category</button></div></div></div>}
+    </main>
+  );
+}

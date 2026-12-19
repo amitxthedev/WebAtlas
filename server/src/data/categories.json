@@ -1,0 +1,142 @@
+[
+  {
+    "id": "ai-tools",
+    "name": "AI Tools",
+    "description": "AI assistants, image generators, and automation tools people are actively looking for.",
+    "icon": "Sparkles",
+    "color": "bg-primary/15 text-primary"
+  },
+  {
+    "id": "developer-tools",
+    "name": "Developer Tools",
+    "description": "Coding, hosting, APIs, and tools developers search for daily.",
+    "icon": "Code",
+    "color": "bg-secondary/15 text-secondary"
+  },
+  {
+    "id": "design-ui",
+    "name": "Design & UI",
+    "description": "UI kits, design systems, color, and product design resources.",
+    "icon": "PenTool",
+    "color": "bg-rose-500/15 text-rose-400"
+  },
+  {
+    "id": "no-code-builders",
+    "name": "No-Code & Builders",
+    "description": "Website/app builders and automation tools for non-developers.",
+    "icon": "Blocks",
+    "color": "bg-amber-500/15 text-amber-400"
+  },
+  {
+    "id": "productivity",
+    "name": "Productivity",
+    "description": "Planning, focus, docs, and workflow tools.",
+    "icon": "CheckCircle",
+    "color": "bg-emerald-500/15 text-emerald-400"
+  },
+  {
+    "id": "learning-courses",
+    "name": "Learning & Courses",
+    "description": "Free and practical places to learn in-demand skills.",
+    "icon": "BookOpen",
+    "color": "bg-sky-500/15 text-sky-400"
+  },
+  {
+    "id": "marketing-seo",
+    "name": "Marketing & SEO",
+    "description": "SEO, analytics, newsletters, and growth tools.",
+    "icon": "TrendingUp",
+    "color": "bg-orange-500/15 text-orange-400"
+  },
+  {
+    "id": "content-creation",
+    "name": "Content Creation",
+    "description": "Tools for creators, social content, and distribution.",
+    "icon": "Camera",
+    "color": "bg-pink-500/15 text-pink-400"
+  },
+  {
+    "id": "video-audio",
+    "name": "Video & Audio",
+    "description": "Editing, recording, music, and voice tools.",
+    "icon": "Play",
+    "color": "bg-violet-500/15 text-violet-400"
+  },
+  {
+    "id": "writing-notes",
+    "name": "Writing & Notes",
+    "description": "Writing, note-taking, docs, and knowledge tools.",
+    "icon": "FileText",
+    "color": "bg-lime-500/15 text-lime-400"
+  },
+  {
+    "id": "career-jobs",
+    "name": "Career & Jobs",
+    "description": "Job boards, portfolios, interview prep, and career growth.",
+    "icon": "Briefcase",
+    "color": "bg-cyan-500/15 text-cyan-400"
+  },
+  {
+    "id": "startup-business",
+    "name": "Startup & Business",
+    "description": "Tools for founders, operations, and business building.",
+    "icon": "Rocket",
+    "color": "bg-red-500/15 text-red-400"
+  },
+  {
+    "id": "open-source",
+    "name": "Open Source",
+    "description": "Open-source projects, repos, and communities.",
+    "icon": "Github",
+    "color": "bg-slate-500/15 text-slate-300"
+  },
+  {
+    "id": "cybersecurity-privacy",
+    "name": "Cybersecurity & Privacy",
+    "description": "Privacy, security, and safe-browsing resources.",
+    "icon": "Shield",
+    "color": "bg-teal-500/15 text-teal-400"
+  },
+  {
+    "id": "data-analytics",
+    "name": "Data & Analytics",
+    "description": "Data analysis, dashboards, and BI tools.",
+    "icon": "BarChart3",
+    "color": "bg-indigo-500/15 text-indigo-400"
+  },
+  {
+    "id": "student-resources",
+    "name": "Student Resources",
+    "description": "Study, research, scholarships, and student productivity resources.",
+    "icon": "GraduationCap",
+    "color": "bg-yellow-500/15 text-yellow-400"
+  },
+  {
+    "id": "communities-forums",
+    "name": "Communities & Forums",
+    "description": "Active communities where people ask, share, and discover.",
+    "icon": "Users",
+    "color": "bg-fuchsia-500/15 text-fuchsia-400"
+  },
+  {
+    "id": "free-assets",
+    "name": "Free Assets",
+    "description": "Free icons, fonts, images, templates, and media.",
+    "icon": "Image",
+    "color": "bg-green-500/15 text-green-400"
+  },
+  {
+    "id": "utilities-converters",
+    "name": "Utilities & Converters",
+    "description": "Handy web utilities, converters, and quick tools.",
+    "icon": "Wrench",
+    "color": "bg-stone-500/15 text-stone-300"
+  },
+  {
+    "id": "inspiration-discovery",
+    "name": "Inspiration & Discovery",
+    "description": "Places to discover cool websites, products, and ideas.",
+    "icon": "Compass",
+    "color": "bg-blue-500/15 text-blue-400"
+  }
+]

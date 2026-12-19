@@ -1,0 +1,522 @@
+[
+  {
+    "name": "ChatGPT",
+    "url": "https://chatgpt.com",
+    "category": "ai-tools",
+    "pricing": "Freemium",
+    "description": "AI assistant for writing, coding, research, and brainstorming.",
+    "tags": [
+      "ai",
+      "chat",
+      "assistant"
+    ],
+    "status": "published"
+  },
+  {
+    "name": "Claude",
+    "url": "https://claude.ai",
+    "category": "ai-tools",
+    "pricing": "Freemium",
+    "description": "AI assistant strong at writing, analysis, and coding help.",
+    "tags": [
+      "ai",
+      "chat",
+      "writing"
+    ],
+    "status": "published"
+  },
+  {
+    "name": "Perplexity",
+    "url": "https://www.perplexity.ai",
+    "category": "ai-tools",
+    "pricing": "Freemium",
+    "description": "AI answer engine with citations for research.",
+    "tags": [
+      "ai",
+      "search",
+      "research"
+    ],
+    "status": "published"
+  },
+  {
+    "name": "Gemini",
+    "url": "https://gemini.google.com",
+    "category": "ai-tools",
+    "pricing": "Freemium",
+    "description": "Google AI assistant for multimodal tasks.",
+    "tags": [
+      "ai",
+      "google",
+      "assistant"
+    ],
+    "status": "published"
+  },
+  {
+    "name": "Midjourney",
+    "url": "https://www.midjourney.com",
+    "category": "ai-tools",
+    "pricing": "Paid",
+    "description": "AI image generation for art and concepts.",
+    "tags": [
+      "ai",
+      "image",
+      "design"
+    ],
+    "status": "published"
+  },
+  {
+    "name": "Runway",
+    "url": "https://runwayml.com",
+    "category": "ai-tools",
+    "pricing": "Freemium",
+    "description": "AI video and creative media tools.",
+    "tags": [
+      "ai",
+      "video",
+      "creative"
+    ],
+    "status": "published"
+  },
+  {
+    "name": "ElevenLabs",
+    "url": "https://elevenlabs.io",
+    "category": "ai-tools",
+    "pricing": "Freemium",
+    "description": "AI voice generation and text-to-speech.",
+    "tags": [
+      "ai",
+      "voice",
+      "audio"
+    ],
+    "status": "published"
+  },
+  {
+    "name": "Hugging Face",
+    "url": "https://huggingface.co",
+    "category": "ai-tools",
+    "pricing": "Freemium",
+    "description": "Open platform for AI models, datasets, and apps.",
+    "tags": [
+      "ai",
+      "models",
+      "open-source"
+    ],
+    "status": "published"
+  },
+  {
+    "name": "Poe",
+    "url": "https://poe.com",
+    "category": "ai-tools",
+    "pricing": "Freemium",
+    "description": "Use multiple AI models in one place.",
+    "tags": [
+      "ai",
+      "chat",
+      "models"
+    ],
+    "status": "published"
+  },
+  {
+    "name": "Gamma",
+    "url": "https://gamma.app",
+    "category": "ai-tools",
+    "pricing": "Freemium",
+    "description": "AI-powered presentations, docs, and webpages.",
+    "tags": [
+      "ai",
+      "presentations",
+      "docs"
+    ],
+    "status": "published"
+  },
+  {
+    "name": "NotebookLM",
+    "url": "https://notebooklm.google.com",
+    "category": "ai-tools",
+    "pricing": "Free",
+    "description": "AI research notebook grounded in your sources.",
+    "tags": [
+      "ai",
+      "research",
+      "notes"
+    ],
+    "status": "published"
+  },
+  {
+    "name": "Canva Magic Studio",
+    "url": "https://www.canva.com/magic/",
+    "category": "ai-tools",
+    "pricing": "Freemium",
+    "description": "AI design tools inside Canva.",
+    "tags": [
+      "ai",
+      "design",
+      "canva"
+    ],
+    "status": "published"
+  },
+  {
+    "name": "Adobe Firefly",
+    "url": "https://firefly.adobe.com",
+    "category": "ai-tools",
+    "pricing": "Freemium",
+    "description": "Adobe generative AI for images and design.",
+    "tags": [
+      "ai",
+      "image",
+      "adobe"
+    ],
+    "status": "published"
+  },
+  {
+    "name": "Leonardo AI",
+    "url": "https://leonardo.ai",
+    "category": "ai-tools",
+    "pricing": "Freemium",
+    "description": "AI image generation for creators and designers.",
+    "tags": [
+      "ai",
+      "image",
+      "art"
+    ],
+    "status": "published"
+  },
+  {
+    "name": "Stable Diffusion",
+    "url": "https://stability.ai",
+    "category": "ai-tools",
+    "pricing": "Freemium",
+    "description": "Open image generation models and tools.",
+    "tags": [
+      "ai",
+      "image",
+      "open-source"
+    ],
+    "status": "published"
+  },
+  {
+    "name": "Copy.ai",
+    "url": "https://www.copy.ai",
+    "category": "ai-tools",
+    "pricing": "Freemium",
+    "description": "AI copywriting and marketing workflows.",
+    "tags": [
+      "ai",
+      "copywriting",
+      "marketing"
+    ],
+    "status": "published"
+  },
+  {
+    "name": "Jasper",
+    "url": "https://www.jasper.ai",
+    "category": "ai-tools",
+    "pricing": "Paid",
+    "description": "AI content platform for marketing teams.",
+    "tags": [
+      "ai",
+      "marketing",
+      "content"
+    ],
+    "status": "published"
+  },
+  {
+    "name": "Zapier AI",
+    "url": "https://zapier.com/ai",
+    "category": "ai-tools",
+    "pricing": "Freemium",
+    "description": "AI automation across apps and workflows.",
+    "tags": [
+      "ai",
+      "automation",
+      "workflow"
+    ],
+    "status": "published"
+  },
+  {
+    "name": "Notion AI",
+    "url": "https://www.notion.so/product/ai",
+    "category": "ai-tools",
+    "pricing": "Paid",
+    "description": "AI writing and summarization inside Notion.",
+    "tags": [
+      "ai",
+      "notes",
+      "productivity"
+    ],
+    "status": "published"
+  },
+  {
+    "name": "QuillBot",
+    "url": "https://quillbot.com",
+    "category": "ai-tools",
+    "pricing": "Freemium",
+    "description": "AI paraphrasing and writing assistant.",
+    "tags": [
+      "ai",
+      "writing",
+      "paraphrase"
+    ],
+    "status": "published"
+  },
+  {
+    "name": "GitHub",
+    "url": "https://github.com",
+    "category": "developer-tools",
+    "pricing": "Freemium",
+    "description": "Code hosting, collaboration, and open source.",
+    "tags": [
+      "code",
+      "git",
+      "open-source"
+    ],
+    "status": "published"
+  },
+  {
+    "name": "VS Code",
+    "url": "https://code.visualstudio.com",
+    "category": "developer-tools",
+    "pricing": "Free",
+    "description": "Popular code editor by Microsoft.",
+    "tags": [
+      "editor",
+      "code",
+      "microsoft"
+    ],
+    "status": "published"
+  },
+  {
+    "name": "Vercel",
+    "url": "https://vercel.com",
+    "category": "developer-tools",
+    "pricing": "Freemium",
+    "description": "Frontend deployment and hosting platform.",
+    "tags": [
+      "hosting",
+      "deploy",
+      "frontend"
+    ],
+    "status": "published"
+  },
+  {
+    "name": "Netlify",
+    "url": "https://www.netlify.com",
+    "category": "developer-tools",
+    "pricing": "Freemium",
+    "description": "Web hosting and deployment workflow.",
+    "tags": [
+      "hosting",
+      "deploy",
+      "web"
+    ],
+    "status": "published"
+  },
+  {
+    "name": "Supabase",
+    "url": "https://supabase.com",
+    "category": "developer-tools",
+    "pricing": "Freemium",
+    "description": "Open source Firebase alternative with Postgres.",
+    "tags": [
+      "backend",
+      "database",
+      "open-source"
+    ],
+    "status": "published"
+  },
+  {
+    "name": "Firebase",
+    "url": "https://firebase.google.com",
+    "category": "developer-tools",
+    "pricing": "Freemium",
+    "description": "Google app backend platform.",
+    "tags": [
+      "backend",
+      "auth",
+      "database"
+    ],
+    "status": "published"
+  },
+  {
+    "name": "Postman",
+    "url": "https://www.postman.com",
+    "category": "developer-tools",
+    "pricing": "Freemium",
+    "description": "API development and testing platform.",
+    "tags": [
+      "api",
+      "testing",
+      "dev"
+    ],
+    "status": "published"
+  },
+  {
+    "name": "Docker",
+    "url": "https://www.docker.com",
+    "category": "developer-tools",
+    "pricing": "Freemium",
+    "description": "Container platform for building and shipping apps.",
+    "tags": [
+      "containers",
+      "devops",
+      "deploy"
+    ],
+    "status": "published"
+  },
+  {
+    "name": "Render",
+    "url": "https://render.com",
+    "category": "developer-tools",
+    "pricing": "Freemium",
+    "description": "Cloud hosting for web apps, APIs, and databases.",
+    "tags": [
+      "hosting",
+      "cloud",
+      "deploy"
+    ],
+    "status": "published"
+  },
+  {
+    "name": "Railway",
+    "url": "https://railway.com",
+    "category": "developer-tools",
+    "pricing": "Freemium",
+    "description": "Simple cloud platform for deploying apps.",
+    "tags": [
+      "hosting",
+      "deploy",
+      "cloud"
+    ],
+    "status": "published"
+  },
+  {
+    "name": "Cloudflare",
+    "url": "https://www.cloudflare.com",
+    "category": "developer-tools",
+    "pricing": "Freemium",
+    "description": "CDN, security, DNS, and edge platform.",
+    "tags": [
+      "cdn",
+      "security",
+      "dns"
+    ],
+    "status": "published"
+  },
+  {
+    "name": "Sentry",
+    "url": "https://sentry.io",
+    "category": "developer-tools",
+    "pricing": "Freemium",
+    "description": "Error monitoring and performance tracking.",
+    "tags": [
+      "monitoring",
+      "errors",
+      "dev"
+    ],
+    "status": "published"
+  },
+  {
+    "name": "GitLab",
+    "url": "https://gitlab.com",
+    "category": "developer-tools",
+    "pricing": "Freemium",
+    "description": "DevOps platform for code and CI/CD.",
+    "tags": [
+      "git",
+      "ci-cd",
+      "devops"
+    ],
+    "status": "published"
+  },
+  {
+    "name": "Stack Overflow",
+    "url": "https://stackoverflow.com",
+    "category": "developer-tools",
+    "pricing": "Free",
+    "description": "Developer Q&A community.",
+    "tags": [
+      "community",
+      "q&a",
+      "code"
+    ],
+    "status": "published"
+  },
+  {
+    "name": "MDN Web Docs",
+    "url": "https://developer.mozilla.org",
+    "category": "developer-tools",
+    "pricing": "Free",
+    "description": "Authoritative web development documentation.",
+    "tags": [
+      "docs",
+      "web",
+      "learning"
+    ],
+    "status": "published"
+  },
+  {
+    "name": "DevDocs",
+    "url": "https://devdocs.io",
+    "category": "developer-tools",
+    "pricing": "Free",
+    "description": "Fast unified API documentation browser.",
+    "tags": [
+      "docs",
+      "api",
+      "reference"
+    ],
+    "status": "published"
+  },
+  {
+    "name": "CodePen",
+    "url": "https://codepen.io",
+    "category": "developer-tools",
+    "pricing": "Freemium",
+    "description": "Frontend code playground and demos.",
+    "tags": [
+      "frontend",
+      "playground",
+      "css"
+    ],
+    "status": "published"
+  },
+  {
+    "name": "JSFiddle",
+    "url": "https://jsfiddle.net",
+    "category": "developer-tools",
+    "pricing": "Free",
+    "description": "Online code editor for web snippets.",
+    "tags": [
+      "playground",
+      "js",
+      "web"
+    ],
+    "status": "published"
+  },
+  {
+    "name": "Can I use",
+    "url": "https://caniuse.com",
+    "category": "developer-tools",
+    "pricing": "Free",
+    "description": "Browser support tables for web features.",
+    "tags": [
+      "browser",
+      "css",
+      "web"
+    ],
+    "status": "published"
+  },
+  {
+    "name": "Regex101",
+    "url": "https://regex101.com",
+    "category": "developer-tools",
+    "pricing": "Free",
+    "description": "Regex tester and debugger.",
+    "tags": [
+      "regex",
+      "testing",
+      "utility"
+    ],
+    "status": "published"
+  }
+]
