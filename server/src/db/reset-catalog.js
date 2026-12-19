@@ -1,15 +1,6 @@
-import { spawnSync } from 'node:child_process';
+﻿import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import mysql from 'mysql2/promise';
-import 'dotenv/config';
-
-const pool = mysql.createPool({
-  host: process.env.MYSQL_HOST || '127.0.0.1',
-  port: Number(process.env.MYSQL_PORT || 3306),
-  user: process.env.MYSQL_USER || 'root',
-  password: process.env.MYSQL_PASSWORD || 'root',
-  database: process.env.MYSQL_DATABASE || 'webatlas',
-});
+import { pool } from './pool.js';
 
 const tables = ['collection_resources', 'saved_resources', 'click_events', 'collections', 'resources', 'categories'];
 
@@ -32,3 +23,4 @@ for (const script of ['init.js', 'seed-full-catalog.js']) {
   });
   if (result.status !== 0) process.exit(result.status || 1);
 }
+

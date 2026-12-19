@@ -1,14 +1,4 @@
-﻿import 'dotenv/config';
-import { randomUUID } from 'node:crypto';
-import mysql from 'mysql2/promise';
-
-const pool = mysql.createPool({
-  host: process.env.MYSQL_HOST || '127.0.0.1',
-  port: Number(process.env.MYSQL_PORT || 3306),
-  user: process.env.MYSQL_USER || 'root',
-  password: process.env.MYSQL_PASSWORD || 'root',
-  database: process.env.MYSQL_DATABASE || 'webatlas',
-});
+﻿import { pool } from './pool.js';
 
 const cats = [
   {id:'ai-tools',name:'AI Tools',description:'AI assistants, image generators, and automation tools people are actively looking for.',icon:'Sparkles',color:'bg-primary/15 text-primary',image:'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=80'},
@@ -593,3 +583,4 @@ async function main() {
 }
 
 main().catch((err) => { console.error(err); process.exit(1); });
+
