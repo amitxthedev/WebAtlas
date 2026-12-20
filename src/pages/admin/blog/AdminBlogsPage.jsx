@@ -11,6 +11,13 @@ const statusClass = (s) => {
 };
 const fmt = (v) => { if (!v) return 'Not published'; const d=new Date(v); return Number.isNaN(d.getTime()) ? 'Not published' : d.toLocaleString('en-US',{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'}); };
 const label = (s) => ({published:'Published',draft:'Draft',scheduled:'Scheduled'}[s] || s || 'Draft');
+const inRange = (v, range) => {
+  if (range === 'All time' || !v) return range === 'All time';
+  const d = new Date(v); if (Number.isNaN(d.getTime())) return false;
+  const days = range === 'Last 30 days' ? 30 : range === 'Last 90 days' ? 90 : null;
+  if (!days) return true;
+  return (Date.now() - d.getTime()) <= days * 86400000;
+};
 
 export default function AdminBlogsPage() {
   const [items, setItems] = useState([]);
@@ -18,7 +25,10 @@ export default function AdminBlogsPage() {
   const [q, setQ] = useState('');
   const [status, setStatus] = useState('All');
   const [cat, setCat] = useState('All');
+  const [author, setAuthor] = useState('All Authors');
+  const [dateRange, setDateRange] = useState('All time');
   const [selected, setSelected] = useState({});
+  const [busy, setBusy] = useState('');
 
   const load = async () => {
     setLoading(true);
@@ -28,21 +38,68 @@ export default function AdminBlogsPage() {
   };
   useEffect(() => { load(); }, []);
 
+  const authors = useMemo(() => ['All Authors', ...Array.from(new Set(items.map((p) => (p.author_name || '').trim()).filter(Boolean)))], [items]);
+
   const rows = useMemo(() => items.filter((p) => {
     if (status !== 'All' && label(p.status) !== status) return false;
     if (cat !== 'All' && (p.category || '') !== cat) return false;
+    if (author !== 'All Authors' && (p.author_name || '') !== author) return false;
+    if (dateRange !== 'All time') {
+      const base = p.published_at || p.updated_at || p.created_at;
+      if (!inRange(base, dateRange)) return false;
+    }
     if (q.trim()) { const s=q.toLowerCase(); if (!(`${p.title||''} ${p.slug||''} ${p.author_name||''}`).toLowerCase().includes(s)) return false; }
     return true;
-  }), [items, q, status, cat]);
+  }), [items, q, status, cat, author, dateRange]);
 
   const allSelected = rows.length > 0 && rows.every((r) => selected[r.id]);
-  const selectedCount = Object.values(selected).filter(Boolean).length;
+  const selectedIds = rows.filter((r) => selected[r.id]).map((r) => r.id);
+  const selectedCount = selectedIds.length;
   const toggleAll = (checked) => { const next={...selected}; rows.forEach((r)=>{next[r.id]=checked;}); setSelected(next); };
 
   const onDelete = async (id) => {
     if (!window.confirm('Delete this blog post?')) return;
     await api(`/api/admin/blogs/${id}`, { method: 'DELETE' });
     setItems((prev) => prev.filter((p) => p.id !== id));
+    setSelected((s) => { const n = { ...s }; delete n[id]; return n; });
+  };
+
+  const onDuplicate = async (post) => {
+    setBusy(`dup-${post.id}`);
+    try {
+      const base = post.slug || 'post';
+      const slug = `${base}-copy-${Date.now().toString().slice(-5)}`.slice(0, 80);
+      await api('/api/admin/blogs', {
+        method: 'POST',
+        body: JSON.stringify({
+          ...post,
+          title: `${post.title || 'Untitled'} (Copy)`,
+          slug,
+          status: 'draft',
+          published_at: null,
+          seo_title: post.seo_title || `${post.title || 'Untitled'} (Copy)`,
+        }),
+      });
+      await load();
+    } catch (e) {
+      window.alert(e.message || 'Could not duplicate post');
+    } finally { setBusy(''); }
+  };
+
+  const bulkSetStatus = async (nextStatus) => {
+    if (!selectedIds.length) return;
+    setBusy(`bulk-${nextStatus}`);
+    try {
+      for (const id of selectedIds) {
+        const post = items.find((p) => p.id === id);
+        if (!post) continue;
+        await api(`/api/admin/blogs/${id}`, { method: 'PUT', body: JSON.stringify({ ...post, status: nextStatus }) });
+      }
+      await load();
+      setSelected({});
+    } catch (e) {
+      window.alert(e.message || 'Bulk action failed');
+    } finally { setBusy(''); }
   };
 
   const counts = useMemo(() => ({
@@ -79,11 +136,10 @@ export default function AdminBlogsPage() {
               <select value={cat} onChange={(e) => setCat(e.target.value)} aria-label="Category" className="bg-background border border-border rounded-full px-md py-1.5 font-label text-label-md text-on-surface focus:border-primary focus:ring-0">
                 <option value="All">All Categories</option><option value="Developer">Developer</option><option value="Design">Design</option><option value="Productivity">Productivity</option><option value="Indie Web">Indie Web</option>
               </select>
-              <select aria-label="Author" className="bg-background border border-border rounded-full px-md py-1.5 font-label text-label-md text-on-surface focus:border-primary focus:ring-0">
-                <option>All Authors</option>
-                <option>Amit Raj</option>
+              <select value={author} onChange={(e) => setAuthor(e.target.value)} aria-label="Author" className="bg-background border border-border rounded-full px-md py-1.5 font-label text-label-md text-on-surface focus:border-primary focus:ring-0">
+                {authors.map((a) => <option key={a} value={a}>{a}</option>)}
               </select>
-              <select aria-label="Date range" className="bg-background border border-border rounded-full px-md py-1.5 font-label text-label-md text-on-surface focus:border-primary focus:ring-0">
+              <select value={dateRange} onChange={(e) => setDateRange(e.target.value)} aria-label="Date range" className="bg-background border border-border rounded-full px-md py-1.5 font-label text-label-md text-on-surface focus:border-primary focus:ring-0">
                 <option>All time</option>
                 <option>Last 30 days</option>
                 <option>Last 90 days</option>
@@ -93,8 +149,8 @@ export default function AdminBlogsPage() {
           <div className="flex flex-wrap items-center justify-between gap-sm pt-sm border-t border-border">
             <div className="flex items-center gap-sm">
               <span className="font-mono text-mono-xs text-text-secondary tabular-nums">{selectedCount} selected</span>
-              <button type="button" className="px-3 py-1 rounded-full bg-background border border-border font-label text-label-md text-text-secondary hover:text-on-surface transition-colors">Publish Selected</button>
-              <button type="button" className="px-3 py-1 rounded-full bg-background border border-border font-label text-label-md text-text-secondary hover:text-on-surface transition-colors">Move to Draft</button>
+              <button type="button" disabled={!selectedCount || !!busy} onClick={() => bulkSetStatus('published')} className="px-3 py-1 rounded-full bg-background border border-border font-label text-label-md text-text-secondary hover:text-on-surface transition-colors disabled:opacity-50">Publish Selected</button>
+              <button type="button" disabled={!selectedCount || !!busy} onClick={() => bulkSetStatus('draft')} className="px-3 py-1 rounded-full bg-background border border-border font-label text-label-md text-text-secondary hover:text-on-surface transition-colors disabled:opacity-50">Move to Draft</button>
             </div>
             <span className="font-mono text-mono-xs text-text-secondary tabular-nums">Sorted by latest updated</span>
           </div>
@@ -138,7 +194,7 @@ export default function AdminBlogsPage() {
                       <div className="inline-flex items-center gap-xs">
                         <Link to={`/admin/blogs/${post.slug}`} className="px-2.5 py-1 rounded-full bg-background border border-border font-label text-label-md text-on-surface hover:border-primary">View</Link>
                         <Link to={`/admin/blogs/${post.slug}/edit`} className="px-2.5 py-1 rounded-full bg-primary text-on-primary font-label text-label-md hover:bg-primary-hover">Edit</Link>
-                        <button type="button" className="px-2.5 py-1 rounded-full bg-background border border-border font-label text-label-md text-text-secondary hover:text-on-surface">Duplicate</button>
+                        <button type="button" disabled={busy===`dup-${post.id}`} onClick={() => onDuplicate(post)} className="px-2.5 py-1 rounded-full bg-background border border-border font-label text-label-md text-text-secondary hover:text-on-surface disabled:opacity-50">Duplicate</button>
                         <button type="button" onClick={() => onDelete(post.id)} className="px-2.5 py-1 rounded-full bg-badge-new text-on-badge-new font-label text-label-md hover:opacity-90">Delete</button>
                       </div>
                     </td>

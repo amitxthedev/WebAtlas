@@ -20,6 +20,8 @@ export default function AdminBlogNewPage() {
   const [form, setForm] = useState(() => makeEmpty(user));
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
+  const [headingDraft, setHeadingDraft] = useState('');
+  const [calloutDraft, setCalloutDraft] = useState('');
   const contentRef = useRef(null);
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
 
@@ -41,29 +43,29 @@ export default function AdminBlogNewPage() {
   };
 
   const insertBlock = (type) => {
-    if (type === 'Paragraph') return insertAtCursor('\n\nNew paragraph text...');
-    if (type === 'Heading') return insertAtCursor('\n\n## Section heading\n\n');
+    if (type === 'Paragraph') return insertAtCursor('\n\nNew paragraph text...\n\n');
+    if (type === 'Heading') return insertAtCursor(`\n\n## ${headingDraft.trim() || 'Section heading'}\n\n`);
     if (type === 'Quote') return insertAtCursor('\n\n> Add your quote here.\n\n');
     if (type === 'Table') return insertAtCursor('\n\n| Column 1 | Column 2 | Column 3 |\n| --- | --- | --- |\n| Value | Value | Value |\n\n');
-    if (type === 'Callout') return insertAtCursor('\n\n> Tip: Add a helpful note here.\n\n');
+    if (type === 'Callout') return insertAtCursor(`\n\n> ${calloutDraft.trim() || 'Tip: Add a helpful note here.'}\n\n`);
     if (type === 'Image') {
       const url = window.prompt('Enter image URL (https://...)');
-      if (!url) return;
+      if (!url || !url.trim()) return;
       const alt = window.prompt('Enter image alt text (optional)') || 'Image';
       return insertAtCursor(`\n\n![${alt}](${url.trim()})\n\n`);
     }
     if (type === 'Link') {
-      const label = window.prompt('Link text') || 'link';
       const url = window.prompt('Enter URL (https://...)');
-      if (!url) return;
+      if (!url || !url.trim()) return;
+      const label = window.prompt('Link text (optional)') || url.trim();
       return insertAtCursor(`[${label}](${url.trim()})`);
     }
     if (type === 'LogoLink') {
-      const name = window.prompt('Tool/site name') || 'Tool';
-      const url = window.prompt('Enter URL (https://...)');
-      if (!url) return;
-      const logo = window.prompt('Enter logo image URL (optional)') || '';
-      return insertAtCursor(`\n\n[${logo ? `![${name} logo](${logo.trim()}) ` : ''}${name}](${url.trim()})\n\n`);
+      const url = window.prompt('Enter website/tool URL (https://...)');
+      if (!url || !url.trim()) return;
+      const name = window.prompt('Tool/site name (optional)') || 'Tool';
+      const logo = window.prompt('Enter logo image URL (optional, https://...)') || '';
+      return insertAtCursor(`\n\n[${logo.trim() ? `![${name} logo](${logo.trim()}) ` : ''}${name}](${url.trim()})\n\n`);
     }
   };
 
@@ -130,11 +132,11 @@ export default function AdminBlogNewPage() {
               </div>
               <div className="p-lg space-y-md">
                 <div className="bg-background border border-border rounded-xl p-md space-y-xs">
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-sm">
                     <span className="font-mono text-mono-xs text-primary uppercase">Heading H2</span>
-                    <span className="font-mono text-mono-xs text-text-secondary">Block 1</span>
+                    <button type="button" onClick={() => { insertBlock('Heading'); setHeadingDraft(''); }} className="px-2 py-0.5 rounded bg-surface border border-border font-mono text-mono-xs text-text-secondary hover:text-on-surface hover:border-primary">Insert heading</button>
                   </div>
-                  <input type="text" placeholder="Section heading..." className="w-full bg-transparent border-0 p-0 font-display text-headline-sm text-on-surface focus:ring-0" />
+                  <input type="text" value={headingDraft} onChange={(e) => setHeadingDraft(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); insertBlock('Heading'); setHeadingDraft(''); } }} placeholder="Section heading..." className="w-full bg-transparent border-0 p-0 font-display text-headline-sm text-on-surface focus:ring-0" />
                 </div>
                 <div className="bg-background border border-border rounded-xl p-md space-y-sm">
                   <div className="flex items-center justify-between gap-sm">
@@ -148,11 +150,11 @@ export default function AdminBlogNewPage() {
                   <p className="font-mono text-mono-xs text-text-secondary pt-xs border-t border-border/60">Use blank lines between paragraphs. This content is saved as the real post body.</p>
                 </div>
                 <div className="bg-accent-surface border border-border rounded-xl p-md space-y-xs">
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-sm">
                     <span className="font-mono text-mono-xs text-primary uppercase">Tip Callout</span>
-                    <span className="font-mono text-mono-xs text-text-secondary">Block 3</span>
+                    <button type="button" onClick={() => { insertBlock('Callout'); setCalloutDraft(''); }} className="px-2 py-0.5 rounded bg-surface border border-border font-mono text-mono-xs text-text-secondary hover:text-on-surface hover:border-primary">Insert callout</button>
                   </div>
-                  <input type="text" placeholder="Optional tip/callout (visual block)" className="w-full bg-transparent border-0 p-0 font-body text-body-sm text-on-surface focus:ring-0 placeholder:text-text-secondary" />
+                  <input type="text" value={calloutDraft} onChange={(e) => setCalloutDraft(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); insertBlock('Callout'); setCalloutDraft(''); } }} placeholder="Optional tip/callout text..." className="w-full bg-transparent border-0 p-0 font-body text-body-sm text-on-surface focus:ring-0 placeholder:text-text-secondary" />
                 </div>
                 <button type="button" onClick={() => insertBlock('Image')} className="w-full border border-dashed border-border rounded-xl p-lg text-center space-y-xs hover:border-primary/60 transition-colors">
                   <p className="font-label text-label-md text-on-surface">Add another block or insert an image (URL)</p>
