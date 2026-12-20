@@ -1,5 +1,12 @@
+# WebAtlas robots.txt
+# OAI-SearchBot: allow so WebAtlas pages can appear in ChatGPT search results.
+# GPTBot: not blocked (default allow). Blocking GPTBot would opt out of OpenAI model training crawling but does not control ChatGPT search visibility (OAI-SearchBot does).
+
 User-agent: *
 Allow: /
 Disallow: /admin
+
+User-agent: OAI-SearchBot
+Allow: /
 
 Sitemap: https://webatlas.top/sitemap.xml

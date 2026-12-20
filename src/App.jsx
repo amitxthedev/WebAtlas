@@ -44,6 +44,7 @@ import AdminSiteHealthPage from './pages/admin/AdminSiteHealthPage';
 import AdminSearchInsightsPage from './pages/admin/AdminSearchInsightsPage';
 import AdminProfilePage from './pages/admin/AdminProfilePage';
 import AdminErrorStatePage from './pages/admin/AdminErrorStatePage';
+import AdminGeoMonitoringPage from './pages/admin/AdminGeoMonitoringPage';
 
 export default function App() {
   return (
@@ -109,6 +110,7 @@ export default function App() {
         <Route path="audit-log" element={<AdminAuditLogPage />} />
         <Route path="broken-links" element={<AdminSiteHealthPage />} />
         <Route path="search-insights" element={<AdminSearchInsightsPage />} />
+        <Route path="geo-monitoring" element={<AdminGeoMonitoringPage />} />
         <Route path="profile" element={<AdminProfilePage />} />
         <Route path="error-states" element={<AdminErrorStatePage />} />
         <Route path="*" element={<AdminErrorStatePage />} />

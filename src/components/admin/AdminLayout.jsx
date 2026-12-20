@@ -2,7 +2,7 @@
 import { NavLink, Link, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { api } from '../../utils/api.js';
-import { Activity, BarChart3, Bell, Globe, Inbox, Layers, LayoutDashboard, Menu, ScrollText, Search, Settings, Tag, Users, X } from 'lucide-react';
+import { Activity, BarChart3, Bell, Globe, Inbox, Layers, LayoutDashboard, Menu, Radar, ScrollText, Search, Settings, Tag, Users, X } from 'lucide-react';
 import BrandLogo from '../common/BrandLogo';
 import RouteLoadingBar from '../common/RouteLoadingBar.jsx';
 
@@ -17,6 +17,7 @@ const navItemsBase = [
   { label: 'Site Health', to: '/admin/broken-links', icon: Activity },
   { label: 'Audit Log', to: '/admin/audit-log', icon: ScrollText },
   { label: 'Search Insights', to: '/admin/search-insights', icon: Search },
+  { label: 'GEO Monitoring', to: '/admin/geo-monitoring', icon: Radar },
   { label: 'Settings', to: '/admin/settings', icon: Settings },
 ];
 
@@ -34,6 +35,7 @@ const pageTitles = {
   '/admin/broken-links': 'Site Health',
   '/admin/audit-log': 'Audit Log',
   '/admin/search-insights': 'Search Insights',
+  '/admin/geo-monitoring': 'GEO Monitoring',
   '/admin/profile': 'Profile & Account',
   '/admin/error-states': 'Error State',
 };

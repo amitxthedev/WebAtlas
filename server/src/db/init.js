@@ -101,7 +101,19 @@ const statements = [
   CONSTRAINT fk_sr_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
   CONSTRAINT fk_sr_resource FOREIGN KEY (resource_id) REFERENCES resources(id) ON DELETE CASCADE
 )`,
-"CREATE TABLE IF NOT EXISTS settings (\n  `key` VARCHAR(100) PRIMARY KEY,\n  value_json JSON,\n  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP\n)"
+"CREATE TABLE IF NOT EXISTS settings (\n  `key` VARCHAR(100) PRIMARY KEY,\n  value_json JSON,\n  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP\n)",
+`CREATE TABLE IF NOT EXISTS geo_mentions (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  search_query VARCHAR(500) NOT NULL,
+  ai_platform VARCHAR(100) NOT NULL,
+  webatlas_mentioned TINYINT(1) NOT NULL DEFAULT 0,
+  citation_url TEXT,
+  cited_competitor VARCHAR(255),
+  landing_page VARCHAR(255),
+  notes TEXT,
+  checked_at DATE NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+)`
 ];
 
 async function ensureColumn(table, column, definition) {
@@ -119,6 +131,12 @@ export async function initDb() {
   await ensureColumn('resources', 'published_at', 'DATETIME NULL');
   await ensureColumn('resources', 'problems', 'JSON');
   await ensureColumn('resources', 'notes', 'JSON');
+  await ensureColumn('resources', 'last_verified_at', 'DATE NULL');
+  await ensureColumn('resources', 'verification_status', "VARCHAR(50) NULL DEFAULT 'unverified'");
+  await ensureColumn('resources', 'verification_source', 'VARCHAR(255) NULL');
+  await ensureColumn('resources', 'official_url_status', 'VARCHAR(50) NULL');
+  await ensureColumn('resources', 'pricing_verified', 'TINYINT(1) NULL');
+  await ensureColumn('resources', 'free_plan_verified', 'TINYINT(1) NULL');
 }
 
 const isMain = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;

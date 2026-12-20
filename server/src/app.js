@@ -14,6 +14,7 @@ import submissionRoutes from './routes/submissions.js';
 import analyticsRoutes from './routes/analytics.js';
 import adminRoutes from './routes/admin.js';
 import settingsRoutes from './routes/settings.js';
+import geoMonitoringRoutes from './routes/geoMonitoring.js';
 import { dbHealth } from './db/pool.js';
 import { createRateLimit } from './middleware/rateLimit.js';
 
@@ -57,6 +58,7 @@ app.use('/api/submissions', submissionRoutes);
 app.use('/api/analytics', analyticsRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/settings', settingsRoutes);
+app.use('/api/geo-monitoring', geoMonitoringRoutes);
 
 app.use('/api', (req, res) => res.status(404).json({ error: 'Not found', path: req.path }));
 
