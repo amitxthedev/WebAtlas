@@ -13,6 +13,7 @@ const faqs = [
 import { useData } from '../context/DataContext';
 import ResourceCard from '../components/resources/ResourceCard';
 import { useSaved } from '../context/SavedContext';
+import { api } from '../utils/api';
 
 function Avatar({ name, src, className = 'w-6 h-6' }) {
   const initials = name.split(' ').map((p) => p[0]).slice(0, 2).join('');
@@ -43,6 +44,15 @@ export default function HomePage() {
   const [trendingFilter, setTrendingFilter] = useState('all');
   const [openFaq, setOpenFaq] = useState(0);
   const { isSaved, toggleSaved } = useSaved();
+  const [recentBlogs, setRecentBlogs] = useState([]);
+
+  useEffect(() => {
+    let alive = true;
+    api('/api/blog?limit=3')
+      .then((d) => { if (alive) setRecentBlogs(Array.isArray(d.items) ? d.items : []); })
+      .catch(() => { if (alive) setRecentBlogs([]); });
+    return () => { alive = false; };
+  }, []);
 
   useEffect(() => {
     const els = Array.from(document.querySelectorAll('.reveal'));
@@ -1004,6 +1014,48 @@ export default function HomePage() {
             </section>
           </div>
         </div>
+      {recentBlogs.length > 0 && (
+        <section className="bg-black border-t border-border/60">
+          <div className="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl py-2xl lg:py-3xl">
+            <div className="flex items-end justify-between gap-md mb-xl">
+              <div className="space-y-xs">
+                <p className="font-mono text-mono-xs text-primary uppercase tracking-wider">From the blog</p>
+                <h2 className="font-display text-display-lg-mobile sm:text-display-lg text-on-background">Recent blog posts</h2>
+                <p className="font-body text-body-md text-text-secondary max-w-2xl">Real notes and guides from WebAtlas.</p>
+              </div>
+              <Link to="/blog" className="hidden sm:inline-flex items-center gap-xs font-label text-label-md text-primary hover:text-primary-hover transition-colors">
+                <span>View all posts</span>
+                <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
+              </Link>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-lg items-stretch">
+              {recentBlogs.map((post) => (
+                <Link key={post.id || post.slug} to={`/blog/${post.slug}`} className="group bg-surface border border-border hover:border-primary/50 rounded-2xl overflow-hidden flex flex-col transition-colors">
+                  <div className="aspect-[16/9] bg-surface-elevated overflow-hidden">
+                    {post.cover_image ? <img src={post.cover_image} alt={post.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" loading="lazy" /> : <div className="w-full h-full bg-surface-elevated" />}
+                  </div>
+                  <div className="p-lg space-y-sm flex-1 flex flex-col">
+                    <div className="flex items-center gap-sm">
+                      {post.category && <span className="font-mono text-mono-xs px-2.5 py-0.5 rounded-full bg-accent-surface text-on-accent-surface border border-border">{post.category}</span>}
+                      {post.read_time && <span className="font-mono text-mono-xs text-text-secondary">{post.read_time}</span>}
+                    </div>
+                    <h3 className="font-display text-headline-sm text-on-surface group-hover:text-primary transition-colors text-balance">{post.title}</h3>
+                    {post.excerpt && <p className="font-body text-body-sm text-text-secondary line-clamp-2">{post.excerpt}</p>}
+                    <div className="pt-sm mt-auto flex items-center justify-between gap-sm border-t border-border/60">
+                      <span className="font-label text-label-md text-text-secondary">{post.author_name || 'WebAtlas'}</span>
+                      <span className="font-mono text-mono-xs text-text-secondary tabular-nums">{post.published_at ? new Date(post.published_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : ''}</span>
+                    </div>
+                  </div>
+                </Link>
+              ))}
+            </div>
+            <Link to="/blog" className="sm:hidden mt-lg inline-flex items-center gap-xs font-label text-label-md text-primary hover:text-primary-hover transition-colors">
+              <span>View all posts</span>
+              <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
+            </Link>
+          </div>
+        </section>
+      )}
     </main>
   );
 }

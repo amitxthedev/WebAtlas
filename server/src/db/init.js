@@ -113,6 +113,28 @@ const statements = [
   notes TEXT,
   checked_at DATE NOT NULL,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+)`,
+`CREATE TABLE IF NOT EXISTS blog_posts (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  slug VARCHAR(255) NOT NULL UNIQUE,
+  title VARCHAR(255) NOT NULL,
+  excerpt TEXT,
+  content LONGTEXT,
+  category VARCHAR(100),
+  tags JSON,
+  author_name VARCHAR(255),
+  author_role VARCHAR(255),
+  author_avatar TEXT,
+  cover_image TEXT,
+  status ENUM('draft','published','scheduled') NOT NULL DEFAULT 'draft',
+  featured TINYINT(1) NOT NULL DEFAULT 0,
+  read_time VARCHAR(50),
+  views INT NOT NULL DEFAULT 0,
+  seo_title VARCHAR(255),
+  seo_description TEXT,
+  published_at DATETIME NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 )`
 ];
 

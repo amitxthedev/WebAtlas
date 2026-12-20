@@ -16,7 +16,7 @@ export default function BlogSiteLayout() {
 
   return (
     <div className="min-h-screen bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary overflow-x-hidden">
-      <header className="fixed top-0 left-0 right-0 z-50 bg-surface/95 backdrop-blur-md">
+      <header className="fixed top-0 left-0 right-0 z-[100] bg-surface/95 backdrop-blur-md">
         <div className="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl h-16 flex items-center justify-between gap-md">
           <Link
             to="/"
