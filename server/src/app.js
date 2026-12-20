@@ -15,6 +15,7 @@ import analyticsRoutes from './routes/analytics.js';
 import adminRoutes from './routes/admin.js';
 import settingsRoutes from './routes/settings.js';
 import { dbHealth } from './db/pool.js';
+import { createRateLimit } from './middleware/rateLimit.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -24,11 +25,20 @@ dotenv.config();
 
 export const app = express();
 const clientDist = path.resolve(__dirname, '../../dist');
+const isProd = process.env.NODE_ENV === 'production';
 
-app.use(helmet({ contentSecurityPolicy: false }));
-app.use(cors({ origin: process.env.CLIENT_ORIGIN ? process.env.CLIENT_ORIGIN.split(',').map((s) => s.trim()).filter(Boolean) : true, credentials: true }));
+app.disable('x-powered-by');
+app.set('trust proxy', 1);
+app.use(helmet({
+  contentSecurityPolicy: false,
+  crossOriginResourcePolicy: { policy: 'same-site' },
+  referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
+}));
+app.use(cors({ origin: process.env.CLIENT_ORIGIN ? process.env.CLIENT_ORIGIN.split(',').map((s) => s.trim()).filter(Boolean) : isProd ? false : true, credentials: true }));
 app.use(express.json({ limit: '1mb' }));
-app.use(morgan('dev'));
+app.use(morgan(isProd ? 'combined' : 'dev'));
+app.use('/api/', createRateLimit({ windowMs: 60_000, max: 120, keyPrefix: 'api' }));
+app.use('/api/auth', createRateLimit({ windowMs: 15 * 60_000, max: 30, keyPrefix: 'auth', message: 'Too many auth attempts, please try again later.' }));
 
 app.get('/api/health', async (_req, res) => {
   try {
@@ -61,6 +71,13 @@ if (fs.existsSync(clientDist)) {
 }
 
 app.use((err, _req, res, _next) => {
-  console.error(err);
-  res.status(err.status || 500).json({ error: err.message || 'Internal server error' });
+  const status = err.status || (err.type === 'entity.parse.failed' ? 400 : 500);
+  const isProd = process.env.NODE_ENV === 'production';
+  if (!isProd) console.error(err);
+  else if (status >= 500) console.error(err.message || err);
+
+  let message = err.message || 'Internal server error';
+  if (status === 400 && err.type === 'entity.parse.failed') message = 'Invalid JSON body';
+  if (isProd && status >= 500) message = 'Internal server error';
+  res.status(status).json({ error: message });
 });

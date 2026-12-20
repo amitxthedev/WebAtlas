@@ -1,7 +1,14 @@
 ﻿import jwt from 'jsonwebtoken';
 
+function jwtSecret() {
+  const secret = process.env.JWT_SECRET;
+  if (secret && secret !== 'dev_secret') return secret;
+  if (process.env.NODE_ENV === 'production') throw new Error('JWT_SECRET must be set in production');
+  return 'dev_secret';
+}
+
 export function signToken(user) {
-  return jwt.sign({ sub: user.id, email: user.email, role: user.role, name: user.name }, process.env.JWT_SECRET || 'dev_secret', { expiresIn: '7d' });
+  return jwt.sign({ sub: user.id, email: user.email, role: user.role, name: user.name }, jwtSecret(), { expiresIn: '7d' });
 }
 
 export function requireAuth(req, res, next) {
@@ -9,7 +16,7 @@ export function requireAuth(req, res, next) {
   const token = header.startsWith('Bearer ') ? header.slice(7) : null;
   if (!token) return res.status(401).json({ error: 'Unauthorized' });
   try {
-    req.user = jwt.verify(token, process.env.JWT_SECRET || 'dev_secret');
+    req.user = jwt.verify(token, jwtSecret());
     next();
   } catch {
     return res.status(401).json({ error: 'Invalid token' });
