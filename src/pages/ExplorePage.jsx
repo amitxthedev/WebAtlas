@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { useData } from '../context/DataContext';
 import ResourceCard from '../components/resources/ResourceCard';
+import SEO from '../components/SEO';
 
 export default function ExplorePage() {
   const { resources, categories } = useData();
@@ -10,6 +11,11 @@ export default function ExplorePage() {
 
   return (
     <main className="bg-surface">
+      <SEO
+        title="Explore Free Resources"
+        description="Browse curated websites, free tools, AI resources, and digital communities by category."
+        path="/explore"
+      />
       <div className="border-t border-b border-dashed border-border/80 rounded-t-3xl bg-black">
         <div className="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl py-2xl lg:py-3xl">
           <div className="max-w-xl mb-2xl">

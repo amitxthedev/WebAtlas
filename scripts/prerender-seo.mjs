@@ -1,0 +1,195 @@
+﻿import fs from 'node:fs';
+import path from 'node:path';
+
+const SITE = 'https://webatlas.top';
+const DIST = path.resolve('dist');
+const API = process.env.WEBATLAS_API || `${SITE}/api`;
+
+function esc(s='') { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function clean(s='') { return String(s || '').replace(/\s+/g,' ').trim(); }
+function truncate(s='', n=160) { s = clean(s); return s.length > n ? s.slice(0, n - 1).trimEnd() + 'â€¦' : s; }
+
+async function getJson(url) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`${res.status} ${url}`);
+  return res.json();
+}
+
+function upsertTitle(html, title) {
+  return html.replace(/<title>[^<]*<\/title>/i, `<title>${esc(title)}</title>`);
+}
+function upsertMeta(html, attr, key, value) {
+  const tag = `<meta ${attr}="${esc(key)}" content="${esc(value)}" />`;
+  const re = new RegExp(`<meta\\s+${attr}="${key.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}"[^>]*>`, 'i');
+  return re.test(html) ? html.replace(re, tag) : html.replace('</head>', `    ${tag}\n  </head>`);
+}
+function upsertLink(html, rel, href) {
+  const tag = `<link rel="${esc(rel)}" href="${esc(href)}" />`;
+  const re = new RegExp(`<link\\s+rel="${rel}"[^>]*>`, 'i');
+  return re.test(html) ? html.replace(re, tag) : html.replace('</head>', `    ${tag}\n  </head>`);
+}
+function upsertJsonLd(html, data) {
+  if (!data) return html;
+  const json = JSON.stringify(data).replace(/</g, '\\u003c');
+  const tag = `<script type="application/ld+json" data-prerender="seo">${json}</script>`;
+  if (html.includes('data-prerender="seo"')) return html.replace(/<script type="application\/ld\+json" data-prerender="seo">[\s\S]*?<\/script>/i, tag);
+  return html.replace('</head>', `    ${tag}\n  </head>`);
+}
+
+function applySeo(template, { title, description, path, image = `${SITE}/favicon.svg`, type = 'website', noindex = false, jsonLd }) {
+  const fullTitle = title ? `${title} | WebAtlas` : 'WebAtlas - The Internet, Better Discovered';
+  const desc = truncate(description || 'Discover useful websites, free online tools, AI resources, digital communities, and hidden corners of the internet worth knowing.');
+  const url = `${SITE}${path.startsWith('/') ? path : `/${path}`}`;
+  const robots = noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large';
+  let html = template;
+  html = upsertTitle(html, fullTitle);
+  html = upsertMeta(html, 'name', 'description', desc);
+  html = upsertMeta(html, 'name', 'robots', robots);
+  html = upsertMeta(html, 'property', 'og:site_name', 'WebAtlas');
+  html = upsertMeta(html, 'property', 'og:type', type);
+  html = upsertMeta(html, 'property', 'og:title', fullTitle);
+  html = upsertMeta(html, 'property', 'og:description', desc);
+  html = upsertMeta(html, 'property', 'og:url', url);
+  html = upsertMeta(html, 'property', 'og:image', image);
+  html = upsertMeta(html, 'name', 'twitter:card', image ? 'summary_large_image' : 'summary');
+  html = upsertMeta(html, 'name', 'twitter:title', fullTitle);
+  html = upsertMeta(html, 'name', 'twitter:description', desc);
+  html = upsertMeta(html, 'name', 'twitter:image', image);
+  html = upsertLink(html, 'canonical', url);
+  html = upsertJsonLd(html, jsonLd);
+  return html;
+}
+
+function writeRoute(routePath, html) {
+  const rel = routePath === '/' ? 'index.html' : path.join(routePath.replace(/^\//,''), 'index.html');
+  const out = path.join(DIST, rel);
+  fs.mkdirSync(path.dirname(out), { recursive: true });
+  fs.writeFileSync(out, html);
+}
+
+const FAQS = {
+  home: [
+    ['What is WebAtlas?', 'WebAtlas is a curated directory of useful websites, free tools, AI resources, and digital communities.'],
+    ['Is WebAtlas free to use?', 'Yes. Browsing, searching, and saving resources on WebAtlas is free.'],
+    ['How are resources selected?', 'Resources are reviewed for usefulness, quality, relevance, and real free access before being listed.'],
+  ],
+};
+
+function breadcrumb(items) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, item: `${SITE}${it.path}` })),
+  };
+}
+
+function faqSchema(items) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+  };
+}
+
+(async () => {
+  const template = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
+  const [rRes, rCat, rCol] = await Promise.all([
+    getJson(`${API}/resources`),
+    getJson(`${API}/categories`),
+    getJson(`${API}/collections`),
+  ]);
+  const resources = rRes.items || rRes.resources || [];
+  const categories = rCat.items || rCat.categories || [];
+  const collections = rCol.items || rCol.collections || [];
+
+  const staticRoutes = [
+    { path: '/', title: 'Discover Useful Websites & Free Tools', description: 'Discover useful websites, free online tools, AI resources, digital communities, and hidden corners of the internet worth knowing.', jsonLd: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'WebAtlas', url: `${SITE}/`, potentialAction: { '@type': 'SearchAction', target: `${SITE}/search?q={search_term_string}`, 'query-input': 'required name=search_term_string' } }, faqSchema(FAQS.home)] },
+    { path: '/explore', title: 'Explore Free Resources', description: 'Browse curated websites, free tools, AI resources, and digital communities by category.' },
+    { path: '/lists', title: 'Browse All Resources', description: 'Browse the full WebAtlas directory of useful websites, free tools, and curated resources.' },
+    { path: '/categories', title: 'Categories', description: 'Explore WebAtlas categories for free tools, AI resources, design assets, developer tools, and more.' },
+    { path: '/collections', title: 'Curated Collections', description: 'Explore curated collections of the best free tools and websites on WebAtlas.' },
+    { path: '/new', title: 'New Resources', description: 'See newly added websites and tools on WebAtlas.' },
+    { path: '/trending', title: 'Trending Resources', description: 'Browse trending and popular resources on WebAtlas.' },
+    { path: '/daily-discovery', title: 'Daily Discovery', description: 'Discover a fresh useful website or tool every day on WebAtlas.' },
+    { path: '/communities', title: 'Communities', description: 'Discover useful online communities curated by WebAtlas.' },
+    { path: '/about', title: 'About WebAtlas', description: 'Learn how WebAtlas curates useful websites, free tools, and digital resources.' },
+    { path: '/contact', title: 'Contact', description: 'Contact the WebAtlas team with feedback, suggestions, or resource submissions.' },
+    { path: '/submit', title: 'Submit a Resource', description: 'Suggest a useful website or free tool for WebAtlas.' },
+    { path: '/privacy', title: 'Privacy Policy', description: 'WebAtlas privacy policy.' },
+    { path: '/terms', title: 'Terms of Service', description: 'WebAtlas terms of service.' },
+    { path: '/cookies', title: 'Cookie Policy', description: 'WebAtlas cookie policy.' },
+    { path: '/changelog', title: 'Changelog', description: 'See what is new and updated on WebAtlas.' },
+    { path: '/editorial-notes', title: 'Editorial Notes', description: 'Read WebAtlas editorial notes and curation principles.' },
+    { path: '/search', title: 'Search Resources', description: 'Search useful websites, free tools, and curated resources on WebAtlas.' },
+  ];
+
+  let count = 0;
+  for (const route of staticRoutes) {
+    writeRoute(route.path, applySeo(template, route));
+    count++;
+  }
+
+  for (const cat of categories) {
+    const id = cat.id || cat.slug;
+    if (!id || id === 'all') continue;
+    const name = cat.name || id;
+    const catResources = resources.filter(r => (r.category_id || r.category) === id).slice(0, 20);
+    const jsonLd = [
+      breadcrumb([{ name: 'Home', path: '/' }, { name: 'Categories', path: '/categories' }, { name, path: `/categories/${id}` }]),
+      { '@context': 'https://schema.org', '@type': 'ItemList', name: `${name} Resources`, itemListElement: catResources.map((r, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/resource/${r.id}`, name: r.name })) },
+      faqSchema([
+        [`What are the best free ${name.toLowerCase()} resources?`, `WebAtlas curates free and freemium ${name.toLowerCase()} websites and tools, including ${catResources.slice(0,3).map(r=>r.name).join(', ') || 'popular picks'} and more.`],
+        [`Are these ${name.toLowerCase()} tools really free?`, `Listings include free and freemium options. Each resource page shows pricing details and known limitations.`],
+      ]),
+    ];
+    writeRoute(`/categories/${id}`, applySeo(template, {
+      title: `${name} Tools & Free Resources`,
+      description: cat.description || `Browse curated ${name.toLowerCase()} resources, websites, and free tools on WebAtlas.`,
+      path: `/categories/${id}`,
+      jsonLd,
+    }));
+    count++;
+  }
+
+  for (const col of collections) {
+    const id = col.id || col.slug;
+    if (!id) continue;
+    const title = col.title || col.name || id;
+    const colItems = (col.resources || []).slice(0, 20);
+    const jsonLd = [
+      breadcrumb([{ name: 'Home', path: '/' }, { name: 'Collections', path: '/collections' }, { name: title, path: `/collections/${id}` }]),
+      { '@context': 'https://schema.org', '@type': 'ItemList', name: title, itemListElement: colItems.map((r, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/resource/${r.id || r}`, name: r.name || r.id || String(r) })) },
+    ];
+    writeRoute(`/collections/${id}`, applySeo(template, {
+      title,
+      description: col.description || `A curated collection of useful resources on WebAtlas.`,
+      path: `/collections/${id}`,
+      image: col.image || `${SITE}/favicon.svg`,
+      jsonLd,
+    }));
+    count++;
+  }
+
+  for (const r of resources) {
+    if (!r.id) continue;
+    const title = `${r.name} - ${r.category_label || r.categoryLabel || 'Resource'}`;
+    const description = r.description || `Discover ${r.name} on WebAtlas.`;
+    const jsonLd = [
+      breadcrumb([{ name: 'Home', path: '/' }, { name: 'Resources', path: '/lists' }, { name: r.name, path: `/resource/${r.id}` }]),
+      { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: r.name, applicationCategory: r.category_label || 'WebApplication', operatingSystem: 'Web', url: r.url, description: clean(r.long_description || r.description || ''), offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', category: r.pricing || 'Free' } },
+      faqSchema([
+        [`Is ${r.name} free?`, `${r.name} is listed as ${r.pricing || 'Free'} on WebAtlas.${r.pricing_detail ? ` ${r.pricing_detail}` : ''}`],
+        [`What is ${r.name} used for?`, clean(r.long_description || r.description || `${r.name} is a useful web resource listed on WebAtlas.`)],
+      ]),
+    ];
+    writeRoute(`/resource/${r.id}`, applySeo(template, { title, description, path: `/resource/${r.id}`, type: 'article', jsonLd }));
+    count++;
+  }
+
+  // 404 page
+  writeRoute('/404', applySeo(template, { title: 'Page not found', description: 'The page you are looking for does not exist.', path: '/404', noindex: true }));
+
+  console.log(`Prerendered ${count} routes to dist/`);
+})();
+
+

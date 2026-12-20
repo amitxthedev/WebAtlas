@@ -1,5 +1,6 @@
 ﻿import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Sparkles, Wrench, Layout, Shield } from 'lucide-react';
+import SEO from '../components/SEO';
 
 const entries = [
   {
@@ -63,6 +64,7 @@ function typeStyles(type) {
 export default function ChangelogPage() {
   return (
     <main className="bg-surface">
+      <SEO title="Changelog" description="See what is new and updated on WebAtlas." path="/changelog" noindex={false} />
       <div className="border-t border-b border-dashed border-border/80 rounded-t-3xl bg-black">
         <div className="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl py-2xl lg:py-3xl">
           <nav aria-label="Breadcrumb" className="mb-lg">

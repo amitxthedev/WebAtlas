@@ -3,11 +3,13 @@ import { Link } from 'react-router-dom';
 import { useData } from '../context/DataContext';
 import Spinner from '../components/common/Spinner';
 import SmartImage from '../components/common/SmartImage';
+import SEO from '../components/SEO';
 
 export default function CollectionsPage() {
   const { collections, loading, error } = useData();
   return (
     <main className="bg-surface">
+      <SEO title="Curated Collections" description="Explore curated collections of the best free tools and websites on WebAtlas." path="/collections" noindex={false} />
       <div className="border-t border-b border-dashed border-border/80 rounded-t-3xl bg-black">
         <div className="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl py-2xl lg:py-3xl">
           <nav aria-label="Breadcrumb" className="mb-lg">

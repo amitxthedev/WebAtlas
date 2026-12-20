@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Bookmark, LogOut, Shield, UserRound } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useSaved } from '../context/SavedContext';
+import SEO from '../components/SEO';
 
 const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID || '';
 
@@ -68,6 +69,7 @@ export default function AccountPage() {
 
   return (
     <main className="bg-surface">
+      <SEO title="Account" description="Your WebAtlas account." path="/account" noindex={true} />
       <div className="border-t border-b border-dashed border-border/80 rounded-t-3xl bg-black">
         <div className="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl py-2xl lg:py-3xl min-h-[60vh]">
           <nav aria-label="Breadcrumb" className="mb-lg">

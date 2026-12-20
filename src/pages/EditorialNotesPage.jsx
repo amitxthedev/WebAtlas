@@ -1,6 +1,7 @@
 ﻿import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Clock, PenLine } from 'lucide-react';
+import SEO from '../components/SEO';
 
 const notes = [
   {
@@ -62,6 +63,7 @@ export default function EditorialNotesPage() {
 
   return (
     <main className="bg-surface">
+      <SEO title="Editorial Notes" description="Read WebAtlas editorial notes and curation principles." path="/editorial-notes" noindex={false} />
       <div className="border-t border-b border-dashed border-border/80 rounded-t-3xl bg-black">
         <div className="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl py-2xl lg:py-3xl">
           <nav aria-label="Breadcrumb" className="mb-lg">

@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Bookmark } from 'lucide-react';
 import { useData } from '../context/DataContext';
 import { useSaved } from '../context/SavedContext';
 import NotFoundPage from './NotFoundPage';
+import SEO from '../components/SEO';
 
 const sideSections = [
   { id: 'overview', label: 'Overview' },
@@ -69,9 +70,32 @@ export default function ResourceDetailPage() {
   const typeLabel = resource.category === 'communities' ? 'Community' : (['developer','productivity','design'].includes(resource.category) ? 'Tool' : 'Website');
   const visitLabel = resource.category === 'communities' ? 'Visit Community' : 'Visit Website';
   const relatedLine = resource.category === 'communities' ? `More communities and resources in ${resource.categoryLabel}.` : `More tools in ${resource.categoryLabel} workflows.`;
+  const canonicalPath = `/resource/${resource.id}`;
+  const resourceJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: `${resource.name} - WebAtlas`,
+    url: `https://webatlas.top${canonicalPath}`,
+    description: resource.description || resource.longDescription || '',
+    about: {
+      '@type': 'SoftwareApplication',
+      name: resource.name,
+      applicationCategory: resource.categoryLabel || 'WebApplication',
+      operatingSystem: 'Web',
+      url: resource.url,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    },
+  };
 
   return (
     <main className="bg-surface">
+      <SEO
+        title={`${resource.name} - ${resource.categoryLabel || 'Resource'}`}
+        description={resource.description || `Discover ${resource.name} on WebAtlas.`}
+        path={canonicalPath}
+        type="article"
+        jsonLd={resourceJsonLd}
+      />
       <div className="border-t border-b border-dashed border-border/80 rounded-t-3xl bg-black">
         <div className="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl">
           <div className="flex flex-col lg:flex-row lg:items-start">
@@ -408,3 +432,4 @@ export default function ResourceDetailPage() {
     </main>
   );
 }
+

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, Compass, Globe, Search, Bookmark, ChevronDown, Radio } from 'lucide-react';
 import { resourceLogo, resourcePreview } from '../utils/image';
 import Spinner from '../components/common/Spinner';
+import SEO from '../components/SEO';
 const faqs = [
   { question: 'Is WebAtlas free to use?', answer: 'Yes. Browsing, searching, and saving resources on WebAtlas is free.' },
   { question: 'How are resources selected?', answer: 'Resources are reviewed for usefulness, quality, and relevance before being listed.' },
@@ -127,6 +128,23 @@ export default function HomePage() {
 
   return (
     <main className="bg-surface">
+      <SEO
+        title="Discover Useful Websites & Free Tools"
+        description="Discover useful websites, free online tools, AI resources, digital communities, and hidden corners of the internet worth knowing."
+        path="/"
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'WebSite',
+          name: 'WebAtlas',
+          url: 'https://webatlas.top/',
+          description: 'A curated directory of useful websites, free tools, and digital resources.',
+          potentialAction: {
+            '@type': 'SearchAction',
+            target: 'https://webatlas.top/search?q={search_term_string}',
+            'query-input': 'required name=search_term_string',
+          },
+        }}
+      />
       {/* Hero */}
       <section className="relative overflow-hidden border-t border-b border-border rounded-t-3xl bg-black">
         {/* Animated Background Grid (Stitch) */}

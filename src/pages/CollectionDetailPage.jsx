@@ -7,6 +7,7 @@ import ResourceCard from '../components/resources/ResourceCard';
 import Spinner from '../components/common/Spinner';
 import SmartImage from '../components/common/SmartImage';
 import NotFoundPage from './NotFoundPage';
+import SEO from '../components/SEO';
 
 export default function CollectionDetailPage() {
   const { id } = useParams();
@@ -85,8 +86,29 @@ export default function CollectionDetailPage() {
     return <NotFoundPage title="Collection not found" message="This collection doesn't exist or may have been removed." backTo="/collections" backLabel="Browse collections" />;
   }
 
+  const faqs = [
+    { q: `What is the ${collection.title} collection?`, a: collection.description || `A curated collection of useful resources on WebAtlas.` },
+    { q: `Are resources in this collection free?`, a: 'Most resources listed on WebAtlas are free or freemium. Check each resource page for pricing details and limitations.' },
+  ];
+  const jsonLd = [
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://webatlas.top/' },
+      { '@type': 'ListItem', position: 2, name: 'Collections', item: 'https://webatlas.top/collections' },
+      { '@type': 'ListItem', position: 3, name: collection.title, item: `https://webatlas.top/collections/${id}` },
+    ]},
+    { '@context': 'https://schema.org', '@type': 'ItemList', name: collection.title, itemListElement: resources.slice(0, 30).map((r, i) => ({ '@type': 'ListItem', position: i + 1, url: `https://webatlas.top/resource/${r.id}`, name: r.name })) },
+    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  ];
+
   return (
     <main className="bg-surface">
+      <SEO
+        title={collection.title}
+        description={collection.description || 'A curated collection of useful resources on WebAtlas.'}
+        path={`/collections/${id}`}
+        image={collection.image || undefined}
+        jsonLd={jsonLd}
+      />
       <div className="border-t border-b border-dashed border-border/80 rounded-t-3xl bg-black">
         <div className="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl py-2xl lg:py-3xl">
           <nav aria-label="Breadcrumb" className="mb-lg">
@@ -161,3 +183,4 @@ export default function CollectionDetailPage() {
     </main>
   );
 }
+

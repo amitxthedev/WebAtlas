@@ -3,12 +3,14 @@ import { Link } from 'react-router-dom';
 import { useData } from '../context/DataContext';
 import Spinner from '../components/common/Spinner';
 import { resourceLogo } from '../utils/image';
+import SEO from '../components/SEO';
 
 export default function CommunitiesPage() {
   const { resources, loading, error } = useData();
   const communities = resources.filter((r) => r.categoryId === 'communities-forums' || r.categoryLabel === 'Communities & Forums' || r.category === 'communities-forums');
   return (
     <main className="bg-surface">
+      <SEO title="Communities" description="Discover useful online communities curated by WebAtlas." path="/communities" noindex={false} />
       <div className="border-t border-b border-dashed border-border/80 rounded-t-3xl bg-black">
         <div className="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl py-2xl lg:py-3xl">
           <nav aria-label="Breadcrumb" className="mb-lg">

@@ -1,9 +1,10 @@
-import { useMemo } from 'react';
+﻿import { useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { useData } from '../context/DataContext';
 import ResourceCard from '../components/resources/ResourceCard';
 import NotFoundPage from './NotFoundPage';
+import SEO from '../components/SEO';
 
 export default function CategoryPage() {
   const { id: categoryId } = useParams();
@@ -16,11 +17,32 @@ export default function CategoryPage() {
   }
 
   if (!category || category.id === 'all') {
-    return <NotFoundPage title="Category not found" message="This category doesn’t exist. Browse the full directory instead." backTo="/lists" backLabel="Browse all lists" />;
+    return <NotFoundPage title="Category not found" message="This category doesnâ€™t exist. Browse the full directory instead." backTo="/lists" backLabel="Browse all lists" />;
   }
+
+  const faqs = [
+    { q: `What are the best free ${category.name.toLowerCase()} resources?`, a: `WebAtlas curates free and freemium ${category.name.toLowerCase()} websites and tools, including ${list.slice(0,3).map(r=>r.name).join(', ') || 'hand-picked resources'} and more.` },
+    { q: `Are ${category.name.toLowerCase()} tools on WebAtlas really free?`, a: `Listings include free and freemium options. Each resource page shows pricing details and known limitations before you visit.` },
+    { q: `How often is this ${category.name.toLowerCase()} list updated?`, a: 'WebAtlas updates its directory as new useful resources are verified and added.' },
+  ];
+  const jsonLd = [
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://webatlas.top/' },
+      { '@type': 'ListItem', position: 2, name: 'Categories', item: 'https://webatlas.top/categories' },
+      { '@type': 'ListItem', position: 3, name: category.name, item: `https://webatlas.top/categories/${category.id}` },
+    ]},
+    { '@context': 'https://schema.org', '@type': 'ItemList', name: `${category.name} Resources`, itemListElement: list.slice(0,20).map((r,i)=>({ '@type':'ListItem', position:i+1, url:`https://webatlas.top/resource/${r.id}`, name:r.name })) },
+    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(f=>({ '@type':'Question', name:f.q, acceptedAnswer:{ '@type':'Answer', text:f.a } })) },
+  ];
 
   return (
     <main className="bg-surface">
+      <SEO
+        title={`${category.name} Tools & Free Resources`}
+        description={category.description || `Browse curated ${category.name.toLowerCase()} resources, websites, and free tools on WebAtlas.`}
+        path={`/categories/${category.id}`}
+        jsonLd={jsonLd}
+      />
       <div className="border-t border-b border-dashed border-border/80 rounded-t-3xl bg-black">
         <div className="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl py-2xl lg:py-3xl">
           <nav aria-label="Breadcrumb" className="mb-lg">
@@ -60,8 +82,22 @@ export default function CategoryPage() {
               <Link to="/lists" className="inline-flex items-center gap-sm bg-primary text-on-primary hover:bg-primary-hover px-lg py-2 rounded-full font-label text-label-md transition-colors duration-[150ms]">Browse all lists</Link>
             </div>
           )}
+
+          <section className="mt-2xl pt-xl border-t border-dashed border-border/80">
+            <p className="font-mono text-mono-xs text-primary uppercase tracking-wider mb-sm">FAQ</p>
+            <h2 className="font-display text-headline-lg text-on-background tracking-tight mb-lg">About {category.name.toLowerCase()} resources</h2>
+            <div className="space-y-sm">
+              {faqs.map((f) => (
+                <details key={f.q} className="border border-dashed border-border/80 rounded-xl bg-surface/30 p-md">
+                  <summary className="font-body text-body-md text-on-surface cursor-pointer">{f.q}</summary>
+                  <p className="mt-sm font-body text-body-sm text-text-secondary">{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </section>
         </div>
       </div>
     </main>
   );
 }
+

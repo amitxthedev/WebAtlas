@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Check } from 'lucide-react';
 import { api } from '../utils/api.js';
+import SEO from '../components/SEO';
 
 const initial = { name: '', url: '', category: '', pricing: 'Free', description: '', email: '' };
 
@@ -50,6 +51,7 @@ export default function SubmitResourcePage() {
 
   return (
     <main className="bg-surface">
+      <SEO title="Submit a Resource" description="Suggest a useful website or free tool for WebAtlas." path="/submit" noindex={false} />
       <div className="border-t border-b border-dashed border-border/80 rounded-t-3xl bg-black">
         <div className="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl py-2xl lg:py-3xl">
           <nav aria-label="Breadcrumb" className="mb-lg">

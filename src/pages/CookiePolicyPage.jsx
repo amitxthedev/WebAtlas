@@ -1,6 +1,7 @@
 ﻿import { Link } from 'react-router-dom';
 import { ArrowLeft, Settings2 } from 'lucide-react';
 import { useConsent } from '../hooks/useConsent.js';
+import SEO from '../components/SEO';
 
 const rows = [
   {
@@ -28,6 +29,7 @@ export default function CookiePolicyPage() {
 
   return (
     <main className="bg-surface">
+      <SEO title="Cookie Policy" description="WebAtlas cookie policy." path="/cookies" noindex={false} />
       <div className="border-t border-b border-dashed border-border/80 rounded-t-3xl bg-black">
         <div className="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl py-2xl lg:py-3xl">
           <nav aria-label="Breadcrumb" className="mb-lg">

@@ -3,6 +3,7 @@ import { ArrowLeft, Bookmark } from 'lucide-react';
 import { useSaved } from '../context/SavedContext';
 import { useData } from '../context/DataContext';
 import ResourceCard from '../components/resources/ResourceCard';
+import SEO from '../components/SEO';
 
 export default function SavedPage() {
   const { resources } = useData();
@@ -11,6 +12,7 @@ export default function SavedPage() {
 
   return (
     <main className="bg-surface">
+      <SEO title="Saved Resources" description="Your saved WebAtlas resources." path="/saved" noindex={true} />
       <div className="border-t border-b border-dashed border-border/80 rounded-t-3xl bg-black">
         <div className="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl py-2xl lg:py-3xl">
           <nav aria-label="Breadcrumb" className="mb-lg">

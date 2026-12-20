@@ -6,6 +6,7 @@ import { useData } from '../context/DataContext';
 import { useSaved } from '../context/SavedContext';
 import { resourceLogo } from '../utils/image';
 import Spinner from '../components/common/Spinner';
+import SEO from '../components/SEO';
 
 export default function AllListsPage() {
   const { resources, categories, loading, error } = useData();
@@ -113,6 +114,7 @@ export default function AllListsPage() {
 
   return (
     <main className="bg-surface">
+      <SEO title="Browse All Resources" description="Browse the full WebAtlas directory of useful websites, free tools, and curated resources." path="/lists" noindex={false} />
       <div className="border-t border-b border-dashed border-border/80 rounded-t-3xl bg-black">
         <div className="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl">
           <div className="flex flex-col lg:flex-row lg:items-start">

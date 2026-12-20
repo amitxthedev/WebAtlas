@@ -1,6 +1,7 @@
 ﻿import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Mail, MessageSquarePlus, Send } from 'lucide-react';
+import SEO from '../components/SEO';
 
 const CONTACT_EMAIL = 'hello@webatlas.directory';
 
@@ -28,6 +29,7 @@ export default function ContactPage() {
 
   return (
     <main className="bg-surface">
+      <SEO title="Contact" description="Contact the WebAtlas team with feedback, suggestions, or resource submissions." path="/contact" noindex={false} />
       <div className="border-t border-b border-dashed border-border/80 rounded-t-3xl bg-black">
         <div className="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl py-2xl lg:py-3xl">
           <nav aria-label="Breadcrumb" className="mb-lg">

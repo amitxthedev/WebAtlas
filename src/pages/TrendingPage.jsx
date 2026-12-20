@@ -2,12 +2,14 @@ import { Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { useData } from '../context/DataContext';
 import ResourceCard from '../components/resources/ResourceCard';
+import SEO from '../components/SEO';
 
 export default function TrendingPage() {
   const { resources } = useData();
   const list = resources.filter((r) => r.featured).slice(0, 8);
   return (
     <main className="bg-surface">
+      <SEO title="Trending Resources" description="Browse trending and popular resources on WebAtlas." path="/trending" noindex={false} />
       <div className="border-t border-b border-dashed border-border/80 rounded-t-3xl bg-black">
         <div className="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl py-2xl lg:py-3xl">
           <nav aria-label="Breadcrumb" className="mb-lg">
