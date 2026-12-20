@@ -37,9 +37,10 @@ function upsertJsonLd(html, data) {
 }
 
 function bodyHtml({ title, description, links = [], items = [] }) {
-  const lis = links.slice(0,30).map(l => `<li><a href="${esc(l.href)}">${esc(l.name)}</a></li>`).join('');
-  const cards = items.slice(0,24).map(r => `<li><a href="${SITE}/resource/${encodeURIComponent(r.id)}">${esc(r.name)}</a> - ${esc(truncate(r.description || '', 120))}</li>`).join('');
-  return `<div id="root"><main><header><p>WebAtlas</p><h1>${esc(title || 'WebAtlas')}</h1><p>${esc(description || '')}</p></header>${links.length?'<nav><ul>'+lis+'</ul></nav>':''}${items.length?'<section><h2>Resources</h2><ul>'+cards+'</ul></section>':''}<p><a href="${SITE}/">Home</a> | <a href="${SITE}/explore">Explore</a> | <a href="${SITE}/lists">All Resources</a> | <a href="${SITE}/categories">Categories</a> | <a href="${SITE}/collections">Collections</a></p></main></div>`;
+  const lis = links.slice(0,40).map(l => `<li><a href="${esc(l.href)}">${esc(l.name)}</a></li>`).join('');
+  const cards = items.slice(0,80).map(r => `<li><a href="${SITE}/resource/${encodeURIComponent(r.id)}">${esc(r.name)}</a> - ${esc(truncate(r.description || '', 160))}</li>`).join('');
+  const extra = items.length ? `<p>Showing ${items.length} curated resources on this page.</p>` : '';
+  return `<div id="root"><main><header><p>WebAtlas</p><h1>${esc(title || 'WebAtlas')}</h1><p>${esc(description || '')}</p>${extra}</header>${links.length?'<nav aria-label="Categories"><h2>Browse by category</h2><ul>'+lis+'</ul></nav>':''}${items.length?'<section><h2>Resources</h2><ul>'+cards+'</ul></section>':''}<p>WebAtlas is a curated directory of useful websites, tools, and resources. Browse by category, discover new tools, and find free resources for work, learning, and building.</p><p><a href="${SITE}/">Home</a> | <a href="${SITE}/explore">Explore</a> | <a href="${SITE}/lists">All Resources</a> | <a href="${SITE}/categories">Categories</a> | <a href="${SITE}/collections">Collections</a></p></main></div>`;
 }
 
 function applySeo(template, { title, description, path, image = `${SITE}/favicon.svg`, type = 'website', noindex = false, jsonLd, body, snapshot }) {
@@ -136,11 +137,17 @@ function faqSchema(items) {
 
   let count = 0;
   const categoryLinks = categories.filter(c=>c.id && c.id!=='all').map(c=>({name:c.name, href:`${SITE}/categories/${c.id}`}));
+  const richBody = (title, description, links, items, extra='') => {
+    const lis = links.slice(0,40).map(l => `<li><a href="${esc(l.href)}">${esc(l.name)}</a></li>`).join('');
+    const cards = items.slice(0,80).map(r => `<li><a href="${SITE}/resource/${encodeURIComponent(r.id)}">${esc(r.name)}</a> - ${esc(truncate(r.description || '', 160))}</li>`).join('');
+    return `<div id="root"><main><header><p>WebAtlas</p><h1>${esc(title || 'WebAtlas')}</h1><p>${esc(description || '')}</p>${extra}</header>${links.length?'<nav aria-label="Categories"><h2>Categories</h2><ul>'+lis+'</ul></nav>':''}${items.length?'<section><h2>Resources ('+items.length+')</h2><ul>'+cards+'</ul></section>':''}<p>WebAtlas is a curated directory of useful websites, tools, and resources. Browse by category, discover new tools, and find free resources for work, learning, and building.</p><p><a href="${SITE}/">Home</a> | <a href="${SITE}/explore">Explore</a> | <a href="${SITE}/lists">All Resources</a> | <a href="${SITE}/categories">Categories</a> | <a href="${SITE}/collections">Collections</a></p></main></div>`;
+  };
   const catsSlim = categories.map(c=>({id:c.id||c.slug,name:c.name,description:c.description||'',slug:c.slug||c.id||''}));
   const slim = (list) => list.map(r=>({id:r.id,name:r.name,description:r.description||'',long_description:r.long_description||'',category_id:r.category_id||r.category,category_label:r.category_label||r.categoryLabel||'',pricing:r.pricing||'',pricing_detail:r.pricing_detail||'',url:r.url,domain:r.domain,tags:r.tags||[],is_new:!!r.is_new,featured:!!r.featured,status:r.status||'published',type:r.type||'Website'}));
   for (const route of staticRoutes) {
-    const items = route.path === '/' || route.path === '/lists' || route.path === '/new' || route.path === '/trending' ? resources.slice(0,60) : route.path === '/categories' ? [] : [];
-    const body = { title: route.title || 'WebAtlas', description: route.description, links: categoryLinks, items: items.slice(0,24) };
+    const isList = route.path === '/' || route.path === '/lists' || route.path === '/new' || route.path === '/trending';
+    const items = isList ? resources.slice(0,120) : [];
+    const body = { title: route.title || 'WebAtlas', description: route.description, links: categoryLinks, items: isList ? resources.slice(0,80) : [] };
     const snapshot = { resources: slim(items), categories: catsSlim, collections: [] };
     writeRoute(route.path, applySeo(template, { ...route, body, snapshot }));
     count++;
