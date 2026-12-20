@@ -24,6 +24,7 @@ export default function Navbar() {
   const close = () => setOpen(false);
 
   return (
+    <>
     <header className="fixed top-0 left-0 right-0 z-[100] bg-surface/95 backdrop-blur-md">
       <div className="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl h-16 flex items-center justify-between gap-md">
         <Link
@@ -110,8 +111,10 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile drawer */}
-      <div className={`lg:hidden fixed inset-0 z-[60] ${open ? 'pointer-events-auto' : 'pointer-events-none'}`} aria-hidden={!open}>
+          </header>
+
+    {/* Mobile drawer */}
+      <div className={`lg:hidden fixed inset-0 z-[200] ${open ? 'pointer-events-auto' : 'pointer-events-none'}`} aria-hidden={!open}>
         <button
           type="button"
           aria-label="Close menu overlay"
@@ -169,6 +172,7 @@ export default function Navbar() {
           </div>
         </div>
       </div>
-    </header>
+
+    </>
   );
 }
