@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Search, Eye } from 'lucide-react';
+import { Search, Eye, PanelLeft, X } from 'lucide-react';
 import { api } from '../../utils/api';
 
 const CATEGORIES = ['All', 'Developer', 'Design', 'Productivity', 'Indie Web'];
@@ -21,6 +21,7 @@ export default function BlogListPage() {
   const [activeTag, setActiveTag] = useState('All');
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [newsletterDone, setNewsletterDone] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   useEffect(() => {
     let alive = true;
@@ -77,7 +78,52 @@ export default function BlogListPage() {
         <div className="max-w-[1440px] mx-auto px-md sm:px-lg lg:px-xl py-xl lg:py-2xl">
           <div className="flex flex-col lg:flex-row items-start gap-lg xl:gap-xl">
 
-            <aside aria-label="Blog navigation" className="w-full lg:w-52 shrink-0 lg:sticky lg:top-24 lg:self-start space-y-lg">
+            <div className="lg:hidden w-full">
+              <button type="button" onClick={() => setSidebarOpen(true)} className="inline-flex items-center gap-xs px-md py-2 rounded-full border border-border bg-surface text-on-surface font-label text-label-md">
+                <PanelLeft className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
+                <span>Categories &amp; Menu</span>
+              </button>
+            </div>
+
+            <div className={`lg:hidden fixed inset-0 z-[120] ${sidebarOpen ? 'pointer-events-auto' : 'pointer-events-none'}`} aria-hidden={!sidebarOpen}>
+              <button type="button" aria-label="Close sidebar overlay" onClick={() => setSidebarOpen(false)} className={`absolute inset-0 bg-black/60 transition-opacity duration-300 ${sidebarOpen ? 'opacity-100' : 'opacity-0'}`} />
+              <aside aria-label="Blog navigation mobile" className={`absolute top-0 left-0 bottom-0 w-[min(86vw,320px)] bg-surface border-r border-border p-md overflow-y-auto transition-transform duration-300 ease-[cubic-bezier(.22,1,.36,1)] ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}>
+                <div className="flex items-center justify-between mb-md">
+                  <span className="font-label text-label-md text-on-surface">Blog Menu</span>
+                  <button type="button" aria-label="Close sidebar" onClick={() => setSidebarOpen(false)} className="w-9 h-9 inline-flex items-center justify-center rounded-full border border-border bg-surface text-on-surface"><X className="w-4 h-4" strokeWidth={1.5} /></button>
+                </div>
+                <div className="space-y-lg">
+                  <section className="bg-surface border border-border rounded-2xl p-md space-y-sm">
+                    <h2 className="font-label text-label-md text-on-surface">Categories</h2>
+                    <div className="flex flex-col border-l border-border/60" role="group" aria-label="Sidebar category filter">
+                      {CATEGORIES.map((name) => {
+                        const active = category === name;
+                        const label = name === 'All' ? 'All Articles' : name;
+                        const count = counts[name] || 0;
+                        return (
+                          <button key={name} type="button" onClick={() => { setCategory(name); setSidebarOpen(false); }}
+                            className={`flex items-center justify-between -ml-px pl-sm pr-xs py-1.5 border-l-2 font-body text-body-sm transition-colors text-left ${active ? 'border-primary text-on-background' : 'border-transparent text-text-secondary hover:text-on-background hover:border-border'}`}>
+                            <span>{label}</span>
+                            <span className={`font-mono text-mono-xs tabular-nums ${active ? 'text-primary' : 'text-text-secondary'}`}>{count}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </section>
+                  <section className="bg-surface border border-border rounded-2xl p-md space-y-sm">
+                    <h2 className="font-label text-label-md text-on-surface">Browse WebAtlas</h2>
+                    <nav aria-label="Quick directory links" className="flex flex-col gap-xs font-body text-body-sm text-text-secondary">
+                      <Link to="/lists" onClick={() => setSidebarOpen(false)} className="hover:text-primary transition-colors py-0.5">All Free Tools</Link>
+                      <Link to="/explore" onClick={() => setSidebarOpen(false)} className="hover:text-primary transition-colors py-0.5">Featured Resource</Link>
+                      <Link to="/collections" onClick={() => setSidebarOpen(false)} className="hover:text-primary transition-colors py-0.5">Curated Collections</Link>
+                      <Link to="/admin/blogs" onClick={() => setSidebarOpen(false)} className="hover:text-primary transition-colors py-0.5">Manage Blog (Admin)</Link>
+                    </nav>
+                  </section>
+                </div>
+              </aside>
+            </div>
+
+            <aside aria-label="Blog navigation" className="hidden lg:block w-52 shrink-0 lg:sticky lg:top-24 lg:self-start space-y-lg">
               <section className="bg-surface border border-border rounded-2xl p-md space-y-sm">
                 <h2 className="font-label text-label-md text-on-surface">Categories</h2>
                 <div className="flex flex-col border-l border-border/60" role="group" aria-label="Sidebar category filter">

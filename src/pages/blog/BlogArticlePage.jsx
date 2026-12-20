@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ChevronLeft, Eye, Info } from 'lucide-react';
+import { ChevronLeft, Eye, Info, PanelLeft, X } from 'lucide-react';
 import { api } from '../../utils/api';
 
 function fmtDate(v) {
@@ -21,6 +21,7 @@ export default function BlogArticlePage() {
   const [post, setPost] = useState(null);
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   useEffect(() => {
     let alive = true;
@@ -58,7 +59,37 @@ export default function BlogArticlePage() {
         <div className="max-w-[1440px] mx-auto px-md sm:px-lg lg:px-xl py-xl lg:py-2xl">
           <div className="flex flex-col lg:flex-row items-start gap-lg xl:gap-xl">
 
-            <aside aria-label="Article outline" className="w-full lg:w-52 shrink-0 lg:sticky lg:top-24 lg:self-start space-y-lg">
+            <div className="lg:hidden w-full">
+              <button type="button" onClick={() => setSidebarOpen(true)} className="inline-flex items-center gap-xs px-md py-2 rounded-full border border-border bg-surface text-on-surface font-label text-label-md">
+                <PanelLeft className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
+                <span>Article Menu</span>
+              </button>
+            </div>
+
+            <div className={`lg:hidden fixed inset-0 z-[120] ${sidebarOpen ? 'pointer-events-auto' : 'pointer-events-none'}`} aria-hidden={!sidebarOpen}>
+              <button type="button" aria-label="Close sidebar overlay" onClick={() => setSidebarOpen(false)} className={`absolute inset-0 bg-black/60 transition-opacity duration-300 ${sidebarOpen ? 'opacity-100' : 'opacity-0'}`} />
+              <aside aria-label="Article outline mobile" className={`absolute top-0 left-0 bottom-0 w-[min(86vw,320px)] bg-surface border-r border-border p-md overflow-y-auto transition-transform duration-300 ease-[cubic-bezier(.22,1,.36,1)] ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}>
+                <div className="flex items-center justify-between mb-md">
+                  <span className="font-label text-label-md text-on-surface">Article Menu</span>
+                  <button type="button" aria-label="Close sidebar" onClick={() => setSidebarOpen(false)} className="w-9 h-9 inline-flex items-center justify-center rounded-full border border-border bg-surface text-on-surface"><X className="w-4 h-4" strokeWidth={1.5} /></button>
+                </div>
+                <div className="space-y-lg">
+                  <Link to="/blog" onClick={() => setSidebarOpen(false)} className="inline-flex items-center gap-xs font-label text-label-md text-text-secondary hover:text-primary transition-colors">
+                    <ChevronLeft className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
+                    <span>All Blog Posts</span>
+                  </Link>
+                  <section className="bg-surface border border-border rounded-2xl p-md space-y-sm">
+                    <h2 className="font-label text-label-md text-on-surface">On This Page</h2>
+                    <nav aria-label="Table of contents" className="flex flex-col border-l border-border/60 font-body text-body-sm">
+                      <span className="-ml-px pl-sm py-1.5 border-l-2 border-primary text-on-background">Overview</span>
+                      {bodyBlocks.length > 1 && <span className="-ml-px pl-sm py-1.5 border-l-2 border-transparent text-text-secondary">Details</span>}
+                    </nav>
+                  </section>
+                </div>
+              </aside>
+            </div>
+
+            <aside aria-label="Article outline" className="hidden lg:block w-52 shrink-0 lg:sticky lg:top-24 lg:self-start space-y-lg">
               <Link to="/blog" className="inline-flex items-center gap-xs font-label text-label-md text-text-secondary hover:text-primary transition-colors">
                 <ChevronLeft className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
                 <span>All Blog Posts</span>
