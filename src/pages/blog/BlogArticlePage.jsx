@@ -142,11 +142,7 @@ export default function BlogArticlePage() {
               )}
 
               <div className="max-w-prose mx-auto space-y-lg text-on-background">
-                {bodyBlocks.length > 0 ? bodyBlocks.map((block, i) => (
-                  <p key={i} className="font-body text-body-md text-text-secondary leading-relaxed text-pretty whitespace-pre-line">{block}</p>
-                )) : (
-                  post.excerpt ? <p className="font-body text-body-md text-text-secondary leading-relaxed text-pretty">{post.excerpt}</p> : null
-                )}
+                {hasBlocks ? <BlogContent content={post.content || ''} /> : (post.excerpt ? <p className="font-body text-body-md text-text-secondary leading-relaxed text-pretty">{post.excerpt}</p> : null)}
 
                 <div className="bg-accent-surface border border-border rounded-2xl p-lg space-y-xs">
                   <div className="flex items-center gap-xs">
