@@ -147,9 +147,15 @@ function faqSchema(items) {
   for (const route of staticRoutes) {
     const isList = route.path === '/' || route.path === '/lists' || route.path === '/new' || route.path === '/trending';
     const items = isList ? resources.slice(0,120) : [];
-    const body = { title: route.title || 'WebAtlas', description: route.description, links: categoryLinks, items: isList ? resources.slice(0,80) : [] };
+    const pageTitle = route.path === '/lists' ? 'All listed resources' : (route.title || 'WebAtlas');
+    const pageDesc = route.path === '/lists'
+      ? 'Browse the full WebAtlas directory of useful websites, free tools, and curated resources. Filter by category, pricing, and keyword to find design tools, developer tools, AI tools, learning resources, and more.'
+      : route.description;
+    const body = { title: pageTitle, description: pageDesc, links: categoryLinks, items: isList ? resources.slice(0,80) : [] };
     const snapshot = { resources: slim(items), categories: catsSlim, collections: [] };
-    writeRoute(route.path, applySeo(template, { ...route, body, snapshot }));
+    const routeOut = { ...route, description: pageDesc };
+    if (route.path === '/lists') { routeOut.title = 'Browse All Resources'; routeOut.description = pageDesc; }
+    writeRoute(route.path, applySeo(template, { ...routeOut, body, snapshot }));
     count++;
   }
 
