@@ -29,8 +29,8 @@ export default function AdminLayout() {
   const { user } = useAuth();
 
   useEffect(() => {
-    api.admin.counts()
-      .then((d) => setCounts(d.counts || {}))
+    api('/api/admin/counts')
+      .then((d) => setCounts((d && (d.counts || d)) || {}))
       .catch(() => {});
   }, []);
 
