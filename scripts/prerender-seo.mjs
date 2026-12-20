@@ -39,7 +39,7 @@ function upsertJsonLd(html, data) {
 function bodyHtml({ title, description, links = [], items = [] }) {
   const lis = links.slice(0,40).map(l => `<li><a href="${esc(l.href)}">${esc(l.name)}</a></li>`).join('');
   const cards = items.slice(0,80).map(r => `<li><a href="${SITE}/resource/${encodeURIComponent(r.id)}">${esc(r.name)}</a> - ${esc(truncate(r.description || '', 160))}</li>`).join('');
-  const extra = items.length ? `<p>Showing ${items.length} curated resources on this page.</p>` : '';
+  const extra = items.length ? `<p>Showing ${items.length} curated resources on this page. WebAtlas helps you discover free and useful websites, tools, software, and learning resources across design, development, AI, productivity, marketing, and more. Every listing includes a short description so you can quickly find the right resource.</p>` : '<p>WebAtlas is a curated directory of useful websites, tools, and resources. Browse categories and collections to discover free tools for design, development, AI, learning, productivity, and more.</p>';
   return `<div id="root"><main><header><p>WebAtlas</p><h1>${esc(title || 'WebAtlas')}</h1><p>${esc(description || '')}</p>${extra}</header>${links.length?'<nav aria-label="Categories"><h2>Browse by category</h2><ul>'+lis+'</ul></nav>':''}${items.length?'<section><h2>Resources</h2><ul>'+cards+'</ul></section>':''}<p>WebAtlas is a curated directory of useful websites, tools, and resources. Browse by category, discover new tools, and find free resources for work, learning, and building.</p><p><a href="${SITE}/">Home</a> | <a href="${SITE}/explore">Explore</a> | <a href="${SITE}/lists">All Resources</a> | <a href="${SITE}/categories">Categories</a> | <a href="${SITE}/collections">Collections</a></p></main></div>`;
 }
 
