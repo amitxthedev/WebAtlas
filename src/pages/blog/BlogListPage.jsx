@@ -116,7 +116,6 @@ export default function BlogListPage() {
                       <Link to="/lists" onClick={() => setSidebarOpen(false)} className="hover:text-primary transition-colors py-0.5">All Free Tools</Link>
                       <Link to="/explore" onClick={() => setSidebarOpen(false)} className="hover:text-primary transition-colors py-0.5">Featured Resource</Link>
                       <Link to="/collections" onClick={() => setSidebarOpen(false)} className="hover:text-primary transition-colors py-0.5">Curated Collections</Link>
-                      <Link to="/admin/blogs" onClick={() => setSidebarOpen(false)} className="hover:text-primary transition-colors py-0.5">Manage Blog (Admin)</Link>
                     </nav>
                   </section>
                 </div>
@@ -148,7 +147,6 @@ export default function BlogListPage() {
                   <Link to="/lists" className="hover:text-primary transition-colors py-0.5">All Free Tools</Link>
                   <Link to="/explore" className="hover:text-primary transition-colors py-0.5">Featured Resource</Link>
                   <Link to="/collections" className="hover:text-primary transition-colors py-0.5">Curated Collections</Link>
-                  <Link to="/admin/blogs" className="hover:text-primary transition-colors py-0.5">Manage Blog (Admin)</Link>
                 </nav>
               </section>
             </aside>

@@ -46,14 +46,6 @@ export default function BlogSiteLayout() {
 
           <div className="flex items-center gap-sm shrink-0">
             <Link
-              to="/admin/blogs"
-              className="hidden md:inline-flex items-center gap-xs h-9 px-md rounded-full border border-border bg-surface text-text-secondary hover:text-on-surface font-label text-label-md transition-colors whitespace-nowrap"
-              onClick={close}
-            >
-              <span>Admin</span>
-            </Link>
-
-            <Link
               to="/submit"
               data-component-id="button-with-icon"
               data-component-type="button"
@@ -87,7 +79,7 @@ export default function BlogSiteLayout() {
             <Link to="/" onClick={close} className="font-label text-label-md text-on-surface py-xs">Home</Link>
             <Link to="/lists" onClick={close} className="font-label text-label-md text-text-secondary py-xs">All Lists</Link>
             <Link to="/blog" onClick={close} className="font-label text-label-md text-primary py-xs">Blog</Link>
-            <Link to="/admin/blogs" onClick={close} className="font-label text-label-md text-text-secondary py-xs">Admin Blogs</Link>
+            <Link to="/submit" onClick={close} className="font-label text-label-md text-text-secondary py-xs">Submit Resource</Link>
           </nav>
         </div>
       </header>
