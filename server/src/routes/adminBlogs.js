@@ -2,6 +2,14 @@ import { Router } from 'express';
 import { query } from '../db/pool.js';
 import { requireAuth, requireAdmin } from '../middleware/auth.js';
 
+function toMySQLDate(v) {
+  if (v === null || v === undefined || v === '') return null;
+  const d = new Date(v);
+  if (Number.isNaN(d.getTime())) return null;
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${d.getUTCFullYear()}-${pad(d.getUTCMonth()+1)}-${pad(d.getUTCDate())} ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}:${pad(d.getUTCSeconds())}`;
+}
+
 const router = Router();
 router.use(requireAuth, requireAdmin);
 
@@ -48,7 +56,7 @@ router.post('/', async (req, res, next) => {
     const exists = await query('SELECT id FROM blog_posts WHERE slug = ? LIMIT 1', [slug]);
     if (exists.rows.length) return res.status(409).json({ error: 'Slug already exists' });
     const status = ['draft','published','scheduled'].includes(b.status) ? b.status : 'draft';
-    const publishedAt = b.published_at || (status === 'published' ? new Date() : null);
+    const publishedAt = toMySQLDate(b.published_at) || (status === 'published' ? toMySQLDate(new Date()) : null);
     await query(
       `INSERT INTO blog_posts (slug,title,excerpt,content,category,tags,author_name,author_role,author_avatar,cover_image,status,featured,read_time,views,seo_title,seo_description,published_at)
        VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
@@ -72,7 +80,7 @@ router.put('/:id', async (req, res, next) => {
     const dup = await query('SELECT id FROM blog_posts WHERE slug = ? AND id <> ? LIMIT 1', [slug, req.params.id]);
     if (dup.rows.length) return res.status(409).json({ error: 'Slug already exists' });
     const status = b.status !== undefined ? (['draft','published','scheduled'].includes(b.status) ? b.status : cur.status) : cur.status;
-    let publishedAt = b.published_at !== undefined ? b.published_at : cur.published_at;
+    let publishedAt = b.published_at !== undefined ? toMySQLDate(b.published_at) : toMySQLDate(cur.published_at);
     if (!publishedAt && status === 'published') publishedAt = new Date();
     await query(
       `UPDATE blog_posts SET slug=?, title=?, excerpt=?, content=?, category=?, tags=?, author_name=?, author_role=?, author_avatar=?, cover_image=?, status=?, featured=?, read_time=?, seo_title=?, seo_description=?, published_at=?, updated_at=NOW() WHERE id=?`,
