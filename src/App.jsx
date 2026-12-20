@@ -3,6 +3,7 @@ import MainLayout from './components/layout/MainLayout';
 import AdminLayout from './components/admin/AdminLayout';
 import ProtectedAdminRoute from './components/admin/ProtectedAdminRoute';
 import GoogleOneTap from './components/auth/GoogleOneTap';
+import BlogSiteLayout from './components/blog/BlogSiteLayout';
 import HomePage from './pages/HomePage';
 import AllListsPage from './pages/AllListsPage';
 import ResourceDetailPage from './pages/ResourceDetailPage';
@@ -25,8 +26,9 @@ import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
 import TermsPage from './pages/TermsPage';
 import CookiePolicyPage from './pages/CookiePolicyPage';
 import ChangelogPage from './pages/ChangelogPage';
-import EditorialNotesPage from './pages/EditorialNotesPage';
 import NotFoundPage from './pages/NotFoundPage';
+import BlogListPage from './pages/blog/BlogListPage';
+import BlogArticlePage from './pages/blog/BlogArticlePage';
 import AdminOverviewPage from './pages/admin/AdminOverviewPage';
 import AdminAnalyticsPage from './pages/admin/AdminAnalyticsPage';
 import AdminResourcesPage from './pages/admin/AdminResourcesPage';
@@ -45,6 +47,10 @@ import AdminSearchInsightsPage from './pages/admin/AdminSearchInsightsPage';
 import AdminProfilePage from './pages/admin/AdminProfilePage';
 import AdminErrorStatePage from './pages/admin/AdminErrorStatePage';
 import AdminGeoMonitoringPage from './pages/admin/AdminGeoMonitoringPage';
+import AdminBlogsPage from './pages/admin/blog/AdminBlogsPage';
+import AdminBlogNewPage from './pages/admin/blog/AdminBlogNewPage';
+import AdminBlogEditPage from './pages/admin/blog/AdminBlogEditPage';
+import AdminBlogPreviewPage from './pages/admin/blog/AdminBlogPreviewPage';
 
 export default function App() {
   return (
@@ -84,10 +90,18 @@ export default function App() {
         <Route path="/cookies" element={<CookiePolicyPage />} />
         <Route path="/cookie-policy" element={<CookiePolicyPage />} />
         <Route path="/changelog" element={<ChangelogPage />} />
-        <Route path="/editorial-notes" element={<EditorialNotesPage />} />
-        <Route path="/blog" element={<EditorialNotesPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
+
+      <Route element={<BlogSiteLayout />}>
+        <Route path="/blog" element={<BlogListPage />} />
+        <Route path="/blog/:slug" element={<BlogArticlePage />} />
+      </Route>
+
+      <Route path="/admin/blogs" element={<ProtectedAdminRoute><AdminBlogsPage /></ProtectedAdminRoute>} />
+      <Route path="/admin/blogs/new" element={<ProtectedAdminRoute><AdminBlogNewPage /></ProtectedAdminRoute>} />
+      <Route path="/admin/blogs/:slug/edit" element={<ProtectedAdminRoute><AdminBlogEditPage /></ProtectedAdminRoute>} />
+      <Route path="/admin/blogs/:slug" element={<ProtectedAdminRoute><AdminBlogPreviewPage /></ProtectedAdminRoute>} />
 
       <Route
         path="/admin"
