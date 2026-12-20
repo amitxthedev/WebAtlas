@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ChevronLeft, Eye, Info, PanelLeft, X } from 'lucide-react';
+import BlogContent, { parseBlogContent } from '../../components/blog/BlogContent';
 import { api } from '../../utils/api';
 
 function fmtDate(v) {
@@ -51,7 +52,8 @@ export default function BlogArticlePage() {
     );
   }
 
-  const bodyBlocks = String(post.content || '').split(/\n{2,}/).map((s) => s.trim()).filter(Boolean);
+  const parsed = parseBlogContent(post.content || '');
+  const hasBlocks = (parsed.blocks || []).length > 0;
 
   return (
     <main className="bg-surface">
@@ -82,7 +84,7 @@ export default function BlogArticlePage() {
                     <h2 className="font-label text-label-md text-on-surface">On This Page</h2>
                     <nav aria-label="Table of contents" className="flex flex-col border-l border-border/60 font-body text-body-sm">
                       <span className="-ml-px pl-sm py-1.5 border-l-2 border-primary text-on-background">Overview</span>
-                      {bodyBlocks.length > 1 && <span className="-ml-px pl-sm py-1.5 border-l-2 border-transparent text-text-secondary">Details</span>}
+                      {hasBlocks && (parsed.blocks||[]).length > 1 && <span className="-ml-px pl-sm py-1.5 border-l-2 border-transparent text-text-secondary">Details</span>}
                     </nav>
                   </section>
                 </div>
@@ -98,7 +100,7 @@ export default function BlogArticlePage() {
                 <h2 className="font-label text-label-md text-on-surface">On This Page</h2>
                 <nav aria-label="Table of contents" className="flex flex-col border-l border-border/60 font-body text-body-sm">
                   <span className="-ml-px pl-sm py-1.5 border-l-2 border-primary text-on-background">Overview</span>
-                  {bodyBlocks.length > 1 && <span className="-ml-px pl-sm py-1.5 border-l-2 border-transparent text-text-secondary">Details</span>}
+                  {hasBlocks && (parsed.blocks||[]).length > 1 && <span className="-ml-px pl-sm py-1.5 border-l-2 border-transparent text-text-secondary">Details</span>}
                 </nav>
               </section>
             </aside>

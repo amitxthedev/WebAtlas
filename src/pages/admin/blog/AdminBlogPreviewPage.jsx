@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ExternalLink, Pencil } from 'lucide-react';
 import AdminBlogShell from '../../../components/admin/AdminBlogShell';
+import BlogContent from '../../../components/blog/BlogContent';
 import { api } from '../../../utils/api';
 
 const fmt = (v) => { if (!v) return '—'; const d=new Date(v); return Number.isNaN(d.getTime()) ? '—' : d.toLocaleString('en-US',{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'}); };
@@ -46,10 +47,8 @@ export default function AdminBlogPreviewPage() {
               </div>
             </div>
             {post.cover_image && <div className="rounded-2xl overflow-hidden border border-border bg-surface-elevated aspect-[16/9]"><img src={post.cover_image} alt={post.title} className="w-full h-full object-cover" /></div>}
-            <div className="max-w-prose space-y-md font-body text-body-md text-text-secondary leading-relaxed">
-              {String(post.content || '').split(/\n{2,}/).map(s=>s.trim()).filter(Boolean).map((block, i) => <p key={i} className="whitespace-pre-line">{block}</p>)}
-              {!post.content && post.excerpt && <p>{post.excerpt}</p>}
-              {!post.content && !post.excerpt && <p className="font-mono text-mono-xs text-text-secondary">No content yet.</p>}
+            <div className="max-w-prose">
+              {post.content ? <BlogContent content={post.content} /> : post.excerpt ? <p className="font-body text-body-md text-text-secondary leading-relaxed">{post.excerpt}</p> : <p className="font-mono text-mono-xs text-text-secondary">No content yet.</p>}
             </div>
           </article>
 
