@@ -22,12 +22,26 @@ export function normalizeResource(r) {
   };
 }
 
+function readSnapshot() {
+  try {
+    const snap = typeof window !== 'undefined' ? window.__WEBATLAS_SNAPSHOT__ : null;
+    if (!snap || typeof snap !== 'object') return null;
+    const resources = Array.isArray(snap.resources) ? snap.resources.map(normalizeResource) : [];
+    const categories = Array.isArray(snap.categories) ? snap.categories.map((c) => ({ ...c, id: c.id || c.slug, name: c.name, label: c.name })) : [];
+    const categoryData = {};
+    for (const c of categories) categoryData[c.id] = c;
+    const collections = Array.isArray(snap.collections) ? snap.collections : [];
+    return { resources, categories, categoryData, collections };
+  } catch { return null; }
+}
+
 export function DataProvider({ children }) {
-  const [resources, setResources] = useState([]);
-  const [categories, setCategories] = useState([]);
-  const [categoryData, setCategoryData] = useState({});
-  const [collections, setCollections] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const snap = readSnapshot();
+  const [resources, setResources] = useState(snap?.resources || []);
+  const [categories, setCategories] = useState(snap?.categories || []);
+  const [categoryData, setCategoryData] = useState(snap?.categoryData || {});
+  const [collections, setCollections] = useState(snap?.collections || []);
+  const [loading, setLoading] = useState(!snap);
   const [error, setError] = useState('');
 
   async function load() {

@@ -42,7 +42,7 @@ function bodyHtml({ title, description, links = [], items = [] }) {
   return `<div id="root"><main><header><p>WebAtlas</p><h1>${esc(title || 'WebAtlas')}</h1><p>${esc(description || '')}</p></header>${links.length?'<nav><ul>'+lis+'</ul></nav>':''}${items.length?'<section><h2>Resources</h2><ul>'+cards+'</ul></section>':''}<p><a href="${SITE}/">Home</a> | <a href="${SITE}/explore">Explore</a> | <a href="${SITE}/lists">All Resources</a> | <a href="${SITE}/categories">Categories</a> | <a href="${SITE}/collections">Collections</a></p></main></div>`;
 }
 
-function applySeo(template, { title, description, path, image = `${SITE}/favicon.svg`, type = 'website', noindex = false, jsonLd, body }) {
+function applySeo(template, { title, description, path, image = `${SITE}/favicon.svg`, type = 'website', noindex = false, jsonLd, body, snapshot }) {
   const fullTitle = title ? `${title} | WebAtlas` : 'WebAtlas - The Internet, Better Discovered';
   const desc = truncate(description || 'Discover useful websites, free online tools, AI resources, digital communities, and hidden corners of the internet worth knowing.');
   const url = `${SITE}${path.startsWith('/') ? path : `/${path}`}`;
@@ -63,6 +63,10 @@ function applySeo(template, { title, description, path, image = `${SITE}/favicon
   html = upsertMeta(html, 'name', 'twitter:image', image);
   html = upsertLink(html, 'canonical', url);
   html = upsertJsonLd(html, jsonLd);
+  if (snapshot) {
+    const snap = JSON.stringify(snapshot).replace(/</g,'\\u003c');
+    html = html.replace('</head>', `    <script>window.__WEBATLAS_SNAPSHOT__=${snap}</script>\n  </head>`);
+  }
   if (body) html = html.replace('<div id="root"></div>', bodyHtml(body));
   return html;
 }
@@ -132,9 +136,13 @@ function faqSchema(items) {
 
   let count = 0;
   const categoryLinks = categories.filter(c=>c.id && c.id!=='all').map(c=>({name:c.name, href:`${SITE}/categories/${c.id}`}));
+  const catsSlim = categories.map(c=>({id:c.id||c.slug,name:c.name,description:c.description||'',slug:c.slug||c.id||''}));
+  const slim = (list) => list.map(r=>({id:r.id,name:r.name,description:r.description||'',long_description:r.long_description||'',category_id:r.category_id||r.category,category_label:r.category_label||r.categoryLabel||'',pricing:r.pricing||'',pricing_detail:r.pricing_detail||'',url:r.url,domain:r.domain,tags:r.tags||[],is_new:!!r.is_new,featured:!!r.featured,status:r.status||'published',type:r.type||'Website'}));
   for (const route of staticRoutes) {
-    const body = { title: route.title || 'WebAtlas', description: route.description, links: categoryLinks, items: route.path === '/' || route.path === '/lists' || route.path === '/new' || route.path === '/trending' ? resources.slice(0,24) : [] };
-    writeRoute(route.path, applySeo(template, { ...route, body }));
+    const items = route.path === '/' || route.path === '/lists' || route.path === '/new' || route.path === '/trending' ? resources.slice(0,60) : route.path === '/categories' ? [] : [];
+    const body = { title: route.title || 'WebAtlas', description: route.description, links: categoryLinks, items: items.slice(0,24) };
+    const snapshot = { resources: slim(items), categories: catsSlim, collections: [] };
+    writeRoute(route.path, applySeo(template, { ...route, body, snapshot }));
     count++;
   }
 
@@ -157,6 +165,7 @@ function faqSchema(items) {
       path: `/categories/${id}`,
       jsonLd,
       body: { title: `${name} Tools & Free Resources`, description: cat.description || `Browse curated ${name.toLowerCase()} resources, websites, and free tools on WebAtlas.`, links: categoryLinks, items: resources.filter(r => (r.category_id || r.category) === id).slice(0,30) },
+      snapshot: { resources: slim(resources.filter(r => (r.category_id || r.category) === id).slice(0,120)), categories: catsSlim, collections: [] },
     }));
     count++;
   }
@@ -177,6 +186,7 @@ function faqSchema(items) {
       image: col.image || `${SITE}/favicon.svg`,
       jsonLd,
       body: { title, description: col.description || 'A curated collection of useful resources on WebAtlas.', links: categoryLinks, items: (col.resources || []).slice(0,30) },
+      snapshot: { resources: slim((col.resources || []).slice(0,60)), categories: catsSlim, collections: [col] },
     }));
     count++;
   }
@@ -193,7 +203,8 @@ function faqSchema(items) {
         [`What is ${r.name} used for?`, clean(r.long_description || r.description || `${r.name} is a useful web resource listed on WebAtlas.`)],
       ]),
     ];
-    writeRoute(`/resource/${r.id}`, applySeo(template, { title, description, path: `/resource/${r.id}`, type: 'article', jsonLd, body: { title: r.name, description: clean(r.long_description || r.description || ''), links: [{name: r.category_label || 'Category', href: `${SITE}/categories/${r.category_id || r.category || ''}`},{name:'All resources',href:`${SITE}/lists`}], items: resources.filter(x => (x.category_id||x.category) === (r.category_id||r.category) && x.id !== r.id).slice(0,12) } }));
+    const related = resources.filter(x => (x.category_id||x.category) === (r.category_id||r.category) && x.id !== r.id).slice(0,12);
+    writeRoute(`/resource/${r.id}`, applySeo(template, { title, description, path: `/resource/${r.id}`, type: 'article', jsonLd, body: { title: r.name, description: clean(r.long_description || r.description || ''), links: [{name: r.category_label || 'Category', href: `${SITE}/categories/${r.category_id || r.category || ''}`},{name:'All resources',href:`${SITE}/lists`}], items: related }, snapshot: { resources: slim([r, ...related]), categories: catsSlim, collections: [] } }));
     count++;
   }
 
