@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Eye } from 'lucide-react';
 import AdminBlogShell from '../../../components/admin/AdminBlogShell';
@@ -20,7 +20,52 @@ export default function AdminBlogNewPage() {
   const [form, setForm] = useState(() => makeEmpty(user));
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
+  const contentRef = useRef(null);
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
+
+  const insertAtCursor = (text) => {
+    const el = contentRef.current;
+    setForm((f) => {
+      const current = f.content || '';
+      if (!el) return { ...f, content: (current + (current && !current.endsWith('\n') ? '\n\n' : '') + text) };
+      const start = el.selectionStart ?? current.length;
+      const end = el.selectionEnd ?? current.length;
+      const next = current.slice(0, start) + text + current.slice(end);
+      requestAnimationFrame(() => {
+        el.focus();
+        const pos = start + text.length;
+        el.setSelectionRange(pos, pos);
+      });
+      return { ...f, content: next };
+    });
+  };
+
+  const insertBlock = (type) => {
+    if (type === 'Paragraph') return insertAtCursor('\n\nNew paragraph text...');
+    if (type === 'Heading') return insertAtCursor('\n\n## Section heading\n\n');
+    if (type === 'Quote') return insertAtCursor('\n\n> Add your quote here.\n\n');
+    if (type === 'Table') return insertAtCursor('\n\n| Column 1 | Column 2 | Column 3 |\n| --- | --- | --- |\n| Value | Value | Value |\n\n');
+    if (type === 'Callout') return insertAtCursor('\n\n> Tip: Add a helpful note here.\n\n');
+    if (type === 'Image') {
+      const url = window.prompt('Enter image URL (https://...)');
+      if (!url) return;
+      const alt = window.prompt('Enter image alt text (optional)') || 'Image';
+      return insertAtCursor(`\n\n![${alt}](${url.trim()})\n\n`);
+    }
+    if (type === 'Link') {
+      const label = window.prompt('Link text') || 'link';
+      const url = window.prompt('Enter URL (https://...)');
+      if (!url) return;
+      return insertAtCursor(`[${label}](${url.trim()})`);
+    }
+    if (type === 'LogoLink') {
+      const name = window.prompt('Tool/site name') || 'Tool';
+      const url = window.prompt('Enter URL (https://...)');
+      if (!url) return;
+      const logo = window.prompt('Enter logo image URL (optional)') || '';
+      return insertAtCursor(`\n\n[${logo ? `![${name} logo](${logo.trim()}) ` : ''}${name}](${url.trim()})\n\n`);
+    }
+  };
 
   useEffect(() => {
     setForm((f) => ({
@@ -78,10 +123,10 @@ export default function AdminBlogNewPage() {
               <div className="px-lg py-sm border-b border-border bg-surface-elevated flex flex-wrap items-center gap-xs">
                 <span className="font-mono text-mono-xs text-text-secondary mr-xs">Insert:</span>
                 {['Paragraph','Heading','Image','Quote','Table','Callout'].map((t) => (
-                  <button key={t} type="button" className="px-2.5 py-1 rounded-lg bg-surface border border-border font-label text-label-md text-on-surface hover:border-primary">{t}</button>
+                  <button key={t} type="button" onClick={() => insertBlock(t)} className="px-2.5 py-1 rounded-lg bg-surface border border-border font-label text-label-md text-on-surface hover:border-primary">{t}</button>
                 ))}
-                <button type="button" className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-accent-surface border border-primary/40 font-label text-label-md text-primary hover:border-primary"><span>Link</span></button>
-                <button type="button" className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-accent-surface border border-primary/40 font-label text-label-md text-primary hover:border-primary"><span>Logo + Link</span></button>
+                <button type="button" onClick={() => insertBlock('Link')} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-accent-surface border border-primary/40 font-label text-label-md text-primary hover:border-primary"><span>Link</span></button>
+                <button type="button" onClick={() => insertBlock('LogoLink')} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-accent-surface border border-primary/40 font-label text-label-md text-primary hover:border-primary"><span>Logo + Link</span></button>
               </div>
               <div className="p-lg space-y-md">
                 <div className="bg-background border border-border rounded-xl p-md space-y-xs">
@@ -95,11 +140,11 @@ export default function AdminBlogNewPage() {
                   <div className="flex items-center justify-between gap-sm">
                     <span className="font-mono text-mono-xs text-text-secondary uppercase">Paragraph · Content</span>
                     <div className="flex items-center gap-xs">
-                      <button type="button" className="px-2 py-0.5 rounded bg-surface border border-border font-mono text-mono-xs text-text-secondary hover:text-on-surface hover:border-primary">+ Add Logo</button>
-                      <button type="button" className="px-2 py-0.5 rounded bg-surface border border-border font-mono text-mono-xs text-text-secondary hover:text-on-surface hover:border-primary">+ Add Link</button>
+                      <button type="button" onClick={() => insertBlock('LogoLink')} className="px-2 py-0.5 rounded bg-surface border border-border font-mono text-mono-xs text-text-secondary hover:text-on-surface hover:border-primary">+ Add Logo</button>
+                      <button type="button" onClick={() => insertBlock('Link')} className="px-2 py-0.5 rounded bg-surface border border-border font-mono text-mono-xs text-text-secondary hover:text-on-surface hover:border-primary">+ Add Link</button>
                     </div>
                   </div>
-                  <textarea value={form.content} onChange={set('content')} rows={14} placeholder="Write the real blog post content here..." className="w-full bg-transparent border-0 p-0 font-body text-body-md text-on-surface placeholder:text-text-secondary focus:ring-0" />
+                  <textarea ref={contentRef} value={form.content} onChange={set('content')} rows={14} placeholder="Write the real blog post content here..." className="w-full bg-transparent border-0 p-0 font-body text-body-md text-on-surface placeholder:text-text-secondary focus:ring-0" />
                   <p className="font-mono text-mono-xs text-text-secondary pt-xs border-t border-border/60">Use blank lines between paragraphs. This content is saved as the real post body.</p>
                 </div>
                 <div className="bg-accent-surface border border-border rounded-xl p-md space-y-xs">
@@ -109,10 +154,10 @@ export default function AdminBlogNewPage() {
                   </div>
                   <input type="text" placeholder="Optional tip/callout (visual block)" className="w-full bg-transparent border-0 p-0 font-body text-body-sm text-on-surface focus:ring-0 placeholder:text-text-secondary" />
                 </div>
-                <div className="border border-dashed border-border rounded-xl p-lg text-center space-y-xs">
-                  <p className="font-label text-label-md text-on-surface">Add another block or drop an image here</p>
-                  <p className="font-mono text-mono-xs text-text-secondary">Supports JPG, PNG, WebP up to 4MB · Markdown shortcuts enabled</p>
-                </div>
+                <button type="button" onClick={() => insertBlock('Image')} className="w-full border border-dashed border-border rounded-xl p-lg text-center space-y-xs hover:border-primary/60 transition-colors">
+                  <p className="font-label text-label-md text-on-surface">Add another block or insert an image (URL)</p>
+                  <p className="font-mono text-mono-xs text-text-secondary">Click to insert image by URL · Markdown shortcuts supported in content</p>
+                </button>
               </div>
             </section>
           </div>
