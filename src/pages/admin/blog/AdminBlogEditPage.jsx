@@ -3,10 +3,12 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Eye } from 'lucide-react';
 import AdminBlogShell from '../../../components/admin/AdminBlogShell';
 import { api } from '../../../utils/api';
+import { useAuth } from '../../../context/AuthContext';
 
 export default function AdminBlogEditPage() {
   const { slug } = useParams();
   const nav = useNavigate();
+  const { user } = useAuth();
   const [form, setForm] = useState(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -27,7 +29,19 @@ export default function AdminBlogEditPage() {
     if (!form) return;
     setSaving(true); setError('');
     try {
-      const payload = { ...form, status: nextStatus || form.status, tags: String(form.tags||'').split(',').map(s=>s.trim()).filter(Boolean), published_at: form.published_at || null };
+      const finalStatus = nextStatus || form.status;
+      const autoDate = (finalStatus === 'published' || finalStatus === 'scheduled')
+        ? (form.published_at || new Date().toISOString())
+        : (form.published_at || null);
+      const payload = {
+        ...form,
+        status: finalStatus,
+        author_name: user?.name || form.author_name || '',
+        author_role: 'Admin',
+        author_avatar: user?.avatar_url || form.author_avatar || '',
+        tags: String(form.tags||'').split(',').map(s=>s.trim()).filter(Boolean),
+        published_at: autoDate,
+      };
       const d = await api(`/api/admin/blogs/${form.id}`, { method: 'PUT', body: JSON.stringify(payload) });
       nav(`/admin/blogs/${d.item.slug}/edit`, { replace: true });
       setForm((f)=>({ ...f, ...d.item, tags: Array.isArray(d.item.tags)?d.item.tags.join(', '):(d.item.tags||''), published_at: d.item.published_at ? new Date(d.item.published_at).toISOString().slice(0,16) : '' }));
@@ -63,9 +77,22 @@ export default function AdminBlogEditPage() {
               <div className="flex items-center justify-between"><h2 className="font-display text-headline-sm text-on-surface">Publishing</h2><span className="font-mono text-mono-xs px-2.5 py-0.5 rounded-full bg-accent-surface text-on-accent-surface border border-border">{form.status}</span></div>
               <div className="space-y-sm">
                 <div><label className="block font-label text-label-md text-text-secondary mb-1">Status</label><select value={form.status||'draft'} onChange={set('status')} className="w-full bg-background border border-border rounded-xl px-md py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-0"><option value="published">Published</option><option value="draft">Draft</option><option value="scheduled">Scheduled</option></select></div>
-                <div><label className="block font-label text-label-md text-text-secondary mb-1">Publish Date &amp; Time</label><input value={form.published_at||''} onChange={set('published_at')} type="datetime-local" className="w-full bg-background border border-border rounded-xl px-md py-2 font-mono text-mono-xs text-on-surface focus:border-primary focus:ring-0" /></div>
-                <div><label className="block font-label text-label-md text-text-secondary mb-1">Author Name</label><input value={form.author_name||''} onChange={set('author_name')} className="w-full bg-background border border-border rounded-xl px-md py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-0" /></div>
-                <div><label className="block font-label text-label-md text-text-secondary mb-1">Author Role</label><input value={form.author_role||''} onChange={set('author_role')} className="w-full bg-background border border-border rounded-xl px-md py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-0" /></div>
+                <div>
+                  <label className="block font-label text-label-md text-text-secondary mb-1">Publish Date &amp; Time</label>
+                  <input value={form.published_at ? new Date(form.published_at).toLocaleString() : 'Auto-set on publish'} readOnly disabled className="w-full bg-surface-elevated border border-border rounded-xl px-md py-2 font-mono text-mono-xs text-text-secondary opacity-100" />
+                  <p className="font-mono text-mono-xs text-text-secondary mt-1">Automatically set when published.</p>
+                </div>
+                <div>
+                  <label className="block font-label text-label-md text-text-secondary mb-1">Author</label>
+                  <div className="flex items-center gap-sm bg-surface-elevated border border-border rounded-xl px-md py-2">
+                    {(form.author_avatar || user?.avatar_url) ? <img src={form.author_avatar || user?.avatar_url} alt={form.author_name || 'Author'} className="w-8 h-8 rounded-full object-cover border border-border" referrerPolicy="no-referrer" /> : <div className="w-8 h-8 rounded-full bg-accent-surface border border-border" />}
+                    <div className="min-w-0">
+                      <p className="font-label text-label-md text-on-surface truncate">{form.author_name || user?.name || 'Admin'}</p>
+                      <p className="font-mono text-mono-xs text-text-secondary truncate">{form.author_role || 'Admin'}</p>
+                    </div>
+                  </div>
+                  <p className="font-mono text-mono-xs text-text-secondary mt-1">Fetched from your Google account (not editable).</p>
+                </div>
               </div>
             </section>
             <section className="bg-surface border border-border rounded-2xl p-lg space-y-md">
