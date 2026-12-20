@@ -79,10 +79,23 @@ export default function AdminBlogsPage() {
               <select value={cat} onChange={(e) => setCat(e.target.value)} aria-label="Category" className="bg-background border border-border rounded-full px-md py-1.5 font-label text-label-md text-on-surface focus:border-primary focus:ring-0">
                 <option value="All">All Categories</option><option value="Developer">Developer</option><option value="Design">Design</option><option value="Productivity">Productivity</option><option value="Indie Web">Indie Web</option>
               </select>
+              <select aria-label="Author" className="bg-background border border-border rounded-full px-md py-1.5 font-label text-label-md text-on-surface focus:border-primary focus:ring-0">
+                <option>All Authors</option>
+                <option>Amit Raj</option>
+              </select>
+              <select aria-label="Date range" className="bg-background border border-border rounded-full px-md py-1.5 font-label text-label-md text-on-surface focus:border-primary focus:ring-0">
+                <option>All time</option>
+                <option>Last 30 days</option>
+                <option>Last 90 days</option>
+              </select>
             </div>
           </div>
           <div className="flex flex-wrap items-center justify-between gap-sm pt-sm border-t border-border">
-            <div className="flex items-center gap-sm"><span className="font-mono text-mono-xs text-text-secondary tabular-nums">{selectedCount} selected</span></div>
+            <div className="flex items-center gap-sm">
+              <span className="font-mono text-mono-xs text-text-secondary tabular-nums">{selectedCount} selected</span>
+              <button type="button" className="px-3 py-1 rounded-full bg-background border border-border font-label text-label-md text-text-secondary hover:text-on-surface transition-colors">Publish Selected</button>
+              <button type="button" className="px-3 py-1 rounded-full bg-background border border-border font-label text-label-md text-text-secondary hover:text-on-surface transition-colors">Move to Draft</button>
+            </div>
             <span className="font-mono text-mono-xs text-text-secondary tabular-nums">Sorted by latest updated</span>
           </div>
         </section>
@@ -125,6 +138,7 @@ export default function AdminBlogsPage() {
                       <div className="inline-flex items-center gap-xs">
                         <Link to={`/admin/blogs/${post.slug}`} className="px-2.5 py-1 rounded-full bg-background border border-border font-label text-label-md text-on-surface hover:border-primary">View</Link>
                         <Link to={`/admin/blogs/${post.slug}/edit`} className="px-2.5 py-1 rounded-full bg-primary text-on-primary font-label text-label-md hover:bg-primary-hover">Edit</Link>
+                        <button type="button" className="px-2.5 py-1 rounded-full bg-background border border-border font-label text-label-md text-text-secondary hover:text-on-surface">Duplicate</button>
                         <button type="button" onClick={() => onDelete(post.id)} className="px-2.5 py-1 rounded-full bg-badge-new text-on-badge-new font-label text-label-md hover:opacity-90">Delete</button>
                       </div>
                     </td>
