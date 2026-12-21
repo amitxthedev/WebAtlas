@@ -51,7 +51,7 @@ router.get('/:slug', async (req,res,next)=>{
     if(!r.rows[0]) return res.status(404).json({ error: 'Skill not found' });
     const item = shape(r.rows[0]);
     if (item.status !== 'published') return res.status(404).json({ error: 'Skill not found' });
-    const rel = await query('SELECT slug, skill_name, short_description, primary_category, author_org, source_type FROM ai_skills WHERE status='published' AND primary_category = ? AND slug <> ? ORDER BY is_featured DESC, skill_name ASC LIMIT 6', [item.primary_category, item.slug]);
+    const rel = await query("SELECT slug, skill_name, short_description, primary_category, author_org, source_type FROM ai_skills WHERE status='published' AND primary_category = ? AND slug <> ? ORDER BY is_featured DESC, skill_name ASC LIMIT 6", [item.primary_category, item.slug]);
     res.json({ item, related: rel.rows });
   } catch(err){ next(err); }
 });
