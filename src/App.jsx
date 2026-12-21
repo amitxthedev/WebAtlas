@@ -51,6 +51,8 @@ import AdminBlogsPage from './pages/admin/blog/AdminBlogsPage';
 import AdminBlogNewPage from './pages/admin/blog/AdminBlogNewPage';
 import AdminBlogEditPage from './pages/admin/blog/AdminBlogEditPage';
 import AdminBlogPreviewPage from './pages/admin/blog/AdminBlogPreviewPage';
+import ContributorsPage from './pages/ContributorsPage';
+import ContributorProfilePage from './pages/ContributorProfilePage';
 
 export default function App() {
   return (

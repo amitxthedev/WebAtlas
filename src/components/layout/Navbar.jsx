@@ -11,6 +11,7 @@ const navItems = [
   { label: 'Trending', to: '/trending' },
   { label: 'New Resources', to: '/new' },
   { label: 'Blog', to: '/blog' },
+  { label: 'Contributors', to: '/contributors' },
   { label: 'Communities', to: '/communities' },
   { label: 'Collections', to: '/collections' },
 ];

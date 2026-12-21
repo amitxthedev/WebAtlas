@@ -1,6 +1,6 @@
 ﻿import { Router } from 'express';
 import { query } from '../db/pool.js';
-import { requireAuth, requireAdmin } from '../middleware/auth.js';
+import { requireAuth, requireAdmin, getOptionalUser } from '../middleware/auth.js';
 
 const router = Router();
 router.get('/', requireAuth, requireAdmin, async (req, res, next) => {

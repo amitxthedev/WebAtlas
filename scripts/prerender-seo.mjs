@@ -144,6 +144,7 @@ function faqSchema(items) {
     { path: '/changelog', title: 'Changelog', description: 'See what is new and updated on WebAtlas.' },
     { path: '/editorial-notes', title: 'Editorial Notes', description: 'Read WebAtlas editorial notes and curation principles.' },
     { path: '/search', title: 'Search Resources', description: 'Search useful websites, free tools, and curated resources on WebAtlas.' },
+    { path: '/contributors', title: 'Contributors', description: 'Meet the WebAtlas contributors discovering and sharing useful free resources. See rankings and approved contributions.' },
   ];
 
   let count = 0;

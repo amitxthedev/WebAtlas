@@ -159,6 +159,8 @@ export async function initDb() {
   await ensureColumn('resources', 'official_url_status', 'VARCHAR(50) NULL');
   await ensureColumn('resources', 'pricing_verified', 'TINYINT(1) NULL');
   await ensureColumn('resources', 'free_plan_verified', 'TINYINT(1) NULL');
+  await ensureColumn('submissions', 'user_id', 'INT NULL');
+  await ensureColumn('submissions', 'approved_at', 'TIMESTAMP NULL');
 }
 
 const isMain = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
