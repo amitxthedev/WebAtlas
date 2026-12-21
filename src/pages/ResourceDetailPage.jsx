@@ -13,9 +13,6 @@ const sideSections = [
   { id: 'related', label: 'Related resources' },
 ];
 
-function getSiteImage(resource) {
-  return `/images/sites/${resource.id}.png`;
-}
 
 function formatDate(value) {
   if (!value) return '';
@@ -66,7 +63,7 @@ export default function ResourceDetailPage() {
   }
 
   const saved = isSaved(resource.id);
-  const previewSrc = getSiteImage(resource);
+  const previewSrc = resourcePreview(resource);
   const typeLabel = resource.category === 'communities' ? 'Community' : (['developer','productivity','design'].includes(resource.category) ? 'Tool' : 'Website');
   const visitLabel = resource.category === 'communities' ? 'Visit Community' : 'Visit Website';
   const relatedLine = resource.category === 'communities' ? `More communities and resources in ${resource.categoryLabel}.` : `More tools in ${resource.categoryLabel} workflows.`;
@@ -291,7 +288,7 @@ export default function ResourceDetailPage() {
                             alt={`${resource.name} website preview`}
                             className="w-full h-full object-cover object-top"
                             loading="lazy"
-                            onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = resource.preview || '/images/workspace.png'; }}
+                            onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = resourceLogo(resource); e.currentTarget.className = 'w-full h-40 object-contain p-8 bg-surface-elevated block'; }}
                           />
                         </div>
                       </div>
