@@ -143,7 +143,49 @@ async function ensureColumn(table, column, definition) {
     'SELECT COUNT(*) AS c FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND COLUMN_NAME = ?',
     [table, column]
   );
-  if (!rows[0].c) await pool.query(`ALTER TABLE \`${table}\` ADD COLUMN \`${column}\` ${definition}`);
+  if (!rows[0].c) await pool.query(`ALTER TABLE \`${table}\` ADD COLUMN \`${column}\` ${definition}`),
+`CREATE TABLE IF NOT EXISTS ai_skills (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  slug VARCHAR(255) NOT NULL UNIQUE,
+  skill_name VARCHAR(255) NOT NULL,
+  short_description TEXT,
+  long_description LONGTEXT,
+  official_repo_url TEXT,
+  skill_path VARCHAR(500),
+  skill_url TEXT,
+  skill_md_url TEXT,
+  author_org VARCHAR(255),
+  license_name VARCHAR(255),
+  supported_agents JSON,
+  supported_technologies JSON,
+  primary_category VARCHAR(255),
+  secondary_categories JSON,
+  tags JSON,
+  install_instructions LONGTEXT,
+  usage_examples LONGTEXT,
+  last_repo_update_at DATETIME NULL,
+  github_stars INT NULL,
+  source_type ENUM('official','community','awesome_list','marketplace') NOT NULL DEFAULT 'community',
+  verification_status ENUM('pending_review','source_checked','license_verified','verified','rejected') NOT NULL DEFAULT 'pending_review',
+  security_notes TEXT,
+  research_date DATE NULL,
+  last_verified_at DATE NULL,
+  status ENUM('draft','pending_review','published','rejected') NOT NULL DEFAULT 'pending_review',
+  is_featured TINYINT(1) NOT NULL DEFAULT 0,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+),
+`CREATE TABLE IF NOT EXISTS ai_skill_sources (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  skill_id INT NOT NULL,
+  source_url TEXT,
+  source_repo VARCHAR(500),
+  source_kind VARCHAR(100),
+  discovered_at DATE NULL,
+  notes TEXT,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_skill_source FOREIGN KEY (skill_id) REFERENCES ai_skills(id) ON DELETE CASCADE
+);
 }
 
 export async function initDb() {

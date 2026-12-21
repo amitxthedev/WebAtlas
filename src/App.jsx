@@ -47,6 +47,7 @@ import AdminSearchInsightsPage from './pages/admin/AdminSearchInsightsPage';
 import AdminProfilePage from './pages/admin/AdminProfilePage';
 import AdminErrorStatePage from './pages/admin/AdminErrorStatePage';
 import AdminGeoMonitoringPage from './pages/admin/AdminGeoMonitoringPage';
+import AdminAISkillsPage from './pages/admin/AdminAISkillsPage';
 import AdminBlogsPage from './pages/admin/blog/AdminBlogsPage';
 import AdminBlogNewPage from './pages/admin/blog/AdminBlogNewPage';
 import AdminBlogEditPage from './pages/admin/blog/AdminBlogEditPage';

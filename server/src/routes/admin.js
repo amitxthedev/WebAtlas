@@ -34,4 +34,14 @@ router.get('/search-insights', requireAuth, requireAdmin, async (_req, res, next
     res.json({ top: top.rows, zero: zero.rows });
   } catch (err) { next(err); }
 });
+router.get('/counts', requireAuth, requireAdmin, async (_req, res, next) => {
+  try {
+    const [resources, submissions, aiSkills] = await Promise.all([
+      query("SELECT COUNT(*) AS c FROM resources"),
+      query("SELECT COUNT(*) AS c FROM submissions WHERE status='pending'"),
+      query("SELECT COUNT(*) AS c FROM ai_skills WHERE status='pending_review'"),
+    ]);
+    res.json({ counts: { resources: Number(resources.rows[0]?.c||0), submissions: Number(submissions.rows[0]?.c||0), ai_skills: Number(aiSkills.rows[0]?.c||0) } });
+  } catch (err) { next(err); }
+});
 export default router;

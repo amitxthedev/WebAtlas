@@ -1,0 +1,3862 @@
+{
+  "generated_at": "2026-12-21",
+  "status": "research_draft_pending_review",
+  "policy": {
+    "no_fake_data": true,
+    "no_script_execution": true,
+    "publish_only_after_review": true,
+    "ranking_note": "Category picks are curated from verified official/vendor repos; not a global popularity ranking."
+  },
+  "source_repos": [
+    {
+      "repo": "anthropics/skills",
+      "url": "https://github.com/anthropics/skills",
+      "stars": 210486,
+      "checked_at": "2026-12-21"
+    },
+    {
+      "repo": "openai/skills",
+      "url": "https://github.com/openai/skills",
+      "stars": null,
+      "checked_at": "2026-12-21"
+    },
+    {
+      "repo": "vercel-labs/agent-skills",
+      "url": "https://github.com/vercel-labs/agent-skills",
+      "stars": 36188,
+      "checked_at": "2026-12-21"
+    },
+    {
+      "repo": "remotion-dev/skills",
+      "url": "https://github.com/remotion-dev/skills",
+      "stars": null,
+      "checked_at": "2026-12-21"
+    },
+    {
+      "repo": "stripe/ai",
+      "url": "https://github.com/stripe/ai",
+      "stars": null,
+      "checked_at": "2026-12-21"
+    },
+    {
+      "repo": "cloudflare/skills",
+      "url": "https://github.com/cloudflare/skills",
+      "stars": null,
+      "checked_at": "2026-12-21"
+    },
+    {
+      "repo": "supabase/agent-skills",
+      "url": "https://github.com/supabase/agent-skills",
+      "stars": null,
+      "checked_at": "2026-12-21"
+    }
+  ],
+  "total_entries": 100,
+  "categories": [
+    {
+      "category": "AI & Machine Learning",
+      "count": 5
+    },
+    {
+      "category": "API Integrations & Payments",
+      "count": 5
+    },
+    {
+      "category": "Audio & Speech",
+      "count": 5
+    },
+    {
+      "category": "Automation & Workflows",
+      "count": 5
+    },
+    {
+      "category": "Backend Development",
+      "count": 5
+    },
+    {
+      "category": "Business & Productivity",
+      "count": 5
+    },
+    {
+      "category": "Cloud & DevOps",
+      "count": 5
+    },
+    {
+      "category": "Cybersecurity",
+      "count": 5
+    },
+    {
+      "category": "Data Science & Analytics",
+      "count": 5
+    },
+    {
+      "category": "Database & Data Engineering",
+      "count": 5
+    },
+    {
+      "category": "Documentation & Knowledge",
+      "count": 5
+    },
+    {
+      "category": "Frontend Development",
+      "count": 5
+    },
+    {
+      "category": "Graphic Design",
+      "count": 5
+    },
+    {
+      "category": "Mobile & Desktop Apps",
+      "count": 5
+    },
+    {
+      "category": "Programming & Coding",
+      "count": 5
+    },
+    {
+      "category": "Quality Assurance & Testing",
+      "count": 5
+    },
+    {
+      "category": "Research & Analysis",
+      "count": 5
+    },
+    {
+      "category": "UI/UX Design",
+      "count": 5
+    },
+    {
+      "category": "Video, Motion & Media",
+      "count": 5
+    },
+    {
+      "category": "Writing & Content",
+      "count": 5
+    }
+  ],
+  "items": [
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "vercel-react-best-practices",
+      "slug": "vercel-react-best-practices",
+      "short_description": "React and Next.js performance optimization guidelines from Vercel Engineering.",
+      "official_repo_url": "https://github.com/vercel-labs/agent-skills",
+      "skill_path": "skills/react-best-practices",
+      "skill_url": "https://github.com/vercel-labs/agent-skills/tree/main/skills/react-best-practices",
+      "skill_md_url": "https://raw.githubusercontent.com/vercel-labs/agent-skills/main/skills/react-best-practices/SKILL.md",
+      "author_org": "Vercel",
+      "license": "MIT",
+      "supported_agents": [
+        "Unknown"
+      ],
+      "supported_technologies": [
+        "React",
+        "Next.js"
+      ],
+      "primary_category": "Frontend Development",
+      "secondary_categories": [
+        "Programming & Coding",
+        "Quality Assurance"
+      ],
+      "tags": [
+        "react",
+        "nextjs",
+        "performance"
+      ],
+      "source_type": "official",
+      "rank_in_category": 1
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "vercel-composition-patterns",
+      "slug": "vercel-composition-patterns",
+      "short_description": "React composition patterns for scalable component APIs and architecture.",
+      "official_repo_url": "https://github.com/vercel-labs/agent-skills",
+      "skill_path": "skills/composition-patterns",
+      "skill_url": "https://github.com/vercel-labs/agent-skills/tree/main/skills/composition-patterns",
+      "skill_md_url": "https://raw.githubusercontent.com/vercel-labs/agent-skills/main/skills/composition-patterns/SKILL.md",
+      "author_org": "Vercel",
+      "license": "MIT",
+      "supported_agents": [
+        "Unknown"
+      ],
+      "supported_technologies": [
+        "React"
+      ],
+      "primary_category": "Frontend Development",
+      "secondary_categories": [
+        "Programming & Coding"
+      ],
+      "tags": [
+        "react",
+        "patterns",
+        "components"
+      ],
+      "source_type": "official",
+      "rank_in_category": 2
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "vercel-react-view-transitions",
+      "slug": "vercel-react-view-transitions",
+      "short_description": "Guidance for React View Transitions API animations and route transitions.",
+      "official_repo_url": "https://github.com/vercel-labs/agent-skills",
+      "skill_path": "skills/react-view-transitions",
+      "skill_url": "https://github.com/vercel-labs/agent-skills/tree/main/skills/react-view-transitions",
+      "skill_md_url": "https://raw.githubusercontent.com/vercel-labs/agent-skills/main/skills/react-view-transitions/SKILL.md",
+      "author_org": "Vercel",
+      "license": "MIT",
+      "supported_agents": [
+        "Unknown"
+      ],
+      "supported_technologies": [
+        "React",
+        "Next.js"
+      ],
+      "primary_category": "Frontend Development",
+      "secondary_categories": [
+        "UI/UX Design"
+      ],
+      "tags": [
+        "react",
+        "animations",
+        "view-transitions"
+      ],
+      "source_type": "official",
+      "rank_in_category": 3
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "web-design-guidelines",
+      "slug": "web-design-guidelines",
+      "short_description": "Review UI code for web interface guideline compliance (UX/accessibility/audit).",
+      "official_repo_url": "https://github.com/vercel-labs/agent-skills",
+      "skill_path": "skills/web-design-guidelines",
+      "skill_url": "https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines",
+      "skill_md_url": "https://raw.githubusercontent.com/vercel-labs/agent-skills/main/skills/web-design-guidelines/SKILL.md",
+      "author_org": "Vercel",
+      "license": "Unknown",
+      "supported_agents": [
+        "Unknown"
+      ],
+      "supported_technologies": [
+        "Web UI"
+      ],
+      "primary_category": "Frontend Development",
+      "secondary_categories": [
+        "UI/UX Design",
+        "Quality Assurance"
+      ],
+      "tags": [
+        "ui",
+        "accessibility",
+        "audit"
+      ],
+      "source_type": "official",
+      "rank_in_category": 4
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "figma-implement-design",
+      "slug": "figma-implement-design",
+      "short_description": "Implement designs from Figma into code workflows.",
+      "official_repo_url": "https://github.com/openai/skills",
+      "skill_path": "skills/.curated/figma-implement-design",
+      "skill_url": "https://github.com/openai/skills/tree/main/skills/.curated/figma-implement-design",
+      "skill_md_url": "https://raw.githubusercontent.com/openai/skills/main/skills/.curated/figma-implement-design/SKILL.md",
+      "author_org": "OpenAI",
+      "license": "Unknown",
+      "supported_agents": [
+        "Codex"
+      ],
+      "supported_technologies": [
+        "Figma",
+        "Frontend"
+      ],
+      "primary_category": "Frontend Development",
+      "secondary_categories": [
+        "UI/UX Design",
+        "Programming & Coding"
+      ],
+      "tags": [
+        "figma",
+        "design-to-code"
+      ],
+      "source_type": "official",
+      "rank_in_category": 5
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "frontend-design",
+      "slug": "frontend-design",
+      "short_description": "Guidance for distinctive, intentional visual UI design and aesthetic direction.",
+      "official_repo_url": "https://github.com/anthropics/skills",
+      "skill_path": "skills/frontend-design",
+      "skill_url": "https://github.com/anthropics/skills/tree/main/skills/frontend-design",
+      "skill_md_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/SKILL.md",
+      "author_org": "Anthropic",
+      "license": "See LICENSE.txt",
+      "supported_agents": [
+        "Claude"
+      ],
+      "supported_technologies": [
+        "Web UI"
+      ],
+      "primary_category": "UI/UX Design",
+      "secondary_categories": [
+        "Frontend Development",
+        "Graphic Design"
+      ],
+      "tags": [
+        "design",
+        "ui",
+        "typography"
+      ],
+      "source_type": "official",
+      "rank_in_category": 1
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "figma",
+      "slug": "figma",
+      "short_description": "Figma workflow skill for design tasks.",
+      "official_repo_url": "https://github.com/openai/skills",
+      "skill_path": "skills/.curated/figma",
+      "skill_url": "https://github.com/openai/skills/tree/main/skills/.curated/figma",
+      "skill_md_url": "https://raw.githubusercontent.com/openai/skills/main/skills/.curated/figma/SKILL.md",
+      "author_org": "OpenAI",
+      "license": "Unknown",
+      "supported_agents": [
+        "Codex"
+      ],
+      "supported_technologies": [
+        "Figma"
+      ],
+      "primary_category": "UI/UX Design",
+      "secondary_categories": [
+        "Frontend Development",
+        "Graphic Design"
+      ],
+      "tags": [
+        "figma",
+        "design"
+      ],
+      "source_type": "official",
+      "rank_in_category": 2
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "figma-use",
+      "slug": "figma-use",
+      "short_description": "Use Figma in agent workflows.",
+      "official_repo_url": "https://github.com/openai/skills",
+      "skill_path": "skills/.curated/figma-use",
+      "skill_url": "https://github.com/openai/skills/tree/main/skills/.curated/figma-use",
+      "skill_md_url": "https://raw.githubusercontent.com/openai/skills/main/skills/.curated/figma-use/SKILL.md",
+      "author_org": "OpenAI",
+      "license": "Unknown",
+      "supported_agents": [
+        "Codex"
+      ],
+      "supported_technologies": [
+        "Figma"
+      ],
+      "primary_category": "UI/UX Design",
+      "secondary_categories": [
+        "Frontend Development"
+      ],
+      "tags": [
+        "figma",
+        "workflow"
+      ],
+      "source_type": "official",
+      "rank_in_category": 3
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "figma-create-design-system-rules",
+      "slug": "figma-create-design-system-rules",
+      "short_description": "Create design system rules in Figma workflows.",
+      "official_repo_url": "https://github.com/openai/skills",
+      "skill_path": "skills/.curated/figma-create-design-system-rules",
+      "skill_url": "https://github.com/openai/skills/tree/main/skills/.curated/figma-create-design-system-rules",
+      "skill_md_url": "https://raw.githubusercontent.com/openai/skills/main/skills/.curated/figma-create-design-system-rules/SKILL.md",
+      "author_org": "OpenAI",
+      "license": "Unknown",
+      "supported_agents": [
+        "Codex"
+      ],
+      "supported_technologies": [
+        "Figma"
+      ],
+      "primary_category": "UI/UX Design",
+      "secondary_categories": [
+        "Graphic Design",
+        "Frontend Development"
+      ],
+      "tags": [
+        "figma",
+        "design-system"
+      ],
+      "source_type": "official",
+      "rank_in_category": 4
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "figma-generate-library",
+      "slug": "figma-generate-library",
+      "short_description": "Generate Figma component libraries/design systems.",
+      "official_repo_url": "https://github.com/openai/skills",
+      "skill_path": "skills/.curated/figma-generate-library",
+      "skill_url": "https://github.com/openai/skills/tree/main/skills/.curated/figma-generate-library",
+      "skill_md_url": "https://raw.githubusercontent.com/openai/skills/main/skills/.curated/figma-generate-library/SKILL.md",
+      "author_org": "OpenAI",
+      "license": "Unknown",
+      "supported_agents": [
+        "Codex"
+      ],
+      "supported_technologies": [
+        "Figma"
+      ],
+      "primary_category": "UI/UX Design",
+      "secondary_categories": [
+        "Graphic Design",
+        "Frontend Development"
+      ],
+      "tags": [
+        "figma",
+        "library",
+        "components"
+      ],
+      "source_type": "official",
+      "rank_in_category": 5
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "algorithmic-art",
+      "slug": "algorithmic-art",
+      "short_description": "Create algorithmic/generative art using code-based workflows.",
+      "official_repo_url": "https://github.com/anthropics/skills",
+      "skill_path": "skills/algorithmic-art",
+      "skill_url": "https://github.com/anthropics/skills/tree/main/skills/algorithmic-art",
+      "skill_md_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/algorithmic-art/SKILL.md",
+      "author_org": "Anthropic",
+      "license": "See LICENSE.txt",
+      "supported_agents": [
+        "Claude"
+      ],
+      "supported_technologies": [
+        "Creative coding"
+      ],
+      "primary_category": "Graphic Design",
+      "secondary_categories": [
+        "Programming & Coding"
+      ],
+      "tags": [
+        "generative-art",
+        "creative-coding"
+      ],
+      "source_type": "official",
+      "rank_in_category": 1
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "canvas-design",
+      "slug": "canvas-design",
+      "short_description": "Design and generate visual canvas-based outputs.",
+      "official_repo_url": "https://github.com/anthropics/skills",
+      "skill_path": "skills/canvas-design",
+      "skill_url": "https://github.com/anthropics/skills/tree/main/skills/canvas-design",
+      "skill_md_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/SKILL.md",
+      "author_org": "Anthropic",
+      "license": "See LICENSE.txt",
+      "supported_agents": [
+        "Claude"
+      ],
+      "supported_technologies": [
+        "Design"
+      ],
+      "primary_category": "Graphic Design",
+      "secondary_categories": [
+        "UI/UX Design"
+      ],
+      "tags": [
+        "canvas",
+        "visual-design"
+      ],
+      "source_type": "official",
+      "rank_in_category": 2
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "brand-guidelines",
+      "slug": "brand-guidelines",
+      "short_description": "Apply brand guideline constraints and styling.",
+      "official_repo_url": "https://github.com/anthropics/skills",
+      "skill_path": "skills/brand-guidelines",
+      "skill_url": "https://github.com/anthropics/skills/tree/main/skills/brand-guidelines",
+      "skill_md_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/brand-guidelines/SKILL.md",
+      "author_org": "Anthropic",
+      "license": "See LICENSE.txt",
+      "supported_agents": [
+        "Claude"
+      ],
+      "supported_technologies": [
+        "Branding"
+      ],
+      "primary_category": "Graphic Design",
+      "secondary_categories": [
+        "Business & Productivity",
+        "Marketing & Growth"
+      ],
+      "tags": [
+        "brand",
+        "guidelines"
+      ],
+      "source_type": "official",
+      "rank_in_category": 3
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "theme-factory",
+      "slug": "theme-factory",
+      "short_description": "Generate or apply themes for artifacts and designs.",
+      "official_repo_url": "https://github.com/anthropics/skills",
+      "skill_path": "skills/theme-factory",
+      "skill_url": "https://github.com/anthropics/skills/tree/main/skills/theme-factory",
+      "skill_md_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/theme-factory/SKILL.md",
+      "author_org": "Anthropic",
+      "license": "See LICENSE.txt",
+      "supported_agents": [
+        "Claude"
+      ],
+      "supported_technologies": [
+        "UI",
+        "Design"
+      ],
+      "primary_category": "Graphic Design",
+      "secondary_categories": [
+        "Frontend Development",
+        "UI/UX Design"
+      ],
+      "tags": [
+        "themes",
+        "design"
+      ],
+      "source_type": "official",
+      "rank_in_category": 4
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "figma-generate-design",
+      "slug": "figma-generate-design",
+      "short_description": "Generate designs in Figma workflows.",
+      "official_repo_url": "https://github.com/openai/skills",
+      "skill_path": "skills/.curated/figma-generate-design",
+      "skill_url": "https://github.com/openai/skills/tree/main/skills/.curated/figma-generate-design",
+      "skill_md_url": "https://raw.githubusercontent.com/openai/skills/main/skills/.curated/figma-generate-design/SKILL.md",
+      "author_org": "OpenAI",
+      "license": "Unknown",
+      "supported_agents": [
+        "Codex"
+      ],
+      "supported_technologies": [
+        "Figma"
+      ],
+      "primary_category": "Graphic Design",
+      "secondary_categories": [
+        "UI/UX Design"
+      ],
+      "tags": [
+        "figma",
+        "generation",
+        "design"
+      ],
+      "source_type": "official",
+      "rank_in_category": 5
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "aspnet-core",
+      "slug": "aspnet-core",
+      "short_description": "ASP.NET Core development skill.",
+      "official_repo_url": "https://github.com/openai/skills",
+      "skill_path": "skills/.curated/aspnet-core",
+      "skill_url": "https://github.com/openai/skills/tree/main/skills/.curated/aspnet-core",
+      "skill_md_url": "https://raw.githubusercontent.com/openai/skills/main/skills/.curated/aspnet-core/SKILL.md",
+      "author_org": "OpenAI",
+      "license": "Unknown",
+      "supported_agents": [
+        "Codex"
+      ],
+      "supported_technologies": [
+        ".NET",
+        "ASP.NET Core"
+      ],
+      "primary_category": "Backend Development",
+      "secondary_categories": [
+        "Programming & Coding"
+      ],
+      "tags": [
+        "aspnet",
+        "dotnet",
+        "backend"
+      ],
+      "source_type": "official",
+      "rank_in_category": 1
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "supabase-postgres-best-practices",
+      "slug": "supabase-postgres-best-practices",
+      "short_description": "Postgres best practices skill from Supabase agent skills.",
+      "official_repo_url": "https://github.com/supabase/agent-skills",
+      "skill_path": "skills/supabase-postgres-best-practices",
+      "skill_url": "https://github.com/supabase/agent-skills/tree/main/skills/supabase-postgres-best-practices",
+      "skill_md_url": "https://raw.githubusercontent.com/supabase/agent-skills/main/skills/supabase-postgres-best-practices/SKILL.md",
+      "author_org": "Supabase",
+      "license": "Unknown",
+      "supported_agents": [
+        "Unknown"
+      ],
+      "supported_technologies": [
+        "Postgres",
+        "Supabase"
+      ],
+      "primary_category": "Backend Development",
+      "secondary_categories": [
+        "Database Engineering",
+        "Cloud & DevOps"
+      ],
+      "tags": [
+        "postgres",
+        "supabase",
+        "database"
+      ],
+      "source_type": "official",
+      "rank_in_category": 2
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "stripe-best-practices",
+      "slug": "stripe-best-practices",
+      "short_description": "Stripe integration best practices skill.",
+      "official_repo_url": "https://github.com/stripe/ai",
+      "skill_path": "skills/stripe-best-practices",
+      "skill_url": "https://github.com/stripe/ai/tree/main/skills/stripe-best-practices",
+      "skill_md_url": "https://raw.githubusercontent.com/stripe/ai/main/skills/stripe-best-practices/SKILL.md",
+      "author_org": "Stripe",
+      "license": "Unknown",
+      "supported_agents": [
+        "Unknown"
+      ],
+      "supported_technologies": [
+        "Stripe API"
+      ],
+      "primary_category": "Backend Development",
+      "secondary_categories": [
+        "API Integrations & Payments",
+        "E-commerce"
+      ],
+      "tags": [
+        "stripe",
+        "payments",
+        "api"
+      ],
+      "source_type": "official",
+      "rank_in_category": 3
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "cloudflare",
+      "slug": "cloudflare",
+      "short_description": "Cloudflare platform development skill.",
+      "official_repo_url": "https://github.com/cloudflare/skills",
+      "skill_path": "skills/cloudflare",
+      "skill_url": "https://github.com/cloudflare/skills/tree/main/skills/cloudflare",
+      "skill_md_url": "https://raw.githubusercontent.com/cloudflare/skills/main/skills/cloudflare/SKILL.md",
+      "author_org": "Cloudflare",
+      "license": "Unknown",
+      "supported_agents": [
+        "Unknown"
+      ],
+      "supported_technologies": [
+        "Cloudflare"
+      ],
+      "primary_category": "Backend Development",
+      "secondary_categories": [
+        "Cloud & DevOps",
+        "API Integrations & Payments"
+      ],
+      "tags": [
+        "cloudflare",
+        "workers",
+        "edge"
+      ],
+      "source_type": "official",
+      "rank_in_category": 4
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "durable-objects",
+      "slug": "durable-objects",
+      "short_description": "Cloudflare Durable Objects development skill.",
+      "official_repo_url": "https://github.com/cloudflare/skills",
+      "skill_path": "skills/durable-objects",
+      "skill_url": "https://github.com/cloudflare/skills/tree/main/skills/durable-objects",
+      "skill_md_url": "https://raw.githubusercontent.com/cloudflare/skills/main/skills/durable-objects/SKILL.md",
+      "author_org": "Cloudflare",
+      "license": "Unknown",
+      "supported_agents": [
+        "Unknown"
+      ],
+      "supported_technologies": [
+        "Cloudflare Workers"
+      ],
+      "primary_category": "Backend Development",
+      "secondary_categories": [
+        "Cloud & DevOps"
+      ],
+      "tags": [
+        "cloudflare",
+        "durable-objects",
+        "state"
+      ],
+      "source_type": "official",
+      "rank_in_category": 5
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "cloudflare-deploy",
+      "slug": "cloudflare-deploy",
+      "short_description": "Deploy applications/workers using Cloudflare.",
+      "official_repo_url": "https://github.com/openai/skills",
+      "skill_path": "skills/.curated/cloudflare-deploy",
+      "skill_url": "https://github.com/openai/skills/tree/main/skills/.curated/cloudflare-deploy",
+      "skill_md_url": "https://raw.githubusercontent.com/openai/skills/main/skills/.curated/cloudflare-deploy/SKILL.md",
+      "author_org": "OpenAI",
+      "license": "Unknown",
+      "supported_agents": [
+        "Codex"
+      ],
+      "supported_technologies": [
+        "Cloudflare"
+      ],
+      "primary_category": "Cloud & DevOps",
+      "secondary_categories": [
+        "Backend Development",
+        "Automation & Workflows"
+      ],
+      "tags": [
+        "cloudflare",
+        "deploy"
+      ],
+      "source_type": "official",
+      "rank_in_category": 1
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "netlify-deploy",
+      "slug": "netlify-deploy",
+      "short_description": "Deploy projects to Netlify.",
+      "official_repo_url": "https://github.com/openai/skills",
+      "skill_path": "skills/.curated/netlify-deploy",
+      "skill_url": "https://github.com/openai/skills/tree/main/skills/.curated/netlify-deploy",
+      "skill_md_url": "https://raw.githubusercontent.com/openai/skills/main/skills/.curated/netlify-deploy/SKILL.md",
+      "author_org": "OpenAI",
+      "license": "Unknown",
+      "supported_agents": [
+        "Codex"
+      ],
+      "supported_technologies": [
+        "Netlify"
+      ],
+      "primary_category": "Cloud & DevOps",
+      "secondary_categories": [
+        "Frontend Development"
+      ],
+      "tags": [
+        "netlify",
+        "deploy"
+      ],
+      "source_type": "official",
+      "rank_in_category": 2
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "render-deploy",
+      "slug": "render-deploy",
+      "short_description": "Deploy applications to Render.",
+      "official_repo_url": "https://github.com/openai/skills",
+      "skill_path": "skills/.curated/render-deploy",
+      "skill_url": "https://github.com/openai/skills/tree/main/skills/.curated/render-deploy",
+      "skill_md_url": "https://raw.githubusercontent.com/openai/skills/main/skills/.curated/render-deploy/SKILL.md",
+      "author_org": "OpenAI",
+      "license": "Unknown",
+      "supported_agents": [
+        "Codex"
+      ],
+      "supported_technologies": [
+        "Render"
+      ],
+      "primary_category": "Cloud & DevOps",
+      "secondary_categories": [
+        "Backend Development"
+      ],
+      "tags": [
+        "render",
+        "deploy"
+      ],
+      "source_type": "official",
+      "rank_in_category": 3
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "vercel-deploy",
+      "slug": "vercel-deploy",
+      "short_description": "Deploy applications to Vercel.",
+      "official_repo_url": "https://github.com/openai/skills",
+      "skill_path": "skills/.curated/vercel-deploy",
+      "skill_url": "https://github.com/openai/skills/tree/main/skills/.curated/vercel-deploy",
+      "skill_md_url": "https://raw.githubusercontent.com/openai/skills/main/skills/.curated/vercel-deploy/SKILL.md",
+      "author_org": "OpenAI",
+      "license": "Unknown",
+      "supported_agents": [
+        "Codex"
+      ],
+      "supported_technologies": [
+        "Vercel"
+      ],
+      "primary_category": "Cloud & DevOps",
+      "secondary_categories": [
+        "Frontend Development"
+      ],
+      "tags": [
+        "vercel",
+        "deploy"
+      ],
+      "source_type": "official",
+      "rank_in_category": 4
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "deploy-to-vercel",
+      "slug": "deploy-to-vercel",
+      "short_description": "Deploy projects to Vercel (Vercel agent skill).",
+      "official_repo_url": "https://github.com/vercel-labs/agent-skills",
+      "skill_path": "skills/deploy-to-vercel",
+      "skill_url": "https://github.com/vercel-labs/agent-skills/tree/main/skills/deploy-to-vercel",
+      "skill_md_url": "https://raw.githubusercontent.com/vercel-labs/agent-skills/main/skills/deploy-to-vercel/SKILL.md",
+      "author_org": "Vercel",
+      "license": "Unknown",
+      "supported_agents": [
+        "Unknown"
+      ],
+      "supported_technologies": [
+        "Vercel"
+      ],
+      "primary_category": "Cloud & DevOps",
+      "secondary_categories": [
+        "Frontend Development"
+      ],
+      "tags": [
+        "vercel",
+        "deploy"
+      ],
+      "source_type": "official",
+      "rank_in_category": 5
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "react-native-skills",
+      "slug": "react-native-skills",
+      "short_description": "React Native best practices and skills.",
+      "official_repo_url": "https://github.com/vercel-labs/agent-skills",
+      "skill_path": "skills/react-native-skills",
+      "skill_url": "https://github.com/vercel-labs/agent-skills/tree/main/skills/react-native-skills",
+      "skill_md_url": "https://raw.githubusercontent.com/vercel-labs/agent-skills/main/skills/react-native-skills/SKILL.md",
+      "author_org": "Vercel",
+      "license": "Unknown",
+      "supported_agents": [
+        "Unknown"
+      ],
+      "supported_technologies": [
+        "React Native"
+      ],
+      "primary_category": "Mobile & Desktop Apps",
+      "secondary_categories": [
+        "Frontend Development",
+        "Programming & Coding"
+      ],
+      "tags": [
+        "react-native",
+        "mobile"
+      ],
+      "source_type": "official",
+      "rank_in_category": 1
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "winui-app",
+      "slug": "winui-app",
+      "short_description": "WinUI app development skill.",
+      "official_repo_url": "https://github.com/openai/skills",
+      "skill_path": "skills/.curated/winui-app",
+      "skill_url": "https://github.com/openai/skills/tree/main/skills/.curated/winui-app",
+      "skill_md_url": "https://raw.githubusercontent.com/openai/skills/main/skills/.curated/winui-app/SKILL.md",
+      "author_org": "OpenAI",
+      "license": "Unknown",
+      "supported_agents": [
+        "Codex"
+      ],
+      "supported_technologies": [
+        "WinUI"
+      ],
+      "primary_category": "Mobile & Desktop Apps",
+      "secondary_categories": [
+        "Frontend Development",
+        "Programming & Coding"
+      ],
+      "tags": [
+        "winui",
+        "windows",
+        "desktop"
+      ],
+      "source_type": "official",
+      "rank_in_category": 2
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "nextjs-on-cloudflare",
+      "slug": "nextjs-on-cloudflare",
+      "short_description": "Run Next.js on Cloudflare (edge/full-stack app workflows).",
+      "official_repo_url": "https://github.com/cloudflare/skills",
+      "skill_path": "skills/nextjs-on-cloudflare",
+      "skill_url": "https://github.com/cloudflare/skills/tree/main/skills/nextjs-on-cloudflare",
+      "skill_md_url": "https://raw.githubusercontent.com/cloudflare/skills/main/skills/nextjs-on-cloudflare/SKILL.md",
+      "author_org": "Cloudflare",
+      "license": "Unknown",
+      "supported_agents": [
+        "Unknown"
+      ],
+      "supported_technologies": [
+        "Next.js",
+        "Cloudflare"
+      ],
+      "primary_category": "Mobile & Desktop Apps",
+      "secondary_categories": [
+        "Frontend Development",
+        "Cloud & DevOps"
+      ],
+      "tags": [
+        "nextjs",
+        "cloudflare"
+      ],
+      "source_type": "official",
+      "rank_in_category": 3
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "frameworks-on-cloudflare",
+      "slug": "frameworks-on-cloudflare",
+      "short_description": "Use web frameworks on Cloudflare platform.",
+      "official_repo_url": "https://github.com/cloudflare/skills",
+      "skill_path": "skills/frameworks-on-cloudflare",
+      "skill_url": "https://github.com/cloudflare/skills/tree/main/skills/frameworks-on-cloudflare",
+      "skill_md_url": "https://raw.githubusercontent.com/cloudflare/skills/main/skills/frameworks-on-cloudflare/SKILL.md",
+      "author_org": "Cloudflare",
+      "license": "Unknown",
+      "supported_agents": [
+        "Unknown"
+      ],
+      "supported_technologies": [
+        "Cloudflare"
+      ],
+      "primary_category": "Mobile & Desktop Apps",
+      "secondary_categories": [
+        "Frontend Development",
+        "Cloud & DevOps"
+      ],
+      "tags": [
+        "frameworks",
+        "cloudflare"
+      ],
+      "source_type": "official",
+      "rank_in_category": 4
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "stripe-apps",
+      "slug": "stripe-apps",
+      "short_description": "Build Stripe Apps (app/integration workflows).",
+      "official_repo_url": "https://github.com/stripe/ai",
+      "skill_path": "skills/stripe-apps",
+      "skill_url": "https://github.com/stripe/ai/tree/main/skills/stripe-apps",
+      "skill_md_url": "https://raw.githubusercontent.com/stripe/ai/main/skills/stripe-apps/SKILL.md",
+      "author_org": "Stripe",
+      "license": "Unknown",
+      "supported_agents": [
+        "Unknown"
+      ],
+      "supported_technologies": [
+        "Stripe"
+      ],
+      "primary_category": "Mobile & Desktop Apps",
+      "secondary_categories": [
+        "API Integrations & Payments",
+        "Programming & Coding"
+      ],
+      "tags": [
+        "stripe",
+        "apps"
+      ],
+      "source_type": "official",
+      "rank_in_category": 5
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "webapp-testing",
+      "slug": "webapp-testing",
+      "short_description": "Test web applications using structured agent workflow.",
+      "official_repo_url": "https://github.com/anthropics/skills",
+      "skill_path": "skills/webapp-testing",
+      "skill_url": "https://github.com/anthropics/skills/tree/main/skills/webapp-testing",
+      "skill_md_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/webapp-testing/SKILL.md",
+      "author_org": "Anthropic",
+      "license": "See LICENSE.txt",
+      "supported_agents": [
+        "Claude"
+      ],
+      "supported_technologies": [
+        "Web"
+      ],
+      "primary_category": "Quality Assurance & Testing",
+      "secondary_categories": [
+        "Frontend Development"
+      ],
+      "tags": [
+        "testing",
+        "webapp",
+        "qa"
+      ],
+      "source_type": "official",
+      "rank_in_category": 1
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "playwright",
+      "slug": "playwright",
+      "short_description": "Browser automation/testing with Playwright.",
+      "official_repo_url": "https://github.com/openai/skills",
+      "skill_path": "skills/.curated/playwright",
+      "skill_url": "https://github.com/openai/skills/tree/main/skills/.curated/playwright",
+      "skill_md_url": "https://raw.githubusercontent.com/openai/skills/main/skills/.curated/playwright/SKILL.md",
+      "author_org": "OpenAI",
+      "license": "Unknown",
+      "supported_agents": [
+        "Codex"
+      ],
+      "supported_technologies": [
+        "Playwright"
+      ],
+      "primary_category": "Quality Assurance & Testing",
+      "secondary_categories": [
+        "Frontend Development",
+        "Programming & Coding"
+      ],
+      "tags": [
+        "playwright",
+        "testing",
+        "automation"
+      ],
+      "source_type": "official",
+      "rank_in_category": 2
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "playwright-interactive",
+      "slug": "playwright-interactive",
+      "short_description": "Interactive Playwright browser workflow skill.",
+      "official_repo_url": "https://github.com/openai/skills",
+      "skill_path": "skills/.curated/playwright-interactive",
+      "skill_url": "https://github.com/openai/skills/tree/main/skills/.curated/playwright-interactive",
+      "skill_md_url": "https://raw.githubusercontent.com/openai/skills/main/skills/.curated/playwright-interactive/SKILL.md",
+      "author_org": "OpenAI",
+      "license": "Unknown",
+      "supported_agents": [
+        "Codex"
+      ],
+      "supported_technologies": [
+        "Playwright"
+      ],
+      "primary_category": "Quality Assurance & Testing",
+      "secondary_categories": [
+        "Frontend Development"
+      ],
+      "tags": [
+        "playwright",
+        "interactive"
+      ],
+      "source_type": "official",
+      "rank_in_category": 3
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "screenshot",
+      "slug": "screenshot",
+      "short_description": "Capture screenshots for QA/review workflows.",
+      "official_repo_url": "https://github.com/openai/skills",
+      "skill_path": "skills/.curated/screenshot",
+      "skill_url": "https://github.com/openai/skills/tree/main/skills/.curated/screenshot",
+      "skill_md_url": "https://raw.githubusercontent.com/openai/skills/main/skills/.curated/screenshot/SKILL.md",
+      "author_org": "OpenAI",
+      "license": "Unknown",
+      "supported_agents": [
+        "Codex"
+      ],
+      "supported_technologies": [
+        "Browser"
+      ],
+      "primary_category": "Quality Assurance & Testing",
+      "secondary_categories": [
+        "Documentation",
+        "Frontend Development"
+      ],
+      "tags": [
+        "screenshot",
+        "qa"
+      ],
+      "source_type": "official",
+      "rank_in_category": 4
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "sentry",
+      "slug": "sentry",
+      "short_description": "Work with Sentry issues and monitoring workflows.",
+      "official_repo_url": "https://github.com/openai/skills",
+      "skill_path": "skills/.curated/sentry",
+      "skill_url": "https://github.com/openai/skills/tree/main/skills/.curated/sentry",
+      "skill_md_url": "https://raw.githubusercontent.com/openai/skills/main/skills/.curated/sentry/SKILL.md",
+      "author_org": "OpenAI",
+      "license": "Unknown",
+      "supported_agents": [
+        "Codex"
+      ],
+      "supported_technologies": [
+        "Sentry"
+      ],
+      "primary_category": "Quality Assurance & Testing",
+      "secondary_categories": [
+        "Backend Development",
+        "Cloud & DevOps"
+      ],
+      "tags": [
+        "sentry",
+        "monitoring",
+        "errors"
+      ],
+      "source_type": "official",
+      "rank_in_category": 5
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "security-best-practices",
+      "slug": "security-best-practices",
+      "short_description": "Security best-practice review and guidance.",
+      "official_repo_url": "https://github.com/openai/skills",
+      "skill_path": "skills/.curated/security-best-practices",
+      "skill_url": "https://github.com/openai/skills/tree/main/skills/.curated/security-best-practices",
+      "skill_md_url": "https://raw.githubusercontent.com/openai/skills/main/skills/.curated/security-best-practices/SKILL.md",
+      "author_org": "OpenAI",
+      "license": "Unknown",
+      "supported_agents": [
+        "Codex"
+      ],
+      "supported_technologies": [
+        "Security"
+      ],
+      "primary_category": "Cybersecurity",
+      "secondary_categories": [
+        "Programming & Coding"
+      ],
+      "tags": [
+        "security",
+        "best-practices"
+      ],
+      "source_type": "official",
+      "rank_in_category": 1
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "security-ownership-map",
+      "slug": "security-ownership-map",
+      "short_description": "Map security ownership and responsibilities.",
+      "official_repo_url": "https://github.com/openai/skills",
+      "skill_path": "skills/.curated/security-ownership-map",
+      "skill_url": "https://github.com/openai/skills/tree/main/skills/.curated/security-ownership-map",
+      "skill_md_url": "https://raw.githubusercontent.com/openai/skills/main/skills/.curated/security-ownership-map/SKILL.md",
+      "author_org": "OpenAI",
+      "license": "Unknown",
+      "supported_agents": [
+        "Codex"
+      ],
+      "supported_technologies": [
+        "Security"
+      ],
+      "primary_category": "Cybersecurity",
+      "secondary_categories": [
+        "Operations",
+        "Business & Productivity"
+      ],
+      "tags": [
+        "security",
+        "ownership"
+      ],
+      "source_type": "official",
+      "rank_in_category": 2
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "security-threat-model",
+      "slug": "security-threat-model",
+      "short_description": "Create or assist with threat modeling.",
+      "official_repo_url": "https://github.com/openai/skills",
+      "skill_path": "skills/.curated/security-threat-model",
+      "skill_url": "https://github.com/openai/skills/tree/main/skills/.curated/security-threat-model",
+      "skill_md_url": "https://raw.githubusercontent.com/openai/skills/main/skills/.curated/security-threat-model/SKILL.md",
+      "author_org": "OpenAI",
+      "license": "Unknown",
+      "supported_agents": [
+        "Codex"
+      ],
+      "supported_technologies": [
+        "Security"
+      ],
+      "primary_category": "Cybersecurity",
+      "secondary_categories": [
+        "Backend Development",
+        "Research & Analysis"
+      ],
+      "tags": [
+        "threat-model",
+        "security"
+      ],
+      "source_type": "official",
+      "rank_in_category": 3
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "turnstile-spin",
+      "slug": "turnstile-spin",
+      "short_description": "Cloudflare Turnstile integration skill (bot protection).",
+      "official_repo_url": "https://github.com/cloudflare/skills",
+      "skill_path": "skills/turnstile-spin",
+      "skill_url": "https://github.com/cloudflare/skills/tree/main/skills/turnstile-spin",
+      "skill_md_url": "https://raw.githubusercontent.com/cloudflare/skills/main/skills/turnstile-spin/SKILL.md",
+      "author_org": "Cloudflare",
+      "license": "Unknown",
+      "supported_agents": [
+        "Unknown"
+      ],
+      "supported_technologies": [
+        "Cloudflare Turnstile"
+      ],
+      "primary_category": "Cybersecurity",
+      "secondary_categories": [
+        "Frontend Development",
+        "Cloud & DevOps"
+      ],
+      "tags": [
+        "turnstile",
+        "bot-protection",
+        "cloudflare"
+      ],
+      "source_type": "official",
+      "rank_in_category": 4
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "gateway-workers",
+      "slug": "gateway-workers",
+      "short_description": "Cloudflare Gateway/Workers security-edge workflow skill.",
+      "official_repo_url": "https://github.com/cloudflare/skills",
+      "skill_path": "skills/gateway-workers",
+      "skill_url": "https://github.com/cloudflare/skills/tree/main/skills/gateway-workers",
+      "skill_md_url": "https://raw.githubusercontent.com/cloudflare/skills/main/skills/gateway-workers/SKILL.md",
+      "author_org": "Cloudflare",
+      "license": "Unknown",
+      "supported_agents": [
+        "Unknown"
+      ],
+      "supported_technologies": [
+        "Cloudflare"
+      ],
+      "primary_category": "Cybersecurity",
+      "secondary_categories": [
+        "Cloud & DevOps",
+        "Backend Development"
+      ],
+      "tags": [
+        "cloudflare",
+        "gateway",
+        "security"
+      ],
+      "source_type": "official",
+      "rank_in_category": 5
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "xlsx",
+      "slug": "xlsx",
+      "short_description": "Create/edit spreadsheets (XLSX).",
+      "official_repo_url": "https://github.com/anthropics/skills",
+      "skill_path": "skills/xlsx",
+      "skill_url": "https://github.com/anthropics/skills/tree/main/skills/xlsx",
+      "skill_md_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/xlsx/SKILL.md",
+      "author_org": "Anthropic",
+      "license": "See LICENSE.txt",
+      "supported_agents": [
+        "Claude"
+      ],
+      "supported_technologies": [
+        "XLSX"
+      ],
+      "primary_category": "Data Science & Analytics",
+      "secondary_categories": [
+        "Business & Productivity"
+      ],
+      "tags": [
+        "xlsx",
+        "spreadsheet",
+        "data"
+      ],
+      "source_type": "official",
+      "rank_in_category": 1
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "jupyter-notebook",
+      "slug": "jupyter-notebook",
+      "short_description": "Work with Jupyter notebooks.",
+      "official_repo_url": "https://github.com/openai/skills",
+      "skill_path": "skills/.curated/jupyter-notebook",
+      "skill_url": "https://github.com/openai/skills/tree/main/skills/.curated/jupyter-notebook",
+      "skill_md_url": "https://raw.githubusercontent.com/openai/skills/main/skills/.curated/jupyter-notebook/SKILL.md",
+      "author_org": "OpenAI",
+      "license": "Unknown",
+      "supported_agents": [
+        "Codex"
+      ],
+      "supported_technologies": [
+        "Jupyter"
+      ],
+      "primary_category": "Data Science & Analytics",
+      "secondary_categories": [
+        "AI & Machine Learning",
+        "Programming & Coding"
+      ],
+      "tags": [
+        "jupyter",
+        "python",
+        "notebook"
+      ],
+      "source_type": "official",
+      "rank_in_category": 2
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "stripe-bfcm-dashboard",
+      "slug": "stripe-bfcm-dashboard",
+      "short_description": "Stripe BFCM dashboard/metrics workflow skill.",
+      "official_repo_url": "https://github.com/stripe/ai",
+      "skill_path": "skills/stripe-bfcm-dashboard",
+      "skill_url": "https://github.com/stripe/ai/tree/main/skills/stripe-bfcm-dashboard",
+      "skill_md_url": "https://raw.githubusercontent.com/stripe/ai/main/skills/stripe-bfcm-dashboard/SKILL.md",
+      "author_org": "Stripe",
+      "license": "Unknown",
+      "supported_agents": [
+        "Unknown"
+      ],
+      "supported_technologies": [
+        "Stripe"
+      ],
+      "primary_category": "Data Science & Analytics",
+      "secondary_categories": [
+        "E-commerce",
+        "Business & Productivity"
+      ],
+      "tags": [
+        "stripe",
+        "dashboard",
+        "analytics"
+      ],
+      "source_type": "official",
+      "rank_in_category": 3
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "metronome",
+      "slug": "metronome",
+      "short_description": "Metronome/usage analytics integration skill (Stripe AI repo).",
+      "official_repo_url": "https://github.com/stripe/ai",
+      "skill_path": "skills/metronome",
+      "skill_url": "https://github.com/stripe/ai/tree/main/skills/metronome",
+      "skill_md_url": "https://raw.githubusercontent.com/stripe/ai/main/skills/metronome/SKILL.md",
+      "author_org": "Stripe",
+      "license": "Unknown",
+      "supported_agents": [
+        "Unknown"
+      ],
+      "supported_technologies": [
+        "Metronome"
+      ],
+      "primary_category": "Data Science & Analytics",
+      "secondary_categories": [
+        "API Integrations & Payments",
+        "Business & Productivity"
+      ],
+      "tags": [
+        "metronome",
+        "analytics",
+        "billing"
+      ],
+      "source_type": "official",
+      "rank_in_category": 4
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "notion-research-documentation",
+      "slug": "notion-research-documentation",
+      "short_description": "Research and documentation workflows in Notion.",
+      "official_repo_url": "https://github.com/openai/skills",
+      "skill_path": "skills/.curated/notion-research-documentation",
+      "skill_url": "https://github.com/openai/skills/tree/main/skills/.curated/notion-research-documentation",
+      "skill_md_url": "https://raw.githubusercontent.com/openai/skills/main/skills/.curated/notion-research-documentation/SKILL.md",
+      "author_org": "OpenAI",
+      "license": "Unknown",
+      "supported_agents": [
+        "Codex"
+      ],
+      "supported_technologies": [
+        "Notion"
+      ],
+      "primary_category": "Data Science & Analytics",
+      "secondary_categories": [
+        "Research & Analysis",
+        "Documentation & Knowledge"
+      ],
+      "tags": [
+        "notion",
+        "research",
+        "docs"
+      ],
+      "source_type": "official",
+      "rank_in_category": 5
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "mcp-builder",
+      "slug": "mcp-builder",
+      "short_description": "Build MCP servers/tools integrations.",
+      "official_repo_url": "https://github.com/anthropics/skills",
+      "skill_path": "skills/mcp-builder",
+      "skill_url": "https://github.com/anthropics/skills/tree/main/skills/mcp-builder",
+      "skill_md_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/mcp-builder/SKILL.md",
+      "author_org": "Anthropic",
+      "license": "See LICENSE.txt",
+      "supported_agents": [
+        "Claude"
+      ],
+      "supported_technologies": [
+        "MCP"
+      ],
+      "primary_category": "AI & Machine Learning",
+      "secondary_categories": [
+        "API Integrations & Payments",
+        "Programming & Coding"
+      ],
+      "tags": [
+        "mcp",
+        "tools",
+        "agents"
+      ],
+      "source_type": "official",
+      "rank_in_category": 1
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "skill-creator",
+      "slug": "skill-creator",
+      "short_description": "Create new agent skills.",
+      "official_repo_url": "https://github.com/anthropics/skills",
+      "skill_path": "skills/skill-creator",
+      "skill_url": "https://github.com/anthropics/skills/tree/main/skills/skill-creator",
+      "skill_md_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md",
+      "author_org": "Anthropic",
+      "license": "See LICENSE.txt",
+      "supported_agents": [
+        "Claude"
+      ],
+      "supported_technologies": [
+        "Agent Skills"
+      ],
+      "primary_category": "AI & Machine Learning",
+      "secondary_categories": [
+        "Automation & Workflows",
+        "Documentation & Knowledge"
+      ],
+      "tags": [
+        "agent-skills",
+        "authoring"
+      ],
+      "source_type": "official",
+      "rank_in_category": 2
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "claude-api",
+      "slug": "claude-api",
+      "short_description": "Work with Claude API workflows.",
+      "official_repo_url": "https://github.com/anthropics/skills",
+      "skill_path": "skills/claude-api",
+      "skill_url": "https://github.com/anthropics/skills/tree/main/skills/claude-api",
+      "skill_md_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/SKILL.md",
+      "author_org": "Anthropic",
+      "license": "See LICENSE.txt",
+      "supported_agents": [
+        "Claude"
+      ],
+      "supported_technologies": [
+        "Claude API"
+      ],
+      "primary_category": "AI & Machine Learning",
+      "secondary_categories": [
+        "API Integrations & Payments",
+        "Programming & Coding"
+      ],
+      "tags": [
+        "claude",
+        "api"
+      ],
+      "source_type": "official",
+      "rank_in_category": 3
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "openai-docs",
+      "slug": "openai-docs",
+      "short_description": "Use OpenAI documentation effectively in workflows.",
+      "official_repo_url": "https://github.com/openai/skills",
+      "skill_path": "skills/.curated/openai-docs",
+      "skill_url": "https://github.com/openai/skills/tree/main/skills/.curated/openai-docs",
+      "skill_md_url": "https://raw.githubusercontent.com/openai/skills/main/skills/.curated/openai-docs/SKILL.md",
+      "author_org": "OpenAI",
+      "license": "Unknown",
+      "supported_agents": [
+        "Codex"
+      ],
+      "supported_technologies": [
+        "OpenAI API"
+      ],
+      "primary_category": "AI & Machine Learning",
+      "secondary_categories": [
+        "Documentation & Knowledge",
+        "Programming & Coding"
+      ],
+      "tags": [
+        "openai",
+        "docs",
+        "api"
+      ],
+      "source_type": "official",
+      "rank_in_category": 4
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "chatgpt-apps",
+      "slug": "chatgpt-apps",
+      "short_description": "Build ChatGPT app integrations/workflows.",
+      "official_repo_url": "https://github.com/openai/skills",
+      "skill_path": "skills/.curated/chatgpt-apps",
+      "skill_url": "https://github.com/openai/skills/tree/main/skills/.curated/chatgpt-apps",
+      "skill_md_url": "https://raw.githubusercontent.com/openai/skills/main/skills/.curated/chatgpt-apps/SKILL.md",
+      "author_org": "OpenAI",
+      "license": "Unknown",
+      "supported_agents": [
+        "Codex"
+      ],
+      "supported_technologies": [
+        "ChatGPT Apps"
+      ],
+      "primary_category": "AI & Machine Learning",
+      "secondary_categories": [
+        "API Integrations & Payments",
+        "Frontend Development"
+      ],
+      "tags": [
+        "chatgpt-apps",
+        "openai"
+      ],
+      "source_type": "official",
+      "rank_in_category": 5
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "gh-fix-ci",
+      "slug": "gh-fix-ci",
+      "short_description": "Diagnose/fix GitHub CI failures.",
+      "official_repo_url": "https://github.com/openai/skills",
+      "skill_path": "skills/.curated/gh-fix-ci",
+      "skill_url": "https://github.com/openai/skills/tree/main/skills/.curated/gh-fix-ci",
+      "skill_md_url": "https://raw.githubusercontent.com/openai/skills/main/skills/.curated/gh-fix-ci/SKILL.md",
+      "author_org": "OpenAI",
+      "license": "Unknown",
+      "supported_agents": [
+        "Codex"
+      ],
+      "supported_technologies": [
+        "GitHub Actions"
+      ],
+      "primary_category": "Automation & Workflows",
+      "secondary_categories": [
+        "Programming & Coding",
+        "Quality Assurance & Testing"
+      ],
+      "tags": [
+        "github",
+        "ci",
+        "automation"
+      ],
+      "source_type": "official",
+      "rank_in_category": 1
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "gh-address-comments",
+      "slug": "gh-address-comments",
+      "short_description": "Address GitHub review comments.",
+      "official_repo_url": "https://github.com/openai/skills",
+      "skill_path": "skills/.curated/gh-address-comments",
+      "skill_url": "https://github.com/openai/skills/tree/main/skills/.curated/gh-address-comments",
+      "skill_md_url": "https://raw.githubusercontent.com/openai/skills/main/skills/.curated/gh-address-comments/SKILL.md",
+      "author_org": "OpenAI",
+      "license": "Unknown",
+      "supported_agents": [
+        "Codex"
+      ],
+      "supported_technologies": [
+        "GitHub"
+      ],
+      "primary_category": "Automation & Workflows",
+      "secondary_categories": [
+        "Programming & Coding",
+        "Business & Productivity"
+      ],
+      "tags": [
+        "github",
+        "code-review"
+      ],
+      "source_type": "official",
+      "rank_in_category": 2
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "yeet",
+      "slug": "yeet",
+      "short_description": "Quick shipping/automation workflow skill.",
+      "official_repo_url": "https://github.com/openai/skills",
+      "skill_path": "skills/.curated/yeet",
+      "skill_url": "https://github.com/openai/skills/tree/main/skills/.curated/yeet",
+      "skill_md_url": "https://raw.githubusercontent.com/openai/skills/main/skills/.curated/yeet/SKILL.md",
+      "author_org": "OpenAI",
+      "license": "Unknown",
+      "supported_agents": [
+        "Codex"
+      ],
+      "supported_technologies": [
+        "Developer workflow"
+      ],
+      "primary_category": "Automation & Workflows",
+      "secondary_categories": [
+        "Programming & Coding"
+      ],
+      "tags": [
+        "automation",
+        "ship"
+      ],
+      "source_type": "official",
+      "rank_in_category": 3
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "skill-installer",
+      "slug": "skill-installer",
+      "short_description": "Install skills into agent environments (OpenAI system skill).",
+      "official_repo_url": "https://github.com/openai/skills",
+      "skill_path": "skills/.system/skill-installer",
+      "skill_url": "https://github.com/openai/skills/tree/main/skills/.system/skill-installer",
+      "skill_md_url": "https://raw.githubusercontent.com/openai/skills/main/skills/.system/skill-installer/SKILL.md",
+      "author_org": "OpenAI",
+      "license": "Unknown",
+      "supported_agents": [
+        "Codex"
+      ],
+      "supported_technologies": [
+        "Agent skills"
+      ],
+      "primary_category": "Automation & Workflows",
+      "secondary_categories": [
+        "AI & Machine Learning"
+      ],
+      "tags": [
+        "skills",
+        "installer"
+      ],
+      "source_type": "official",
+      "rank_in_category": 4
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "migrate-to-codex",
+      "slug": "migrate-to-codex",
+      "short_description": "Migrate workflows/projects to Codex.",
+      "official_repo_url": "https://github.com/openai/skills",
+      "skill_path": "skills/.curated/migrate-to-codex",
+      "skill_url": "https://github.com/openai/skills/tree/main/skills/.curated/migrate-to-codex",
+      "skill_md_url": "https://raw.githubusercontent.com/openai/skills/main/skills/.curated/migrate-to-codex/SKILL.md",
+      "author_org": "OpenAI",
+      "license": "Unknown",
+      "supported_agents": [
+        "Codex"
+      ],
+      "supported_technologies": [
+        "Codex"
+      ],
+      "primary_category": "Automation & Workflows",
+      "secondary_categories": [
+        "AI & Machine Learning",
+        "Programming & Coding"
+      ],
+      "tags": [
+        "codex",
+        "migration"
+      ],
+      "source_type": "official",
+      "rank_in_category": 5
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "doc-coauthoring",
+      "slug": "doc-coauthoring",
+      "short_description": "Co-author documents with structured workflow.",
+      "official_repo_url": "https://github.com/anthropics/skills",
+      "skill_path": "skills/doc-coauthoring",
+      "skill_url": "https://github.com/anthropics/skills/tree/main/skills/doc-coauthoring",
+      "skill_md_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/doc-coauthoring/SKILL.md",
+      "author_org": "Anthropic",
+      "license": "See LICENSE.txt",
+      "supported_agents": [
+        "Claude"
+      ],
+      "supported_technologies": [
+        "Documents"
+      ],
+      "primary_category": "Writing & Content",
+      "secondary_categories": [
+        "Documentation & Knowledge",
+        "Business & Productivity"
+      ],
+      "tags": [
+        "writing",
+        "docs",
+        "collaboration"
+      ],
+      "source_type": "official",
+      "rank_in_category": 1
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "internal-comms",
+      "slug": "internal-comms",
+      "short_description": "Draft internal communications.",
+      "official_repo_url": "https://github.com/anthropics/skills",
+      "skill_path": "skills/internal-comms",
+      "skill_url": "https://github.com/anthropics/skills/tree/main/skills/internal-comms",
+      "skill_md_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/internal-comms/SKILL.md",
+      "author_org": "Anthropic",
+      "license": "See LICENSE.txt",
+      "supported_agents": [
+        "Claude"
+      ],
+      "supported_technologies": [
+        "Business writing"
+      ],
+      "primary_category": "Writing & Content",
+      "secondary_categories": [
+        "Business & Productivity"
+      ],
+      "tags": [
+        "internal-comms",
+        "writing"
+      ],
+      "source_type": "official",
+      "rank_in_category": 2
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "writing-guidelines",
+      "slug": "writing-guidelines",
+      "short_description": "Writing guidelines skill from Vercel agent skills.",
+      "official_repo_url": "https://github.com/vercel-labs/agent-skills",
+      "skill_path": "skills/writing-guidelines",
+      "skill_url": "https://github.com/vercel-labs/agent-skills/tree/main/skills/writing-guidelines",
+      "skill_md_url": "https://raw.githubusercontent.com/vercel-labs/agent-skills/main/skills/writing-guidelines/SKILL.md",
+      "author_org": "Vercel",
+      "license": "Unknown",
+      "supported_agents": [
+        "Unknown"
+      ],
+      "supported_technologies": [
+        "Content"
+      ],
+      "primary_category": "Writing & Content",
+      "secondary_categories": [
+        "Documentation & Knowledge"
+      ],
+      "tags": [
+        "writing",
+        "guidelines"
+      ],
+      "source_type": "official",
+      "rank_in_category": 3
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "notion-knowledge-capture",
+      "slug": "notion-knowledge-capture",
+      "short_description": "Capture knowledge into Notion.",
+      "official_repo_url": "https://github.com/openai/skills",
+      "skill_path": "skills/.curated/notion-knowledge-capture",
+      "skill_url": "https://github.com/openai/skills/tree/main/skills/.curated/notion-knowledge-capture",
+      "skill_md_url": "https://raw.githubusercontent.com/openai/skills/main/skills/.curated/notion-knowledge-capture/SKILL.md",
+      "author_org": "OpenAI",
+      "license": "Unknown",
+      "supported_agents": [
+        "Codex"
+      ],
+      "supported_technologies": [
+        "Notion"
+      ],
+      "primary_category": "Writing & Content",
+      "secondary_categories": [
+        "Documentation & Knowledge",
+        "Knowledge Management"
+      ],
+      "tags": [
+        "notion",
+        "knowledge"
+      ],
+      "source_type": "official",
+      "rank_in_category": 4
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "notion-meeting-intelligence",
+      "slug": "notion-meeting-intelligence",
+      "short_description": "Prepare/summarize meeting intelligence in Notion workflows.",
+      "official_repo_url": "https://github.com/openai/skills",
+      "skill_path": "skills/.curated/notion-meeting-intelligence",
+      "skill_url": "https://github.com/openai/skills/tree/main/skills/.curated/notion-meeting-intelligence",
+      "skill_md_url": "https://raw.githubusercontent.com/openai/skills/main/skills/.curated/notion-meeting-intelligence/SKILL.md",
+      "author_org": "OpenAI",
+      "license": "Unknown",
+      "supported_agents": [
+        "Codex"
+      ],
+      "supported_technologies": [
+        "Notion"
+      ],
+      "primary_category": "Writing & Content",
+      "secondary_categories": [
+        "Business & Productivity",
+        "Knowledge Management"
+      ],
+      "tags": [
+        "notion",
+        "meetings"
+      ],
+      "source_type": "official",
+      "rank_in_category": 5
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "docx",
+      "slug": "docx",
+      "short_description": "Create/edit DOCX documents.",
+      "official_repo_url": "https://github.com/anthropics/skills",
+      "skill_path": "skills/docx",
+      "skill_url": "https://github.com/anthropics/skills/tree/main/skills/docx",
+      "skill_md_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/SKILL.md",
+      "author_org": "Anthropic",
+      "license": "See LICENSE.txt",
+      "supported_agents": [
+        "Claude"
+      ],
+      "supported_technologies": [
+        "DOCX"
+      ],
+      "primary_category": "Documentation & Knowledge",
+      "secondary_categories": [
+        "Writing & Content",
+        "Business & Productivity"
+      ],
+      "tags": [
+        "docx",
+        "word",
+        "documents"
+      ],
+      "source_type": "official",
+      "rank_in_category": 1
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "pdf",
+      "slug": "pdf",
+      "short_description": "Work with PDF files.",
+      "official_repo_url": "https://github.com/anthropics/skills",
+      "skill_path": "skills/pdf",
+      "skill_url": "https://github.com/anthropics/skills/tree/main/skills/pdf",
+      "skill_md_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pdf/SKILL.md",
+      "author_org": "Anthropic",
+      "license": "See LICENSE.txt",
+      "supported_agents": [
+        "Claude"
+      ],
+      "supported_technologies": [
+        "PDF"
+      ],
+      "primary_category": "Documentation & Knowledge",
+      "secondary_categories": [
+        "Business & Productivity"
+      ],
+      "tags": [
+        "pdf",
+        "documents"
+      ],
+      "source_type": "official",
+      "rank_in_category": 2
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "pptx",
+      "slug": "pptx",
+      "short_description": "Create/edit PPTX presentations.",
+      "official_repo_url": "https://github.com/anthropics/skills",
+      "skill_path": "skills/pptx",
+      "skill_url": "https://github.com/anthropics/skills/tree/main/skills/pptx",
+      "skill_md_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/SKILL.md",
+      "author_org": "Anthropic",
+      "license": "See LICENSE.txt",
+      "supported_agents": [
+        "Claude"
+      ],
+      "supported_technologies": [
+        "PPTX"
+      ],
+      "primary_category": "Documentation & Knowledge",
+      "secondary_categories": [
+        "Business & Productivity",
+        "Marketing & Growth"
+      ],
+      "tags": [
+        "pptx",
+        "slides"
+      ],
+      "source_type": "official",
+      "rank_in_category": 3
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "notion-spec-to-implementation",
+      "slug": "notion-spec-to-implementation",
+      "short_description": "Turn Notion specs into implementation workflows.",
+      "official_repo_url": "https://github.com/openai/skills",
+      "skill_path": "skills/.curated/notion-spec-to-implementation",
+      "skill_url": "https://github.com/openai/skills/tree/main/skills/.curated/notion-spec-to-implementation",
+      "skill_md_url": "https://raw.githubusercontent.com/openai/skills/main/skills/.curated/notion-spec-to-implementation/SKILL.md",
+      "author_org": "OpenAI",
+      "license": "Unknown",
+      "supported_agents": [
+        "Codex"
+      ],
+      "supported_technologies": [
+        "Notion"
+      ],
+      "primary_category": "Documentation & Knowledge",
+      "secondary_categories": [
+        "Programming & Coding",
+        "Business & Productivity"
+      ],
+      "tags": [
+        "notion",
+        "specs"
+      ],
+      "source_type": "official",
+      "rank_in_category": 4
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "openai-docs",
+      "slug": "openai-docs",
+      "short_description": "Use OpenAI docs (system skill).",
+      "official_repo_url": "https://github.com/openai/skills",
+      "skill_path": "skills/.system/openai-docs",
+      "skill_url": "https://github.com/openai/skills/tree/main/skills/.system/openai-docs",
+      "skill_md_url": "https://raw.githubusercontent.com/openai/skills/main/skills/.system/openai-docs/SKILL.md",
+      "author_org": "OpenAI",
+      "license": "Unknown",
+      "supported_agents": [
+        "Codex"
+      ],
+      "supported_technologies": [
+        "OpenAI Docs"
+      ],
+      "primary_category": "Documentation & Knowledge",
+      "secondary_categories": [
+        "AI & Machine Learning"
+      ],
+      "tags": [
+        "openai",
+        "docs"
+      ],
+      "source_type": "official",
+      "rank_in_category": 5
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "linear",
+      "slug": "linear",
+      "short_description": "Work with Linear issue/project workflows.",
+      "official_repo_url": "https://github.com/openai/skills",
+      "skill_path": "skills/.curated/linear",
+      "skill_url": "https://github.com/openai/skills/tree/main/skills/.curated/linear",
+      "skill_md_url": "https://raw.githubusercontent.com/openai/skills/main/skills/.curated/linear/SKILL.md",
+      "author_org": "OpenAI",
+      "license": "Unknown",
+      "supported_agents": [
+        "Codex"
+      ],
+      "supported_technologies": [
+        "Linear"
+      ],
+      "primary_category": "Business & Productivity",
+      "secondary_categories": [
+        "Automation & Workflows",
+        "Operations"
+      ],
+      "tags": [
+        "linear",
+        "project-management"
+      ],
+      "source_type": "official",
+      "rank_in_category": 1
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "define-goal",
+      "slug": "define-goal",
+      "short_description": "Define goals and structure tasks.",
+      "official_repo_url": "https://github.com/openai/skills",
+      "skill_path": "skills/.curated/define-goal",
+      "skill_url": "https://github.com/openai/skills/tree/main/skills/.curated/define-goal",
+      "skill_md_url": "https://raw.githubusercontent.com/openai/skills/main/skills/.curated/define-goal/SKILL.md",
+      "author_org": "OpenAI",
+      "license": "Unknown",
+      "supported_agents": [
+        "Codex"
+      ],
+      "supported_technologies": [
+        "Planning"
+      ],
+      "primary_category": "Business & Productivity",
+      "secondary_categories": [
+        "Operations",
+        "Research & Analysis"
+      ],
+      "tags": [
+        "goals",
+        "planning"
+      ],
+      "source_type": "official",
+      "rank_in_category": 2
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "stripe-projects",
+      "slug": "stripe-projects",
+      "short_description": "Stripe projects workflow skill.",
+      "official_repo_url": "https://github.com/stripe/ai",
+      "skill_path": "skills/stripe-projects",
+      "skill_url": "https://github.com/stripe/ai/tree/main/skills/stripe-projects",
+      "skill_md_url": "https://raw.githubusercontent.com/stripe/ai/main/skills/stripe-projects/SKILL.md",
+      "author_org": "Stripe",
+      "license": "Unknown",
+      "supported_agents": [
+        "Unknown"
+      ],
+      "supported_technologies": [
+        "Stripe"
+      ],
+      "primary_category": "Business & Productivity",
+      "secondary_categories": [
+        "API Integrations & Payments",
+        "E-commerce"
+      ],
+      "tags": [
+        "stripe",
+        "projects"
+      ],
+      "source_type": "official",
+      "rank_in_category": 3
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "stripe-directory",
+      "slug": "stripe-directory",
+      "short_description": "Navigate Stripe resources/directory workflows.",
+      "official_repo_url": "https://github.com/stripe/ai",
+      "skill_path": "skills/stripe-directory",
+      "skill_url": "https://github.com/stripe/ai/tree/main/skills/stripe-directory",
+      "skill_md_url": "https://raw.githubusercontent.com/stripe/ai/main/skills/stripe-directory/SKILL.md",
+      "author_org": "Stripe",
+      "license": "Unknown",
+      "supported_agents": [
+        "Unknown"
+      ],
+      "supported_technologies": [
+        "Stripe"
+      ],
+      "primary_category": "Business & Productivity",
+      "secondary_categories": [
+        "API Integrations & Payments"
+      ],
+      "tags": [
+        "stripe",
+        "directory"
+      ],
+      "source_type": "official",
+      "rank_in_category": 4
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "stripe-docs",
+      "slug": "stripe-docs",
+      "short_description": "Use Stripe documentation effectively.",
+      "official_repo_url": "https://github.com/stripe/ai",
+      "skill_path": "skills/stripe-docs",
+      "skill_url": "https://github.com/stripe/ai/tree/main/skills/stripe-docs",
+      "skill_md_url": "https://raw.githubusercontent.com/stripe/ai/main/skills/stripe-docs/SKILL.md",
+      "author_org": "Stripe",
+      "license": "Unknown",
+      "supported_agents": [
+        "Unknown"
+      ],
+      "supported_technologies": [
+        "Stripe Docs"
+      ],
+      "primary_category": "Business & Productivity",
+      "secondary_categories": [
+        "Documentation & Knowledge",
+        "API Integrations & Payments"
+      ],
+      "tags": [
+        "stripe",
+        "docs"
+      ],
+      "source_type": "official",
+      "rank_in_category": 5
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "discernment-nudge",
+      "slug": "discernment-nudge",
+      "short_description": "Discernment/nudge guidance skill for better judgment.",
+      "official_repo_url": "https://github.com/anthropics/skills",
+      "skill_path": "skills/discernment-nudge",
+      "skill_url": "https://github.com/anthropics/skills/tree/main/skills/discernment-nudge",
+      "skill_md_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/discernment-nudge/SKILL.md",
+      "author_org": "Anthropic",
+      "license": "See LICENSE.txt",
+      "supported_agents": [
+        "Claude"
+      ],
+      "supported_technologies": [
+        "Reasoning"
+      ],
+      "primary_category": "Research & Analysis",
+      "secondary_categories": [
+        "AI & Machine Learning",
+        "Writing & Content"
+      ],
+      "tags": [
+        "analysis",
+        "judgment"
+      ],
+      "source_type": "official",
+      "rank_in_category": 1
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "academy-guide",
+      "slug": "academy-guide",
+      "short_description": "Guide/learning skill from Anthropic skills collection.",
+      "official_repo_url": "https://github.com/anthropics/skills",
+      "skill_path": "skills/academy-guide",
+      "skill_url": "https://github.com/anthropics/skills/tree/main/skills/academy-guide",
+      "skill_md_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/academy-guide/SKILL.md",
+      "author_org": "Anthropic",
+      "license": "See LICENSE.txt",
+      "supported_agents": [
+        "Claude"
+      ],
+      "supported_technologies": [
+        "Learning"
+      ],
+      "primary_category": "Research & Analysis",
+      "secondary_categories": [
+        "Documentation & Knowledge",
+        "AI & Machine Learning"
+      ],
+      "tags": [
+        "learning",
+        "guide"
+      ],
+      "source_type": "official",
+      "rank_in_category": 2
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "stripe-implementation-planner",
+      "slug": "stripe-implementation-planner",
+      "short_description": "Plan Stripe implementation work.",
+      "official_repo_url": "https://github.com/stripe/ai",
+      "skill_path": "skills/stripe-implementation-planner",
+      "skill_url": "https://github.com/stripe/ai/tree/main/skills/stripe-implementation-planner",
+      "skill_md_url": "https://raw.githubusercontent.com/stripe/ai/main/skills/stripe-implementation-planner/SKILL.md",
+      "author_org": "Stripe",
+      "license": "Unknown",
+      "supported_agents": [
+        "Unknown"
+      ],
+      "supported_technologies": [
+        "Stripe"
+      ],
+      "primary_category": "Research & Analysis",
+      "secondary_categories": [
+        "API Integrations & Payments",
+        "Backend Development"
+      ],
+      "tags": [
+        "stripe",
+        "planning",
+        "implementation"
+      ],
+      "source_type": "official",
+      "rank_in_category": 3
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "plugin-creator",
+      "slug": "plugin-creator",
+      "short_description": "Create plugins (OpenAI system skill).",
+      "official_repo_url": "https://github.com/openai/skills",
+      "skill_path": "skills/.system/plugin-creator",
+      "skill_url": "https://github.com/openai/skills/tree/main/skills/.system/plugin-creator",
+      "skill_md_url": "https://raw.githubusercontent.com/openai/skills/main/skills/.system/plugin-creator/SKILL.md",
+      "author_org": "OpenAI",
+      "license": "Unknown",
+      "supported_agents": [
+        "Codex"
+      ],
+      "supported_technologies": [
+        "Plugins"
+      ],
+      "primary_category": "Research & Analysis",
+      "secondary_categories": [
+        "AI & Machine Learning",
+        "Programming & Coding"
+      ],
+      "tags": [
+        "plugins",
+        "creator"
+      ],
+      "source_type": "official",
+      "rank_in_category": 4
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "remotion-saas",
+      "slug": "remotion-saas",
+      "short_description": "Remotion SaaS patterns.",
+      "official_repo_url": "https://github.com/remotion-dev/skills",
+      "skill_path": "skills/remotion-saas",
+      "skill_url": "https://github.com/remotion-dev/skills/tree/main/skills/remotion-saas",
+      "skill_md_url": "https://raw.githubusercontent.com/remotion-dev/skills/main/skills/remotion-saas/SKILL.md",
+      "author_org": "Remotion",
+      "license": "Unknown",
+      "supported_agents": [
+        "Unknown"
+      ],
+      "supported_technologies": [
+        "Remotion"
+      ],
+      "primary_category": "Research & Analysis",
+      "secondary_categories": [
+        "Business & Productivity",
+        "Video, Motion & Media"
+      ],
+      "tags": [
+        "remotion",
+        "saas"
+      ],
+      "source_type": "official",
+      "rank_in_category": 5
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "stripe-pay",
+      "slug": "stripe-pay",
+      "short_description": "Stripe payment implementation skill.",
+      "official_repo_url": "https://github.com/stripe/ai",
+      "skill_path": "skills/stripe-pay",
+      "skill_url": "https://github.com/stripe/ai/tree/main/skills/stripe-pay",
+      "skill_md_url": "https://raw.githubusercontent.com/stripe/ai/main/skills/stripe-pay/SKILL.md",
+      "author_org": "Stripe",
+      "license": "Unknown",
+      "supported_agents": [
+        "Unknown"
+      ],
+      "supported_technologies": [
+        "Stripe"
+      ],
+      "primary_category": "API Integrations & Payments",
+      "secondary_categories": [
+        "E-commerce",
+        "Backend Development"
+      ],
+      "tags": [
+        "stripe",
+        "payments"
+      ],
+      "source_type": "official",
+      "rank_in_category": 1
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "connect-required-verification-information",
+      "slug": "connect-required-verification-information",
+      "short_description": "Stripe Connect required verification information skill.",
+      "official_repo_url": "https://github.com/stripe/ai",
+      "skill_path": "skills/connect-required-verification-information",
+      "skill_url": "https://github.com/stripe/ai/tree/main/skills/connect-required-verification-information",
+      "skill_md_url": "https://raw.githubusercontent.com/stripe/ai/main/skills/connect-required-verification-information/SKILL.md",
+      "author_org": "Stripe",
+      "license": "Unknown",
+      "supported_agents": [
+        "Unknown"
+      ],
+      "supported_technologies": [
+        "Stripe Connect"
+      ],
+      "primary_category": "API Integrations & Payments",
+      "secondary_categories": [
+        "E-commerce",
+        "Business & Productivity"
+      ],
+      "tags": [
+        "stripe",
+        "connect",
+        "verification"
+      ],
+      "source_type": "official",
+      "rank_in_category": 2
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "connect-recommend",
+      "slug": "connect-recommend",
+      "short_description": "Recommendations for Stripe Connect integration.",
+      "official_repo_url": "https://github.com/stripe/ai",
+      "skill_path": "skills/connect-recommend",
+      "skill_url": "https://github.com/stripe/ai/tree/main/skills/connect-recommend",
+      "skill_md_url": "https://raw.githubusercontent.com/stripe/ai/main/skills/connect-recommend/SKILL.md",
+      "author_org": "Stripe",
+      "license": "Unknown",
+      "supported_agents": [
+        "Unknown"
+      ],
+      "supported_technologies": [
+        "Stripe Connect"
+      ],
+      "primary_category": "API Integrations & Payments",
+      "secondary_categories": [
+        "E-commerce",
+        "Backend Development"
+      ],
+      "tags": [
+        "stripe",
+        "connect"
+      ],
+      "source_type": "official",
+      "rank_in_category": 3
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "cloudflare-email-service",
+      "slug": "cloudflare-email-service",
+      "short_description": "Cloudflare Email Service integration skill.",
+      "official_repo_url": "https://github.com/cloudflare/skills",
+      "skill_path": "skills/cloudflare-email-service",
+      "skill_url": "https://github.com/cloudflare/skills/tree/main/skills/cloudflare-email-service",
+      "skill_md_url": "https://raw.githubusercontent.com/cloudflare/skills/main/skills/cloudflare-email-service/SKILL.md",
+      "author_org": "Cloudflare",
+      "license": "Unknown",
+      "supported_agents": [
+        "Unknown"
+      ],
+      "supported_technologies": [
+        "Cloudflare"
+      ],
+      "primary_category": "API Integrations & Payments",
+      "secondary_categories": [
+        "Cloud & DevOps",
+        "Automation & Workflows"
+      ],
+      "tags": [
+        "cloudflare",
+        "email",
+        "integration"
+      ],
+      "source_type": "official",
+      "rank_in_category": 4
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "cloudflare-one",
+      "slug": "cloudflare-one",
+      "short_description": "Cloudflare One platform skill.",
+      "official_repo_url": "https://github.com/cloudflare/skills",
+      "skill_path": "skills/cloudflare-one",
+      "skill_url": "https://github.com/cloudflare/skills/tree/main/skills/cloudflare-one",
+      "skill_md_url": "https://raw.githubusercontent.com/cloudflare/skills/main/skills/cloudflare-one/SKILL.md",
+      "author_org": "Cloudflare",
+      "license": "Unknown",
+      "supported_agents": [
+        "Unknown"
+      ],
+      "supported_technologies": [
+        "Cloudflare One"
+      ],
+      "primary_category": "API Integrations & Payments",
+      "secondary_categories": [
+        "Cybersecurity",
+        "Cloud & DevOps"
+      ],
+      "tags": [
+        "cloudflare",
+        "zero-trust",
+        "integration"
+      ],
+      "source_type": "official",
+      "rank_in_category": 5
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "remotion-best-practices",
+      "slug": "remotion-best-practices",
+      "short_description": "Best practices for Remotion video creation in React.",
+      "official_repo_url": "https://github.com/remotion-dev/skills",
+      "skill_path": "skills/remotion-best-practices",
+      "skill_url": "https://github.com/remotion-dev/skills/tree/main/skills/remotion-best-practices",
+      "skill_md_url": "https://raw.githubusercontent.com/remotion-dev/skills/main/skills/remotion-best-practices/SKILL.md",
+      "author_org": "Remotion",
+      "license": "Unknown",
+      "supported_agents": [
+        "Unknown"
+      ],
+      "supported_technologies": [
+        "Remotion",
+        "React"
+      ],
+      "primary_category": "Video, Motion & Media",
+      "secondary_categories": [
+        "Frontend Development",
+        "Programming & Coding"
+      ],
+      "tags": [
+        "remotion",
+        "video",
+        "react"
+      ],
+      "source_type": "official",
+      "rank_in_category": 1
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "remotion-create",
+      "slug": "remotion-create",
+      "short_description": "Create Remotion video projects/compositions.",
+      "official_repo_url": "https://github.com/remotion-dev/skills",
+      "skill_path": "skills/remotion-create",
+      "skill_url": "https://github.com/remotion-dev/skills/tree/main/skills/remotion-create",
+      "skill_md_url": "https://raw.githubusercontent.com/remotion-dev/skills/main/skills/remotion-create/SKILL.md",
+      "author_org": "Remotion",
+      "license": "Unknown",
+      "supported_agents": [
+        "Unknown"
+      ],
+      "supported_technologies": [
+        "Remotion"
+      ],
+      "primary_category": "Video, Motion & Media",
+      "secondary_categories": [
+        "Frontend Development"
+      ],
+      "tags": [
+        "remotion",
+        "video",
+        "create"
+      ],
+      "source_type": "official",
+      "rank_in_category": 2
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "remotion-captions",
+      "slug": "remotion-captions",
+      "short_description": "Captions workflows for Remotion videos.",
+      "official_repo_url": "https://github.com/remotion-dev/skills",
+      "skill_path": "skills/remotion-captions",
+      "skill_url": "https://github.com/remotion-dev/skills/tree/main/skills/remotion-captions",
+      "skill_md_url": "https://raw.githubusercontent.com/remotion-dev/skills/main/skills/remotion-captions/SKILL.md",
+      "author_org": "Remotion",
+      "license": "Unknown",
+      "supported_agents": [
+        "Unknown"
+      ],
+      "supported_technologies": [
+        "Remotion"
+      ],
+      "primary_category": "Video, Motion & Media",
+      "secondary_categories": [
+        "Writing & Content",
+        "Audio & Speech"
+      ],
+      "tags": [
+        "remotion",
+        "captions",
+        "video"
+      ],
+      "source_type": "official",
+      "rank_in_category": 3
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "remotion-multimedia",
+      "slug": "remotion-multimedia",
+      "short_description": "Multimedia handling in Remotion projects.",
+      "official_repo_url": "https://github.com/remotion-dev/skills",
+      "skill_path": "skills/remotion-multimedia",
+      "skill_url": "https://github.com/remotion-dev/skills/tree/main/skills/remotion-multimedia",
+      "skill_md_url": "https://raw.githubusercontent.com/remotion-dev/skills/main/skills/remotion-multimedia/SKILL.md",
+      "author_org": "Remotion",
+      "license": "Unknown",
+      "supported_agents": [
+        "Unknown"
+      ],
+      "supported_technologies": [
+        "Remotion"
+      ],
+      "primary_category": "Video, Motion & Media",
+      "secondary_categories": [
+        "Frontend Development"
+      ],
+      "tags": [
+        "remotion",
+        "multimedia",
+        "video"
+      ],
+      "source_type": "official",
+      "rank_in_category": 4
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "slack-gif-creator",
+      "slug": "slack-gif-creator",
+      "short_description": "Create GIFs suitable for Slack (animated media workflow).",
+      "official_repo_url": "https://github.com/anthropics/skills",
+      "skill_path": "skills/slack-gif-creator",
+      "skill_url": "https://github.com/anthropics/skills/tree/main/skills/slack-gif-creator",
+      "skill_md_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/slack-gif-creator/SKILL.md",
+      "author_org": "Anthropic",
+      "license": "See LICENSE.txt",
+      "supported_agents": [
+        "Claude"
+      ],
+      "supported_technologies": [
+        "Media"
+      ],
+      "primary_category": "Video, Motion & Media",
+      "secondary_categories": [
+        "Graphic Design",
+        "Social Media"
+      ],
+      "tags": [
+        "gif",
+        "animation",
+        "slack"
+      ],
+      "source_type": "official",
+      "rank_in_category": 5
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "speech",
+      "slug": "speech",
+      "short_description": "Speech/audio generation or processing workflow skill.",
+      "official_repo_url": "https://github.com/openai/skills",
+      "skill_path": "skills/.curated/speech",
+      "skill_url": "https://github.com/openai/skills/tree/main/skills/.curated/speech",
+      "skill_md_url": "https://raw.githubusercontent.com/openai/skills/main/skills/.curated/speech/SKILL.md",
+      "author_org": "OpenAI",
+      "license": "Unknown",
+      "supported_agents": [
+        "Codex"
+      ],
+      "supported_technologies": [
+        "Audio"
+      ],
+      "primary_category": "Audio & Speech",
+      "secondary_categories": [
+        "Video, Motion & Media",
+        "Automation & Workflows"
+      ],
+      "tags": [
+        "speech",
+        "audio"
+      ],
+      "source_type": "official",
+      "rank_in_category": 1
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "transcribe",
+      "slug": "transcribe",
+      "short_description": "Transcription workflow skill.",
+      "official_repo_url": "https://github.com/openai/skills",
+      "skill_path": "skills/.curated/transcribe",
+      "skill_url": "https://github.com/openai/skills/tree/main/skills/.curated/transcribe",
+      "skill_md_url": "https://raw.githubusercontent.com/openai/skills/main/skills/.curated/transcribe/SKILL.md",
+      "author_org": "OpenAI",
+      "license": "Unknown",
+      "supported_agents": [
+        "Codex"
+      ],
+      "supported_technologies": [
+        "Audio"
+      ],
+      "primary_category": "Audio & Speech",
+      "secondary_categories": [
+        "Writing & Content",
+        "Research & Analysis"
+      ],
+      "tags": [
+        "transcribe",
+        "audio",
+        "speech-to-text"
+      ],
+      "source_type": "official",
+      "rank_in_category": 2
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "remotion-render",
+      "slug": "remotion-render",
+      "short_description": "Render Remotion videos and outputs.",
+      "official_repo_url": "https://github.com/remotion-dev/skills",
+      "skill_path": "skills/remotion-render",
+      "skill_url": "https://github.com/remotion-dev/skills/tree/main/skills/remotion-render",
+      "skill_md_url": "https://raw.githubusercontent.com/remotion-dev/skills/main/skills/remotion-render/SKILL.md",
+      "author_org": "Remotion",
+      "license": "Unknown",
+      "supported_agents": [
+        "Unknown"
+      ],
+      "supported_technologies": [
+        "Remotion"
+      ],
+      "primary_category": "Audio & Speech",
+      "secondary_categories": [
+        "Video, Motion & Media"
+      ],
+      "tags": [
+        "remotion",
+        "render",
+        "audio-video"
+      ],
+      "source_type": "official",
+      "rank_in_category": 3
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "remotion-upgrade",
+      "slug": "remotion-upgrade",
+      "short_description": "Upgrade Remotion projects and APIs.",
+      "official_repo_url": "https://github.com/remotion-dev/skills",
+      "skill_path": "skills/remotion-upgrade",
+      "skill_url": "https://github.com/remotion-dev/skills/tree/main/skills/remotion-upgrade",
+      "skill_md_url": "https://raw.githubusercontent.com/remotion-dev/skills/main/skills/remotion-upgrade/SKILL.md",
+      "author_org": "Remotion",
+      "license": "Unknown",
+      "supported_agents": [
+        "Unknown"
+      ],
+      "supported_technologies": [
+        "Remotion"
+      ],
+      "primary_category": "Audio & Speech",
+      "secondary_categories": [
+        "Programming & Coding",
+        "Video, Motion & Media"
+      ],
+      "tags": [
+        "remotion",
+        "upgrade"
+      ],
+      "source_type": "official",
+      "rank_in_category": 4
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "remotion-maps",
+      "slug": "remotion-maps",
+      "short_description": "Map/geo visualizations in Remotion.",
+      "official_repo_url": "https://github.com/remotion-dev/skills",
+      "skill_path": "skills/remotion-maps",
+      "skill_url": "https://github.com/remotion-dev/skills/tree/main/skills/remotion-maps",
+      "skill_md_url": "https://raw.githubusercontent.com/remotion-dev/skills/main/skills/remotion-maps/SKILL.md",
+      "author_org": "Remotion",
+      "license": "Unknown",
+      "supported_agents": [
+        "Unknown"
+      ],
+      "supported_technologies": [
+        "Remotion"
+      ],
+      "primary_category": "Audio & Speech",
+      "secondary_categories": [
+        "Video, Motion & Media",
+        "Data Science & Analytics"
+      ],
+      "tags": [
+        "remotion",
+        "maps"
+      ],
+      "source_type": "official",
+      "rank_in_category": 5
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "cli-creator",
+      "slug": "cli-creator",
+      "short_description": "Create command-line tools.",
+      "official_repo_url": "https://github.com/openai/skills",
+      "skill_path": "skills/.curated/cli-creator",
+      "skill_url": "https://github.com/openai/skills/tree/main/skills/.curated/cli-creator",
+      "skill_md_url": "https://raw.githubusercontent.com/openai/skills/main/skills/.curated/cli-creator/SKILL.md",
+      "author_org": "OpenAI",
+      "license": "Unknown",
+      "supported_agents": [
+        "Codex"
+      ],
+      "supported_technologies": [
+        "CLI"
+      ],
+      "primary_category": "Programming & Coding",
+      "secondary_categories": [
+        "Automation & Workflows",
+        "Backend Development"
+      ],
+      "tags": [
+        "cli",
+        "developer-tools"
+      ],
+      "source_type": "official",
+      "rank_in_category": 1
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "web-artifacts-builder",
+      "slug": "web-artifacts-builder",
+      "short_description": "Build web artifacts.",
+      "official_repo_url": "https://github.com/anthropics/skills",
+      "skill_path": "skills/web-artifacts-builder",
+      "skill_url": "https://github.com/anthropics/skills/tree/main/skills/web-artifacts-builder",
+      "skill_md_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/web-artifacts-builder/SKILL.md",
+      "author_org": "Anthropic",
+      "license": "See LICENSE.txt",
+      "supported_agents": [
+        "Claude"
+      ],
+      "supported_technologies": [
+        "Web"
+      ],
+      "primary_category": "Programming & Coding",
+      "secondary_categories": [
+        "Frontend Development"
+      ],
+      "tags": [
+        "web",
+        "artifacts"
+      ],
+      "source_type": "official",
+      "rank_in_category": 2
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "figma-code-connect-components",
+      "slug": "figma-code-connect-components",
+      "short_description": "Connect Figma components to code.",
+      "official_repo_url": "https://github.com/openai/skills",
+      "skill_path": "skills/.curated/figma-code-connect-components",
+      "skill_url": "https://github.com/openai/skills/tree/main/skills/.curated/figma-code-connect-components",
+      "skill_md_url": "https://raw.githubusercontent.com/openai/skills/main/skills/.curated/figma-code-connect-components/SKILL.md",
+      "author_org": "OpenAI",
+      "license": "Unknown",
+      "supported_agents": [
+        "Codex"
+      ],
+      "supported_technologies": [
+        "Figma",
+        "Code"
+      ],
+      "primary_category": "Programming & Coding",
+      "secondary_categories": [
+        "Frontend Development",
+        "UI/UX Design"
+      ],
+      "tags": [
+        "figma",
+        "code-connect"
+      ],
+      "source_type": "official",
+      "rank_in_category": 3
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "remotion-studio",
+      "slug": "remotion-studio",
+      "short_description": "Work with Remotion Studio workflows.",
+      "official_repo_url": "https://github.com/remotion-dev/skills",
+      "skill_path": "skills/remotion-studio",
+      "skill_url": "https://github.com/remotion-dev/skills/tree/main/skills/remotion-studio",
+      "skill_md_url": "https://raw.githubusercontent.com/remotion-dev/skills/main/skills/remotion-studio/SKILL.md",
+      "author_org": "Remotion",
+      "license": "Unknown",
+      "supported_agents": [
+        "Unknown"
+      ],
+      "supported_technologies": [
+        "Remotion",
+        "React"
+      ],
+      "primary_category": "Programming & Coding",
+      "secondary_categories": [
+        "Video, Motion & Media",
+        "Frontend Development"
+      ],
+      "tags": [
+        "remotion",
+        "studio",
+        "react"
+      ],
+      "source_type": "official",
+      "rank_in_category": 4
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "remotion-markup",
+      "slug": "remotion-markup",
+      "short_description": "Markup workflows in Remotion.",
+      "official_repo_url": "https://github.com/remotion-dev/skills",
+      "skill_path": "skills/remotion-markup",
+      "skill_url": "https://github.com/remotion-dev/skills/tree/main/skills/remotion-markup",
+      "skill_md_url": "https://raw.githubusercontent.com/remotion-dev/skills/main/skills/remotion-markup/SKILL.md",
+      "author_org": "Remotion",
+      "license": "Unknown",
+      "supported_agents": [
+        "Unknown"
+      ],
+      "supported_technologies": [
+        "Remotion"
+      ],
+      "primary_category": "Programming & Coding",
+      "secondary_categories": [
+        "Video, Motion & Media"
+      ],
+      "tags": [
+        "remotion",
+        "markup"
+      ],
+      "source_type": "official",
+      "rank_in_category": 5
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "supabase",
+      "slug": "supabase",
+      "short_description": "Supabase platform skill.",
+      "official_repo_url": "https://github.com/supabase/agent-skills",
+      "skill_path": "skills/supabase",
+      "skill_url": "https://github.com/supabase/agent-skills/tree/main/skills/supabase",
+      "skill_md_url": "https://raw.githubusercontent.com/supabase/agent-skills/main/skills/supabase/SKILL.md",
+      "author_org": "Supabase",
+      "license": "Unknown",
+      "supported_agents": [
+        "Unknown"
+      ],
+      "supported_technologies": [
+        "Supabase"
+      ],
+      "primary_category": "Database & Data Engineering",
+      "secondary_categories": [
+        "Backend Development",
+        "Cloud & DevOps"
+      ],
+      "tags": [
+        "supabase",
+        "database",
+        "auth"
+      ],
+      "source_type": "official",
+      "rank_in_category": 1
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "cf-cli",
+      "slug": "cf-cli",
+      "short_description": "Cloudflare CLI workflow skill.",
+      "official_repo_url": "https://github.com/cloudflare/skills",
+      "skill_path": "skills/cf-cli",
+      "skill_url": "https://github.com/cloudflare/skills/tree/main/skills/cf-cli",
+      "skill_md_url": "https://raw.githubusercontent.com/cloudflare/skills/main/skills/cf-cli/SKILL.md",
+      "author_org": "Cloudflare",
+      "license": "Unknown",
+      "supported_agents": [
+        "Unknown"
+      ],
+      "supported_technologies": [
+        "Cloudflare"
+      ],
+      "primary_category": "Database & Data Engineering",
+      "secondary_categories": [
+        "Cloud & DevOps",
+        "Automation & Workflows"
+      ],
+      "tags": [
+        "cloudflare",
+        "cli"
+      ],
+      "source_type": "official",
+      "rank_in_category": 2
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "sandbox-stable",
+      "slug": "sandbox-stable",
+      "short_description": "Cloudflare sandbox stable workflow skill.",
+      "official_repo_url": "https://github.com/cloudflare/skills",
+      "skill_path": "skills/sandbox-stable",
+      "skill_url": "https://github.com/cloudflare/skills/tree/main/skills/sandbox-stable",
+      "skill_md_url": "https://raw.githubusercontent.com/cloudflare/skills/main/skills/sandbox-stable/SKILL.md",
+      "author_org": "Cloudflare",
+      "license": "Unknown",
+      "supported_agents": [
+        "Unknown"
+      ],
+      "supported_technologies": [
+        "Cloudflare"
+      ],
+      "primary_category": "Database & Data Engineering",
+      "secondary_categories": [
+        "Cloud & DevOps"
+      ],
+      "tags": [
+        "cloudflare",
+        "sandbox"
+      ],
+      "source_type": "official",
+      "rank_in_category": 3
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "artifacts",
+      "slug": "artifacts",
+      "short_description": "Cloudflare artifacts skill.",
+      "official_repo_url": "https://github.com/cloudflare/skills",
+      "skill_path": "skills/artifacts",
+      "skill_url": "https://github.com/cloudflare/skills/tree/main/skills/artifacts",
+      "skill_md_url": "https://raw.githubusercontent.com/cloudflare/skills/main/skills/artifacts/SKILL.md",
+      "author_org": "Cloudflare",
+      "license": "Unknown",
+      "supported_agents": [
+        "Unknown"
+      ],
+      "supported_technologies": [
+        "Cloudflare"
+      ],
+      "primary_category": "Database & Data Engineering",
+      "secondary_categories": [
+        "Cloud & DevOps",
+        "Backend Development"
+      ],
+      "tags": [
+        "cloudflare",
+        "artifacts"
+      ],
+      "source_type": "official",
+      "rank_in_category": 4
+    },
+    {
+      "status": "pending_review",
+      "verification_status": "source_checked",
+      "research_date": "2026-12-21",
+      "install_instructions": "See official repository README/SKILL.md for installation and usage.",
+      "usage_examples": null,
+      "github_stars": null,
+      "last_repo_update_at": null,
+      "long_description": null,
+      "notes": "Real skill discovered from official/public vendor repository listing. Review SKILL.md, license, and security before publishing.",
+      "skill_name": "basin",
+      "slug": "basin",
+      "short_description": "Cloudflare Basin skill.",
+      "official_repo_url": "https://github.com/cloudflare/skills",
+      "skill_path": "skills/basin",
+      "skill_url": "https://github.com/cloudflare/skills/tree/main/skills/basin",
+      "skill_md_url": "https://raw.githubusercontent.com/cloudflare/skills/main/skills/basin/SKILL.md",
+      "author_org": "Cloudflare",
+      "license": "Unknown",
+      "supported_agents": [
+        "Unknown"
+      ],
+      "supported_technologies": [
+        "Cloudflare"
+      ],
+      "primary_category": "Database & Data Engineering",
+      "secondary_categories": [
+        "Cloud & DevOps",
+        "Backend Development"
+      ],
+      "tags": [
+        "cloudflare",
+        "basin",
+        "data"
+      ],
+      "source_type": "official",
+      "rank_in_category": 5
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 import { NavLink, Link, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { api } from '../../utils/api.js';
-import { Activity, BarChart3, Bell, FileText, Globe, Inbox, Layers, LayoutDashboard, Menu, Radar, ScrollText, Search, Settings, Tag, Users, X } from 'lucide-react';
+import { Activity, BarChart3, Bell, FileText, Globe, Inbox, Layers, LayoutDashboard, Menu, Radar, ScrollText, Search, Settings, Sparkles, Tag, Users, X } from 'lucide-react';
 import BrandLogo from '../common/BrandLogo';
 import RouteLoadingBar from '../common/RouteLoadingBar.jsx';
 
@@ -10,6 +10,7 @@ const navItemsBase = [
   { label: 'Overview', to: '/admin', icon: LayoutDashboard, end: true },
   { label: 'Analytics', to: '/admin/analytics', icon: BarChart3 },
   { label: 'Resources', to: '/admin/resources', icon: Globe, badgeKey: 'resources' },
+  { label: 'AI Skills', to: '/admin/ai-skills', icon: Sparkles, badgeKey: 'ai_skills' },
   { label: 'Blogs', to: '/admin/blogs', icon: FileText, badgeKey: 'blogs' },
   { label: 'Submissions', to: '/admin/submissions', icon: Inbox, badgeKey: 'submissions', accent: true },
   { label: 'Collections', to: '/admin/collections', icon: Layers },
