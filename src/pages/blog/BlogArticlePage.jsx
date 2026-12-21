@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Clock, Link2 } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import BlogContent, { parseBlogContent } from '../../components/blog/BlogContent';
 import SEO from '../../components/SEO';
 import { api } from '../../utils/api';
@@ -26,7 +26,6 @@ export default function BlogArticlePage() {
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
-  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     let alive = true;
@@ -54,28 +53,20 @@ export default function BlogArticlePage() {
   const siteUrl = 'https://webatlas.top';
   const pageUrl = `${siteUrl}/blog/${slug || ''}`;
 
-  const copyLink = async () => {
-    try {
-      await navigator.clipboard.writeText(window.location.href);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1500);
-    } catch { /* ignore */ }
-  };
-
   if (loading) {
-    return <main className="bg-[#080A09] min-h-screen"><div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-16"><div className="border border-dashed border-[#292F29] rounded-2xl p-8 text-[#A3AAA3] font-mono text-sm">Loading article...</div></div></main>;
+    return <main className="bg-[#080A09] min-h-screen"><div className="max-w-[1180px] mx-auto px-4 sm:px-6 lg:px-8 py-16"><p className="font-body text-[#A3AAA3]">Loading article...</p></div></main>;
   }
 
   if (notFound || !post) {
     return (
       <main className="bg-[#080A09] min-h-screen text-[#F5F7F3]">
         <SEO title="Post not found" description="This blog post could not be found." path={`/blog/${slug || ''}`} noindex />
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <div className="border border-[#292F29] rounded-2xl p-10 max-w-2xl bg-[#101310]">
-            <p className="font-mono text-[11px] tracking-[0.14em] uppercase text-[#747D75] mb-3">404</p>
+        <div className="max-w-[1180px] mx-auto px-4 sm:px-6 lg:px-8 py-16">
+          <div className="max-w-xl">
+            <p className="font-mono text-[12px] tracking-[0.14em] uppercase text-[#8C948C] mb-3">404</p>
             <h1 className="font-display text-4xl tracking-[-0.03em] mb-3">Post not found</h1>
-            <p className="font-body text-[#A3AAA3] mb-6">This article doesn’t exist or isn’t published yet.</p>
-            <Link to="/blog" className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#B8F36B] text-[#080A09] font-medium">Back to blog</Link>
+            <p className="font-body text-[#A3AAA3] mb-6 leading-7">This article doesn’t exist or isn’t published yet.</p>
+            <Link to="/blog" className="font-body text-[#F5F7F3] underline underline-offset-4 decoration-[#4A524A]">Back to blog</Link>
           </div>
         </div>
       </main>
@@ -108,7 +99,7 @@ export default function BlogArticlePage() {
   ];
 
   return (
-    <main className="bg-[#080A09] text-[#F5F7F3]">
+    <main className="bg-[#080A09] text-[#F5F7F3] min-h-screen">
       <SEO
         title={post.seo_title || post.title}
         description={post.seo_description || post.excerpt || `Read ${post.title} on WebAtlas.`}
@@ -118,120 +109,91 @@ export default function BlogArticlePage() {
         jsonLd={jsonLd}
       />
 
-      <article>
-        <header className="border-b border-dashed border-[#292F29]">
-          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
-            <div className="max-w-4xl space-y-6">
-              <Link to="/blog" className="inline-flex items-center gap-2 font-body text-sm text-[#A3AAA3] hover:text-[#F5F7F3] transition-colors">
-                <ArrowLeft className="w-4 h-4" /> Back to blog
-              </Link>
-              <div className="flex flex-wrap items-center gap-3 font-mono text-[12px] text-[#A3AAA3]">
-                {post.category && <span className="text-[#B8F36B]">{post.category}</span>}
-                <span>{fmtDate(post.published_at || post.created_at)}</span>
-                <span className="inline-flex items-center gap-1.5"><Clock className="w-3.5 h-3.5" />{post.read_time || '5 min read'}</span>
-              </div>
-              <h1 className="font-display text-[clamp(2rem,5vw,4rem)] leading-[0.98] tracking-[-0.04em] text-[#F5F7F3] max-w-4xl">
-                {post.title}
-              </h1>
-              {post.excerpt && <p className="font-body text-lg sm:text-xl leading-8 text-[#A3AAA3] max-w-3xl">{post.excerpt}</p>}
-              <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-                <div className="flex items-center gap-3">
-                  {post.author_avatar ? (
-                    <img src={post.author_avatar} alt={post.author_name || 'Author'} className="w-10 h-10 rounded-full object-cover border border-[#292F29]" />
-                  ) : (
-                    <div className="w-10 h-10 rounded-full bg-[#171C18] border border-[#292F29] flex items-center justify-center font-mono text-xs text-[#A3AAA3]">
-                      {(post.author_name || 'W').slice(0, 1)}
-                    </div>
-                  )}
-                  <div>
-                    <p className="font-body text-sm text-[#F5F7F3]">{post.author_name || 'WebAtlas Editorial'}</p>
-                    <p className="font-mono text-[11px] text-[#747D75]">{post.author_role || 'WebAtlas'}</p>
-                  </div>
-                </div>
-                <button type="button" onClick={copyLink} className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#292F29] text-sm text-[#A3AAA3] hover:text-[#F5F7F3] hover:border-[#3A423A] transition-colors">
-                  <Link2 className="w-4 h-4" /> {copied ? 'Copied' : 'Copy link'}
-                </button>
-              </div>
-            </div>
+      <article className="max-w-[1180px] mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
+        <div className="max-w-3xl">
+          <Link to="/blog" className="inline-flex items-center gap-2 font-body text-sm text-[#A3AAA3] hover:text-[#F5F7F3] transition-colors mb-8">
+            <ArrowLeft className="w-4 h-4" /> Blog
+          </Link>
+
+          <p className="font-mono text-[12px] text-[#8C948C] mb-5">
+            {post.category ? `${post.category} · ` : ''}{fmtDate(post.published_at || post.created_at)}{post.read_time ? ` · ${post.read_time}` : ''}
+          </p>
+
+          <h1 className="font-display text-[2.2rem] sm:text-[3.4rem] leading-[1.04] tracking-[-0.035em] text-[#F5F7F3] mb-5">
+            {post.title}
+          </h1>
+
+          {post.excerpt && (
+            <p className="font-body text-[18px] sm:text-[20px] leading-8 text-[#A3AAA3] mb-8 max-w-2xl">
+              {post.excerpt}
+            </p>
+          )}
+
+          <div className="flex items-center gap-3 text-sm text-[#A3AAA3] pb-8 mb-8 border-b border-[#292F29]">
+            <span className="text-[#D7DDD5]">{post.author_name || 'WebAtlas Editorial'}</span>
+            {post.author_role ? <span className="text-[#5F6760]">/</span> : null}
+            {post.author_role ? <span>{post.author_role}</span> : null}
           </div>
-        </header>
+        </div>
 
         {post.cover_image && (
-          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 lg:pt-10">
-            <div className="rounded-3xl overflow-hidden border border-[#292F29] bg-[#171C18] aspect-[16/7] max-h-[620px]">
+          <div className="mb-10 lg:mb-14">
+            <div className="overflow-hidden bg-[#171C18] aspect-[16/8] max-h-[620px]">
               <img src={postImage(post)} alt={post.title} className="w-full h-full object-cover" />
             </div>
           </div>
         )}
 
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
-          <div className="grid lg:grid-cols-[minmax(0,1fr)_280px] gap-10 xl:gap-16 items-start">
-            <div className="min-w-0">
-              <div className="max-w-3xl">
-                <BlogContent content={post.content || ''} />
-              </div>
-
-              <div className="max-w-3xl mt-12 pt-8 border-t border-dashed border-[#292F29] space-y-6">
-                <div className="flex flex-wrap gap-2">
-                  {(post.tags || []).length ? post.tags.map((t) => (
-                    <span key={t} className="px-3 py-1.5 rounded-full border border-[#292F29] font-mono text-[11px] text-[#A3AAA3]">#{t}</span>
-                  )) : null}
-                </div>
-                <div className="bg-[#101310] border border-[#292F29] rounded-2xl p-6">
-                  <p className="font-mono text-[11px] tracking-[0.14em] uppercase text-[#747D75] mb-2">About WebAtlas</p>
-                  <p className="font-body text-[#A3AAA3] leading-7">WebAtlas is a curated directory of useful websites, free tools, and resources. We publish practical guides to help people find the right tool without wasting time.</p>
-                </div>
-              </div>
+        <div className="grid lg:grid-cols-[minmax(0,1fr)_240px] gap-10 xl:gap-16 items-start">
+          <div className="min-w-0">
+            <div className="max-w-3xl">
+              <BlogContent content={post.content || ''} />
             </div>
 
-            <aside className="lg:sticky lg:top-24 space-y-6">
-              {headings.length > 0 && (
-                <div className="border border-[#292F29] rounded-2xl p-5 bg-[#101310]">
-                  <p className="font-mono text-[11px] tracking-[0.14em] uppercase text-[#747D75] mb-4">In this article</p>
-                  <nav className="space-y-2">
-                    {headings.map((h) => (
-                      <a key={h.id} href={`#${h.id}`} className="block font-body text-sm text-[#A3AAA3] hover:text-[#F5F7F3] leading-6 transition-colors">
-                        {h.text}
-                      </a>
-                    ))}
-                  </nav>
-                </div>
-              )}
-
-              <div className="border border-[#292F29] rounded-2xl p-5 bg-[#101310]">
-                <p className="font-mono text-[11px] tracking-[0.14em] uppercase text-[#747D75] mb-3">Explore more</p>
-                <div className="space-y-3">
-                  <Link to="/collections" className="block font-body text-sm text-[#F5F7F3] hover:text-[#B8F36B] transition-colors">Curated collections</Link>
-                  <Link to="/lists" className="block font-body text-sm text-[#F5F7F3] hover:text-[#B8F36B] transition-colors">All free resources</Link>
-                  <Link to="/categories/ai-tools" className="block font-body text-sm text-[#F5F7F3] hover:text-[#B8F36B] transition-colors">Free AI tools</Link>
-                </div>
+            {(post.tags || []).length > 0 && (
+              <div className="max-w-3xl mt-12 pt-6 border-t border-[#292F29]">
+                <p className="font-body text-sm text-[#8C948C]">
+                  {(post.tags || []).map((t) => `#${t}`).join('  ')}
+                </p>
               </div>
-            </aside>
+            )}
           </div>
+
+          {headings.length > 0 && (
+            <aside className="lg:sticky lg:top-24">
+              <p className="font-mono text-[11px] tracking-[0.14em] uppercase text-[#8C948C] mb-4">On this page</p>
+              <nav className="space-y-3">
+                {headings.map((h) => (
+                  <a key={h.id} href={`#${h.id}`} className="block font-body text-sm leading-6 text-[#A3AAA3] hover:text-[#F5F7F3] transition-colors">
+                    {h.text}
+                  </a>
+                ))}
+              </nav>
+            </aside>
+          )}
         </div>
       </article>
 
       {related.length > 0 && (
-        <section className="border-t border-dashed border-[#292F29]">
-          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-14">
+        <section className="border-t border-[#292F29]">
+          <div className="max-w-[1180px] mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-14">
             <div className="flex items-end justify-between gap-4 mb-8">
-              <div>
-                <p className="font-mono text-[11px] tracking-[0.14em] uppercase text-[#747D75] mb-2">More to read</p>
-                <h2 className="font-display text-3xl tracking-[-0.03em]">More articles</h2>
-              </div>
-              <Link to="/blog" className="font-body text-sm text-[#A3AAA3] hover:text-[#F5F7F3] inline-flex items-center gap-2">View all <ArrowRight className="w-4 h-4" /></Link>
+              <h2 className="font-display text-2xl sm:text-3xl tracking-[-0.02em]">More from the blog</h2>
+              <Link to="/blog" className="font-body text-sm text-[#A3AAA3] hover:text-[#F5F7F3] transition-colors">All articles</Link>
             </div>
-            <div className="grid md:grid-cols-3 gap-6">
+            <div className="grid md:grid-cols-3 gap-x-8 gap-y-10">
               {related.map((p) => (
-                <Link key={p.id || p.slug} to={`/blog/${p.slug}`} className="group border border-[#292F29] rounded-2xl overflow-hidden bg-[#101310] hover:border-[#3A423A] transition-colors">
-                  <div className="aspect-[16/10] bg-[#171C18] overflow-hidden">
-                    <img src={postImage(p)} alt={p.title} className="w-full h-full object-cover opacity-90 group-hover:scale-[1.01] transition-transform duration-500" loading="lazy" />
-                  </div>
-                  <div className="p-5 space-y-2">
-                    <p className="font-mono text-[11px] text-[#747D75]">{p.category || 'Blog'} · {fmtDate(p.published_at || p.created_at)}</p>
-                    <h3 className="font-display text-xl leading-[1.2] tracking-[-0.02em] text-[#F5F7F3] group-hover:text-white">{p.title}</h3>
-                  </div>
-                </Link>
+                <article key={p.id || p.slug}>
+                  <Link to={`/blog/${p.slug}`} className="block bg-[#171C18] overflow-hidden aspect-[16/10] mb-4">
+                    <img src={postImage(p)} alt={p.title} className="w-full h-full object-cover" loading="lazy" />
+                  </Link>
+                  <p className="font-mono text-[12px] text-[#8C948C] mb-2">
+                    {p.category ? `${p.category} · ` : ''}{fmtDate(p.published_at || p.created_at)}
+                  </p>
+                  <h3 className="font-display text-[1.35rem] leading-[1.2] tracking-[-0.02em] text-[#F5F7F3]">
+                    <Link to={`/blog/${p.slug}`} className="hover:text-[#DCE3D8] transition-colors">{p.title}</Link>
+                  </h3>
+                </article>
               ))}
             </div>
           </div>
