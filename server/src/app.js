@@ -17,6 +17,7 @@ import settingsRoutes from './routes/settings.js';
 import geoMonitoringRoutes from './routes/geoMonitoring.js';
 import blogRoutes from './routes/blog.js';
 import adminBlogRoutes from './routes/adminBlogs.js';
+import contributorsRoutes from './routes/contributors.js';
 import { dbHealth } from './db/pool.js';
 import { createRateLimit } from './middleware/rateLimit.js';
 
@@ -63,6 +64,7 @@ app.use('/api/settings', settingsRoutes);
 app.use('/api/geo-monitoring', geoMonitoringRoutes);
 app.use('/api/blog', blogRoutes);
 app.use('/api/admin/blogs', adminBlogRoutes);
+app.use('/api/contributors', contributorsRoutes);
 
 app.use('/api', (req, res) => res.status(404).json({ error: 'Not found', path: req.path }));
 
