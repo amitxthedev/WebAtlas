@@ -5,6 +5,7 @@ import { useData } from '../context/DataContext';
 import { useSaved } from '../context/SavedContext';
 import NotFoundPage from './NotFoundPage';
 import SEO from '../components/SEO';
+import { resourceLogo, resourcePreview } from '../utils/image';
 
 const sideSections = [
   { id: 'overview', label: 'Overview' },
