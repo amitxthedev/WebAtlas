@@ -157,7 +157,8 @@ function faqSchema(items) {
   const catsSlim = categories.map(c=>({id:c.id||c.slug,name:c.name,description:c.description||'',slug:c.slug||c.id||''}));
   const slim = (list) => list.map(r=>({id:r.id,name:r.name,description:r.description||'',long_description:r.long_description||'',category_id:r.category_id||r.category,category_label:r.category_label||r.categoryLabel||'',pricing:r.pricing||'',pricing_detail:r.pricing_detail||'',url:r.url,domain:r.domain,tags:r.tags||[],is_new:!!r.is_new,featured:!!r.featured,status:r.status||'published',type:r.type||'Website'}));
   for (const route of staticRoutes) {
-    const isList = route.path === '/' || route.path === '/lists' || route.path === '/new' || route.path === '/trending';
+    const isList = route.path === '/lists' || route.path === '/new' || route.path === '/trending';
+    const isHome = route.path === '/';
     const items = isList ? resources.slice(0,120) : [];
     const pageTitle = route.path === '/lists' ? 'All listed resources' : (route.title || 'WebAtlas');
     const pageDesc = route.path === '/lists'
@@ -166,10 +167,12 @@ function faqSchema(items) {
     let body;
     if (route.path === '/contributors') {
       body = { title: 'WebAtlas Contributors', description: 'Meet the people discovering and sharing the internet\'s best free resources. Every contribution makes WebAtlas better.', links: [], items: [] };
+    } else if (isHome) {
+      body = { title: pageTitle, description: pageDesc, links: categoryLinks, items: [] };
     } else {
-      body = { title: pageTitle, description: pageDesc, links: categoryLinks, items: isList ? resources.slice(0,80) : [] };
+      body = { title: pageTitle, description: pageDesc, links: categoryLinks, items: isList ? resources.slice(0,40) : [] };
     }
-    const snapshot = { resources: slim(items), categories: catsSlim, collections: [] };
+    const snapshot = { resources: slim(isHome ? resources.slice(0,120) : items), categories: catsSlim, collections: [] };
     const routeOut = { ...route, description: pageDesc };
     if (route.path === '/lists') { routeOut.title = 'Browse All Resources'; routeOut.description = pageDesc; }
     writeRoute(route.path, applySeo(template, { ...routeOut, body, snapshot }));
