@@ -41,10 +41,9 @@ function upsertJsonLd(html, data) {
 
 function bodyHtml({ title, description, links = [], items = [] }) {
   const lis = links.slice(0,40).map(l => `<li><a href="${esc(l.href)}">${esc(l.name)}</a></li>`).join('');
-  const cards = items.slice(0,80).map(r => `<li><a href="${SITE}/resource/${encodeURIComponent(r.id)}">${esc(r.name)}</a> - ${esc(truncate(r.description || '', 160))}</li>`).join('');
-  const extra = items.length ? `<p>Showing ${items.length} curated resources on this page. WebAtlas helps you discover free and useful websites, tools, software, and learning resources across design, development, AI, productivity, marketing, and more. Every listing includes a short description so you can quickly find the right resource.</p>` : '';
-  const heroImg = `<figure><img src="${SITE}/og-image.png" alt="WebAtlas homepage preview showing curated free tools and resources" width="1200" height="630" loading="eager" /></figure>`;
-  return `<div id="root"><main><header><p>WebAtlas</p><h1>${esc(title || 'WebAtlas')}</h1><p>${esc(description || '')}</p>${extra}</header>${heroImg}${links.length?'<nav aria-label="Categories"><h2>Categories</h2><ul>'+lis+'</ul></nav>':''}${items.length?'<section><h2>Resources</h2><ul>'+cards+'</ul></section>':''}<p>WebAtlas is a curated directory of useful websites, tools, and resources. Browse by category, discover new tools, and find free resources for work, learning, and building.</p><p><a href="${SITE}/">Home</a> | <a href="${SITE}/explore">Explore</a> | <a href="${SITE}/lists">All Resources</a> | <a href="${SITE}/categories">Categories</a> | <a href="${SITE}/collections">Collections</a></p></main></div>`;
+  const cards = items.slice(0,40).map(r => `<li><a href="${SITE}/resource/${encodeURIComponent(r.id)}">${esc(r.name)}</a> - ${esc(truncate(r.description || '', 160))}</li>`).join('');
+  const seo = `<main><header><p>WebAtlas</p><h1>${esc(title || 'WebAtlas')}</h1><p>${esc(description || '')}</p></header>${links.length?'<nav aria-label="Categories"><h2>Categories</h2><ul>'+lis+'</ul></nav>':''}${items.length?'<section><h2>Resources</h2><ul>'+cards+'</ul></section>':''}<p><a href="${SITE}/">Home</a> | <a href="${SITE}/explore">Explore</a> | <a href="${SITE}/lists">All Resources</a> | <a href="${SITE}/categories">Categories</a> | <a href="${SITE}/collections">Collections</a></p></main>`;
+  return `<div id="root"><div id="seo-snapshot" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,1px,1px);white-space:nowrap;border:0">${seo}</div></div>`;
 }
 
 function applySeo(template, { title, description, path, image = `${SITE}/og-image.png`, type = 'website', noindex = false, jsonLd, body, snapshot }) {
@@ -79,7 +78,11 @@ function applySeo(template, { title, description, path, image = `${SITE}/og-imag
     const snap = JSON.stringify(snapshot).replace(/</g,'\\u003c');
     html = html.replace('</head>', `    <script>window.__WEBATLAS_SNAPSHOT__=${snap}</script>\n  </head>`);
   }
-  if (body) html = html.replace('<div id="root"></div>', bodyHtml(body));
+  if (body) {
+    const bodyMarkup = bodyHtml(body);
+    html = html.replace(/<div id="root">[\s\S]*?<\/div>\s*(?=<\/body>)/i, bodyMarkup);
+    if (!html.includes(bodyMarkup)) html = html.replace('<div id="root"></div>', bodyMarkup);
+  }
   return html;
 }
 
