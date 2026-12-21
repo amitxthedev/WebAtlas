@@ -29,21 +29,25 @@ function upsertLink(html, rel, href) {
   return re.test(html) ? html.replace(re, tag) : html.replace('</head>', `    ${tag}\n  </head>`);
 }
 function upsertJsonLd(html, data) {
-  if (!data) return html;
-  const json = JSON.stringify(data).replace(/</g, '\\u003c');
-  const tag = `<script type="application/ld+json" data-prerender="seo">${json}</script>`;
-  if (html.includes('data-prerender="seo"')) return html.replace(/<script type="application\/ld\+json" data-prerender="seo">[\s\S]*?<\/script>/i, tag);
-  return html.replace('</head>', `    ${tag}\n  </head>`);
+  const items = Array.isArray(data) ? data.filter(Boolean) : (data ? [data] : []);
+  if (!items.length) return html;
+  html = html.replace(/<script type="application\/ld\+json" data-prerender="seo(?:-\d+)?">[\s\S]*?<\/script>\n?\s*/gi, '');
+  const tags = items.map((item, idx) => {
+    const json = JSON.stringify(item).replace(/</g, '\\u003c');
+    return `    <script type="application/ld+json" data-prerender="seo-${idx + 1}">${json}</script>`;
+  }).join('\n');
+  return html.replace('</head>', `${tags}\n  </head>`);
 }
 
 function bodyHtml({ title, description, links = [], items = [] }) {
   const lis = links.slice(0,40).map(l => `<li><a href="${esc(l.href)}">${esc(l.name)}</a></li>`).join('');
   const cards = items.slice(0,80).map(r => `<li><a href="${SITE}/resource/${encodeURIComponent(r.id)}">${esc(r.name)}</a> - ${esc(truncate(r.description || '', 160))}</li>`).join('');
   const extra = items.length ? `<p>Showing ${items.length} curated resources on this page. WebAtlas helps you discover free and useful websites, tools, software, and learning resources across design, development, AI, productivity, marketing, and more. Every listing includes a short description so you can quickly find the right resource.</p>` : '<p>WebAtlas is a curated directory of useful websites, tools, and resources. Browse categories and collections to discover free tools for design, development, AI, learning, productivity, and more.</p>';
-  return `<div id="root"><main><header><p>WebAtlas</p><h1>${esc(title || 'WebAtlas')}</h1><p>${esc(description || '')}</p>${extra}</header>${links.length?'<nav aria-label="Categories"><h2>Browse by category</h2><ul>'+lis+'</ul></nav>':''}${items.length?'<section><h2>Resources</h2><ul>'+cards+'</ul></section>':''}<p>WebAtlas is a curated directory of useful websites, tools, and resources. Browse by category, discover new tools, and find free resources for work, learning, and building.</p><p><a href="${SITE}/">Home</a> | <a href="${SITE}/explore">Explore</a> | <a href="${SITE}/lists">All Resources</a> | <a href="${SITE}/categories">Categories</a> | <a href="${SITE}/collections">Collections</a></p></main></div>`;
+  const heroImg = `<figure><img src="${SITE}/og-image.png" alt="WebAtlas homepage preview showing curated free tools and resources" width="1200" height="630" loading="eager" /></figure>`;
+  return `<div id="root"><main><header><p>WebAtlas</p><h1>${esc(title || 'WebAtlas')}</h1><p>${esc(description || '')}</p>${extra}</header>${heroImg}${links.length?'<nav aria-label="Categories"><h2>Categories</h2><ul>'+lis+'</ul></nav>':''}${items.length?'<section><h2>Resources</h2><ul>'+cards+'</ul></section>':''}<p>WebAtlas is a curated directory of useful websites, tools, and resources. Browse by category, discover new tools, and find free resources for work, learning, and building.</p><p><a href="${SITE}/">Home</a> | <a href="${SITE}/explore">Explore</a> | <a href="${SITE}/lists">All Resources</a> | <a href="${SITE}/categories">Categories</a> | <a href="${SITE}/collections">Collections</a></p></main></div>`;
 }
 
-function applySeo(template, { title, description, path, image = `${SITE}/favicon.svg`, type = 'website', noindex = false, jsonLd, body, snapshot }) {
+function applySeo(template, { title, description, path, image = `${SITE}/og-image.png`, type = 'website', noindex = false, jsonLd, body, snapshot }) {
   const fullTitle = title ? `${title} | WebAtlas` : 'WebAtlas - The Internet, Better Discovered';
   const desc = truncate(description || 'Discover useful websites, free online tools, AI resources, digital communities, and hidden corners of the internet worth knowing.');
   const url = `${SITE}${path.startsWith('/') ? path : `/${path}`}`;
@@ -58,10 +62,17 @@ function applySeo(template, { title, description, path, image = `${SITE}/favicon
   html = upsertMeta(html, 'property', 'og:description', desc);
   html = upsertMeta(html, 'property', 'og:url', url);
   html = upsertMeta(html, 'property', 'og:image', image);
+  html = upsertMeta(html, 'property', 'og:image:alt', (title || 'WebAtlas') + ' preview image');
+  if (image.endsWith('/og-image.png')) {
+    html = upsertMeta(html, 'property', 'og:image:type', 'image/png');
+    html = upsertMeta(html, 'property', 'og:image:width', '1200');
+    html = upsertMeta(html, 'property', 'og:image:height', '630');
+  }
   html = upsertMeta(html, 'name', 'twitter:card', image ? 'summary_large_image' : 'summary');
   html = upsertMeta(html, 'name', 'twitter:title', fullTitle);
   html = upsertMeta(html, 'name', 'twitter:description', desc);
   html = upsertMeta(html, 'name', 'twitter:image', image);
+  html = upsertMeta(html, 'name', 'twitter:image:alt', (title || 'WebAtlas') + ' preview image');
   html = upsertLink(html, 'canonical', url);
   html = upsertJsonLd(html, jsonLd);
   if (snapshot) {
@@ -115,7 +126,7 @@ function faqSchema(items) {
   const collections = rCol.items || rCol.collections || [];
 
   const staticRoutes = [
-    { path: '/', title: 'Discover Useful Websites & Free Tools', description: 'Discover useful websites, free online tools, AI resources, digital communities, and hidden corners of the internet worth knowing.', jsonLd: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'WebAtlas', url: `${SITE}/`, potentialAction: { '@type': 'SearchAction', target: `${SITE}/search?q={search_term_string}`, 'query-input': 'required name=search_term_string' } }, faqSchema(FAQS.home)] },
+    { path: '/', title: 'Discover Useful Websites & Free Tools', description: 'Discover useful websites, free online tools, AI resources, digital communities, and hidden corners of the internet worth knowing.', jsonLd: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'WebAtlas', url: `${SITE}/`, potentialAction: { '@type': 'SearchAction', target: `${SITE}/search?q={search_term_string}`, 'query-input': 'required name=search_term_string' } }, { '@context': 'https://schema.org', '@type': 'WebPage', name: 'WebAtlas - The Internet, Better Discovered', url: `${SITE}/`, description: 'Discover useful websites, free online tools, AI resources, digital communities, and hidden corners of the internet worth knowing.', primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE}/og-image.png`, width: 1200, height: 630 } }, faqSchema(FAQS.home)] },
     { path: '/explore', title: 'Explore Free Resources', description: 'Browse curated websites, free tools, AI resources, and digital communities by category.' },
     { path: '/lists', title: 'Browse All Resources', description: 'Browse the full WebAtlas directory of useful websites, free tools, and curated resources.' },
     { path: '/categories', title: 'Categories', description: 'Explore WebAtlas categories for free tools, AI resources, design assets, developer tools, and more.' },
@@ -196,7 +207,7 @@ function faqSchema(items) {
       title,
       description: col.description || `A curated collection of useful resources on WebAtlas.`,
       path: `/collections/${id}`,
-      image: col.image || `${SITE}/favicon.svg`,
+      image: col.image || `${SITE}/og-image.png`,
       jsonLd,
       body: { title, description: col.description || 'A curated collection of useful resources on WebAtlas.', links: categoryLinks, items: (col.resources || []).slice(0,30) },
       snapshot: { resources: slim((col.resources || []).slice(0,60)), categories: catsSlim, collections: [col] },

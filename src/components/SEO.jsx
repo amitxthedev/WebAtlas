@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 
 const SITE_NAME = 'WebAtlas';
 const SITE_URL = 'https://webatlas.top';
-const DEFAULT_IMAGE = `${SITE_URL}/favicon.svg`;
+const DEFAULT_IMAGE = `${SITE_URL}/og-image.png`;
 const DEFAULT_DESCRIPTION = 'Discover useful websites, free online tools, AI resources, digital communities, and hidden corners of the internet worth knowing.';
 
 function upsertMeta(selector, attrs) {
@@ -63,15 +63,23 @@ export default function SEO({
     upsertMeta('meta[property="og:description"]', { property: 'og:description', content: desc });
     upsertMeta('meta[property="og:url"]', { property: 'og:url', content: url });
     upsertMeta('meta[property="og:image"]', { property: 'og:image', content: image });
+    upsertMeta('meta[property="og:image:alt"]', { property: 'og:image:alt', content: `${title || SITE_NAME} preview image` });
+    if (image === DEFAULT_IMAGE) {
+      upsertMeta('meta[property="og:image:type"]', { property: 'og:image:type', content: 'image/png' });
+      upsertMeta('meta[property="og:image:width"]', { property: 'og:image:width', content: '1200' });
+      upsertMeta('meta[property="og:image:height"]', { property: 'og:image:height', content: '630' });
+    }
     upsertMeta('meta[name="twitter:card"]', { name: 'twitter:card', content: image ? 'summary_large_image' : 'summary' });
     upsertMeta('meta[name="twitter:title"]', { name: 'twitter:title', content: fullTitle });
     upsertMeta('meta[name="twitter:description"]', { name: 'twitter:description', content: desc });
     upsertMeta('meta[name="twitter:image"]', { name: 'twitter:image', content: image });
+    upsertMeta('meta[name="twitter:image:alt"]', { name: 'twitter:image:alt', content: `${title || SITE_NAME} preview image` });
     upsertLink('link[rel="canonical"]', { rel: 'canonical', href: url });
 
     const schemas = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
     upsertJsonLd('primary', schemas[0] || null);
     upsertJsonLd('secondary', schemas[1] || null);
+    upsertJsonLd('tertiary', schemas[2] || null);
   }, [title, description, path, image, type, noindex, JSON.stringify(jsonLd)]);
 
   return null;
