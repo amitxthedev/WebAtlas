@@ -135,15 +135,7 @@ const statements = [
   published_at DATETIME NULL,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
-)`
-];
-
-async function ensureColumn(table, column, definition) {
-  const [rows] = await pool.query(
-    'SELECT COUNT(*) AS c FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND COLUMN_NAME = ?',
-    [table, column]
-  );
-  if (!rows[0].c) await pool.query(`ALTER TABLE \`${table}\` ADD COLUMN \`${column}\` ${definition}`),
+)`,
 `CREATE TABLE IF NOT EXISTS ai_skills (
   id INT AUTO_INCREMENT PRIMARY KEY,
   slug VARCHAR(255) NOT NULL UNIQUE,
@@ -174,7 +166,7 @@ async function ensureColumn(table, column, definition) {
   is_featured TINYINT(1) NOT NULL DEFAULT 0,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
-),
+)`,
 `CREATE TABLE IF NOT EXISTS ai_skill_sources (
   id INT AUTO_INCREMENT PRIMARY KEY,
   skill_id INT NOT NULL,
@@ -185,7 +177,15 @@ async function ensureColumn(table, column, definition) {
   notes TEXT,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   CONSTRAINT fk_skill_source FOREIGN KEY (skill_id) REFERENCES ai_skills(id) ON DELETE CASCADE
-);
+)`
+];
+
+async function ensureColumn(table, column, definition) {
+  const [rows] = await pool.query(
+    'SELECT COUNT(*) AS c FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND COLUMN_NAME = ?',
+    [table, column]
+  );
+  if (!rows[0].c) await pool.query(`ALTER TABLE \`${table}\` ADD COLUMN \`${column}\` ${definition}`);
 }
 
 export async function initDb() {
@@ -205,9 +205,11 @@ export async function initDb() {
   await ensureColumn('submissions', 'approved_at', 'TIMESTAMP NULL');
 }
 
-const isMain = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
-if (isMain) {
-  initDb()
-    .then(() => { console.log('MySQL DB initialized'); process.exit(0); })
-    .catch((err) => { console.error(err); process.exit(1); });
+export async function closeDb() {
+  await pool.end();
+}
+
+export async function dbHealth() {
+  const r = await pool.query('SELECT 1 AS ok');
+  return r.rows[0];
 }
