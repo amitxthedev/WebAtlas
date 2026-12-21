@@ -42,10 +42,10 @@ router.get('/stats', async (_req, res, next) => {
     const totalApproved = await query(`SELECT COUNT(*) AS c FROM submissions WHERE status='approved'`);
     const month = await query(`SELECT COUNT(*) AS c FROM submissions WHERE status='approved' AND COALESCE(approved_at, created_at) >= DATE_SUB(NOW(), INTERVAL 30 DAY)`);
     const top = await query(`
-      SELECT COALESCE(u.name, MAX(TRIM(s.submitted_by)), 'Contributor') AS name, COUNT(*) AS contributions
+      SELECT MAX(COALESCE(u.name, TRIM(s.submitted_by), 'Contributor')) AS name, COUNT(*) AS contributions
       FROM submissions s LEFT JOIN users u ON u.id = s.user_id
       WHERE s.status='approved' AND ${PUBLIC_FILTER}
-      GROUP BY ${IDENTITY}, COALESCE(u.name, LOWER(TRIM(s.submitted_by)))
+      GROUP BY ${IDENTITY}
       ORDER BY contributions DESC, name ASC
       LIMIT 1
     `);
@@ -74,9 +74,10 @@ router.get('/leaderboard', async (req, res, next) => {
       FROM (
         SELECT s.id, s.submitted_by, s.user_id, s.approved_at, s.created_at,
           ${IDENTITY} AS contributor_key,
-          u.name AS user_name, u.avatar_url, u.created_at AS joined_at, TRIM(s.submitted_by) AS submitted_name
+          MAX(u.name) AS user_name, MAX(u.avatar_url) AS avatar_url, MAX(u.created_at) AS joined_at, MAX(TRIM(s.submitted_by)) AS submitted_name
         FROM submissions s LEFT JOIN users u ON u.id = s.user_id
         WHERE s.status='approved' ${where} AND ${PUBLIC_FILTER}
+        GROUP BY ${IDENTITY}
       ) x
       GROUP BY contributor_key, name, avatar_url, joined_at
       ORDER BY contributions DESC, last_contribution_at DESC, name ASC
@@ -129,13 +130,15 @@ router.get('/leaderboard', async (req, res, next) => {
 router.get('/recent', async (_req, res, next) => {
   try {
     const recentContributors = await query(`
-      SELECT contributor_key, COALESCE(user_name, submitted_name, 'Contributor') AS name, avatar_url, MAX(COALESCE(approved_at, created_at)) AS last_contribution_at, COUNT(*) AS contributions
+      SELECT contributor_key, COALESCE(user_name, submitted_name, 'Contributor') AS name, avatar_url, MAX(last_contribution_at) AS last_contribution_at, COUNT(*) AS contributions
       FROM (
-        SELECT s.id, s.submitted_by, s.user_id, s.approved_at, s.created_at,
+        SELECT s.id,
           ${IDENTITY} AS contributor_key,
-          u.name AS user_name, u.avatar_url, TRIM(s.submitted_by) AS submitted_name
+          MAX(u.name) AS user_name, MAX(u.avatar_url) AS avatar_url, MAX(TRIM(s.submitted_by)) AS submitted_name,
+          MAX(COALESCE(s.approved_at, s.created_at)) AS last_contribution_at
         FROM submissions s LEFT JOIN users u ON u.id = s.user_id
         WHERE s.status='approved' AND ${PUBLIC_FILTER}
+        GROUP BY s.id, ${IDENTITY}
       ) x
       GROUP BY contributor_key, name, avatar_url
       ORDER BY last_contribution_at DESC
