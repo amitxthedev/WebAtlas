@@ -72,6 +72,8 @@ export default function App() {
         <Route path="/daily-discovery" element={<DailyDiscoveryPage />} />
         <Route path="/collections" element={<CollectionsPage />} />
         <Route path="/collections/:id" element={<CollectionDetailPage />} />
+        <Route path="/contributors" element={<ContributorsPage />} />
+        <Route path="/contributors/:key" element={<ContributorProfilePage />} />
         <Route path="/communities" element={<CommunitiesPage />} />
         <Route path="/daily" element={<DailyDiscoveryPage />} />
         <Route path="/new" element={<NewResourcesPage />} />
