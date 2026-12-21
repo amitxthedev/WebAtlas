@@ -223,9 +223,36 @@ export default function ResourceDetailPage() {
                       </div>
                     </div>
 
-                    <p className="font-body text-body-lg text-text-secondary text-pretty max-w-2xl">
-                      {resource.longDescription || resource.description}
-                    </p>
+                    <div className="space-y-4 max-w-2xl">
+                      <p className="font-body text-body-lg text-text-secondary text-pretty">
+                        {resource.description || resource.longDescription}
+                      </p>
+                      {(resource.longDescription && resource.longDescription !== resource.description) && (
+                        <div className="space-y-3">
+                          {String(resource.longDescription).split(/\n+/).map((line, i) => {
+                            const text = line.trim();
+                            if (!text) return null;
+                            const m = text.match(/^(Author \/ org|License|Primary category|Technologies|Supported agents|Source|Skill path|SKILL\.md):\s*(.*)$/i);
+                            if (m) {
+                              const label = m[1];
+                              const value = m[2];
+                              const isLink = /^https?:\/\//.test(value);
+                              return (
+                                <div key={i} className="flex flex-col sm:flex-row sm:gap-3 gap-1 text-sm">
+                                  <span className="font-mono text-[11px] tracking-[0.08em] uppercase text-text-secondary sm:w-36 shrink-0">{label}</span>
+                                  {isLink ? (
+                                    <a href={value} target="_blank" rel="noopener noreferrer" className="font-body text-text-secondary hover:text-primary underline underline-offset-4 break-all">{value}</a>
+                                  ) : (
+                                    <span className="font-body text-text-secondary break-words">{value}</span>
+                                  )}
+                                </div>
+                              );
+                            }
+                            return <p key={i} className="font-body text-body-md text-text-secondary">{text}</p>;
+                          })}
+                        </div>
+                      )}
+                    </div>
 
                     <div className="space-y-xs">
                       <div className="flex flex-wrap items-center gap-xs">
@@ -298,7 +325,7 @@ export default function ResourceDetailPage() {
                 </div>
               </section>
 
-              <section id="problems-solutions" className="py-2xl lg:py-3xl lg:pl-xl border-b border-dashed border-border/80 scroll-mt-20">
+              {(resource.problems || []).length > 0 && (<section id="problems-solutions" className="py-2xl lg:py-3xl lg:pl-xl border-b border-dashed border-border/80 scroll-mt-20">
                 <div className="max-w-2xl space-y-xs mb-xl">
                   <h2 className="font-display text-headline-lg text-on-background tracking-tight text-balance">
                     <span className="text-gradient-animated">Problems</span> &amp; solutions
@@ -338,9 +365,9 @@ export default function ResourceDetailPage() {
                     );
                   })}
                 </div>
-              </section>
+              </section>)}
 
-              <section id="notes" className="py-2xl lg:py-3xl lg:pl-xl border-b border-dashed border-border/80 scroll-mt-20">
+              {(resource.notes || []).length > 0 && (<section id="notes" className="py-2xl lg:py-3xl lg:pl-xl border-b border-dashed border-border/80 scroll-mt-20">
                 <div className="max-w-2xl space-y-xs mb-xl">
                   <h2 className="font-display text-headline-lg text-on-background tracking-tight">
                     <span className="text-gradient-animated">Technical &amp; editorial</span> notes
@@ -372,7 +399,7 @@ export default function ResourceDetailPage() {
                     })}
                   </div>
                 </div>
-              </section>
+              </section>)}
 
               <section id="related" className="py-2xl lg:py-3xl lg:pl-xl scroll-mt-20">
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-md mb-xl">
