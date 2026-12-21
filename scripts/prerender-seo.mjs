@@ -119,14 +119,16 @@ function faqSchema(items) {
 
 (async () => {
   const template = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
-  const [rRes, rCat, rCol] = await Promise.all([
+  const [rRes, rCat, rCol, rBlog] = await Promise.all([
     getJson(`${API}/resources`),
     getJson(`${API}/categories`),
     getJson(`${API}/collections`),
+    getJson(`${API}/blog?limit=100`).catch(() => ({ items: [] })),
   ]);
   const resources = rRes.items || rRes.resources || [];
   const categories = rCat.items || rCat.categories || [];
   const collections = rCol.items || rCol.collections || [];
+  const blogPosts = rBlog.items || rBlog.posts || [];
 
   const staticRoutes = [
     { path: '/', title: 'Discover Useful Websites & Free Tools', description: 'Discover useful websites, free online tools, AI resources, digital communities, and hidden corners of the internet worth knowing.', jsonLd: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'WebAtlas', url: `${SITE}/`, potentialAction: { '@type': 'SearchAction', target: `${SITE}/search?q={search_term_string}`, 'query-input': 'required name=search_term_string' } }, { '@context': 'https://schema.org', '@type': 'WebPage', name: 'WebAtlas - The Internet, Better Discovered', url: `${SITE}/`, description: 'Discover useful websites, free online tools, AI resources, digital communities, and hidden corners of the internet worth knowing.', primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE}/og-image.png`, width: 1200, height: 630 } }, faqSchema(FAQS.home)] },
@@ -148,6 +150,7 @@ function faqSchema(items) {
     { path: '/editorial-notes', title: 'Editorial Notes', description: 'Read WebAtlas editorial notes and curation principles.' },
     { path: '/search', title: 'Search Resources', description: 'Search useful websites, free tools, and curated resources on WebAtlas.' },
     { path: '/contributors', title: 'Contributors', description: 'Meet the WebAtlas contributors discovering and sharing useful free resources. See rankings and approved contributions.' },
+    { path: '/blog', title: 'Blog - Free Tools Guides & Web Resources', description: 'Practical guides about free tools, AI tools, design resources, developer tools, and useful websites curated by WebAtlas.' },
   ];
 
   let count = 0;
@@ -241,6 +244,26 @@ function faqSchema(items) {
     ];
     const related = resources.filter(x => (x.category_id||x.category) === (r.category_id||r.category) && x.id !== r.id).slice(0,12);
     writeRoute(`/resource/${r.id}`, applySeo(template, { title, description, path: `/resource/${r.id}`, type: 'article', jsonLd, body: { title: r.name, description: clean(r.long_description || r.description || ''), links: [{name: r.category_label || 'Category', href: `${SITE}/categories/${r.category_id || r.category || ''}`},{name:'All resources',href:`${SITE}/lists`}], items: related }, snapshot: { resources: slim([r, ...related]), categories: catsSlim, collections: [] } }));
+    count++;
+  }
+
+  for (const p of blogPosts) {
+    if (!p.slug) continue;
+    const title = p.seo_title || p.title || 'Blog Post';
+    const description = p.seo_description || p.excerpt || `Read ${p.title || 'this article'} on WebAtlas.`;
+    const jsonLd = [
+      breadcrumb([{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blog' }, { name: p.title || p.slug, path: `/blog/${p.slug}` }]),
+      { '@context': 'https://schema.org', '@type': 'Article', headline: p.title, description: clean(description), image: p.cover_image ? [p.cover_image] : undefined, datePublished: p.published_at || p.created_at || undefined, dateModified: p.updated_at || p.published_at || p.created_at || undefined, author: { '@type': 'Person', name: p.author_name || 'WebAtlas Editorial' }, publisher: { '@type': 'Organization', name: 'WebAtlas', url: SITE }, mainEntityOfPage: `${SITE}/blog/${p.slug}` },
+    ];
+    writeRoute(`/blog/${p.slug}`, applySeo(template, {
+      title,
+      description,
+      path: `/blog/${p.slug}`,
+      image: p.cover_image || `${SITE}/og-image.png`,
+      type: 'article',
+      jsonLd,
+      body: { title: p.title || 'Blog Post', description, links: [{ name: 'Blog', href: `${SITE}/blog` }, { name: 'Collections', href: `${SITE}/collections` }, { name: 'All Resources', href: `${SITE}/lists` }], items: [] },
+    }));
     count++;
   }
 

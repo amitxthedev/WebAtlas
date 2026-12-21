@@ -209,17 +209,14 @@ export default function ResourceDetailPage() {
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
                   <div className="lg:col-span-7 space-y-lg">
                     <div>
-                      <div className="flex items-center gap-md">
-                        <img src={resource.logo || `https://www.google.com/s2/favicons?domain=${resource.domain}&sz=128`} alt={`${resource.name} icon`} className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl object-cover border border-border shrink-0 bg-surface-elevated" loading="lazy" />
-                        <div className="min-w-0">
-                          <h1 className="font-display text-display-lg-mobile md:text-display-lg text-on-background tracking-tight">
-                            {resource.name}
-                          </h1>
-                          <p className="font-body text-body-sm text-text-secondary truncate">
-                            <a href={resource.url} target="_blank" rel="noopener noreferrer" className="hover:text-on-background transition-colors">{resource.domain}</a>
-                            <span> — {resource.pricingDetail || resource.pricing}</span>
-                          </p>
-                        </div>
+                      <div className="space-y-2 min-w-0">
+                        <h1 className="font-display text-display-lg-mobile md:text-display-lg text-on-background tracking-tight">
+                          {resource.name}
+                        </h1>
+                        <p className="font-body text-body-sm text-text-secondary truncate">
+                          <a href={resource.url} target="_blank" rel="noopener noreferrer" className="hover:text-on-background transition-colors">{resource.domain}</a>
+                          <span> - {resource.pricingDetail || resource.pricing}</span>
+                        </p>
                       </div>
                     </div>
 
@@ -425,7 +422,6 @@ export default function ResourceDetailPage() {
                           <article className="rounded-xl border border-border bg-surface p-lg h-full flex flex-col justify-between gap-md hover:border-text-muted transition-colors duration-[200ms]">
                             <div className="flex items-start justify-between gap-md">
                               <Link to={`/resource/${item.id}`} className="flex items-center gap-md min-w-0">
-                                <img src={item.logo || `https://www.google.com/s2/favicons?domain=${item.domain}&sz=128`} alt={item.name} className="w-10 h-10 rounded-md object-cover border border-border shrink-0 bg-surface-elevated" loading="lazy" />
                                 <div className="min-w-0">
                                   <div className="flex items-center gap-xs">
                                     <h3 className="font-display text-headline-sm text-on-surface truncate">{item.name}</h3>
@@ -457,4 +453,5 @@ export default function ResourceDetailPage() {
     </main>
   );
 }
+
 
