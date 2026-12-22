@@ -303,3 +303,12 @@
 
 @keyframes routebar { 0% { transform: translateX(-100%); width: 30%; } 60% { width: 50%; } 100% { transform: translateX(260%); width: 40%; } }
 
+
+/* Accessibility: visible keyboard focus */
+:where(a, button, input, select, textarea, [role="button"]):focus-visible {
+  outline: 2px solid #B8F36B;
+  outline-offset: 2px;
+}
+:where(a, button, [role="button"]):focus:not(:focus-visible) {
+  outline: none;
+}

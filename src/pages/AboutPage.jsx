@@ -47,10 +47,10 @@ export default function AboutPage() {
           <div className="max-w-3xl space-y-md mb-2xl">
             <p className="font-mono text-mono-xs text-primary uppercase tracking-wider">About WebAtlas</p>
             <h1 className="font-display text-display-lg-mobile md:text-display-lg text-on-background tracking-tight text-balance">
-              A quieter way to discover the web.
+              A better way to find useful websites.
             </h1>
             <p className="font-body text-body-lg text-text-secondary text-pretty max-w-2xl">
-              WebAtlas is an editorial directory of useful websites, tools, and communities. We collect the kind of links you actually want to keep — the ones worth bookmarking, sharing, and coming back to.
+              WebAtlas is a curated directory of websites, tools, and communities. We add the kind of links worth keeping — the ones you bookmark, share with a friend, or come back to later.
             </p>
           </div>
 
@@ -75,13 +75,13 @@ export default function AboutPage() {
             </div>
             <div className="lg:col-span-7 space-y-md">
               <p className="font-body text-body-md text-text-secondary leading-relaxed">
-                The web is full of incredible tools and small, thoughtful websites — but finding them usually means wading through ads, SEO spam, and algorithmic feeds. Good links get buried. Useful projects stay invisible.
+                The web has a lot of great tools and small websites, but they’re easy to miss. Search results are noisy, feeds move fast, and good projects get buried.
               </p>
               <p className="font-body text-body-md text-text-secondary leading-relaxed">
-                WebAtlas is our answer: a curated index where every entry earns its place. We focus on resources that are practical, well-made, and genuinely helpful for designers, developers, students, researchers, and curious builders.
+                WebAtlas keeps a curated index of resources that are practical and worth your time. Each listing includes a short note so you can decide quickly whether it’s useful for you.
               </p>
               <p className="font-body text-body-md text-text-secondary leading-relaxed">
-                Think of it as a public bookmark shelf — organized with care, kept up to date, and free to browse.
+                It’s a public collection of good links — organized by category, easy to browse, and free to use.
               </p>
             </div>
           </div>

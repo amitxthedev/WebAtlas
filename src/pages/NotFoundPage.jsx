@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Search } from 'lucide-react';
 import SEO from '../components/SEO';
 
 export default function NotFoundPage({
@@ -17,10 +17,16 @@ export default function NotFoundPage({
             <p className="font-mono text-mono-xs text-primary uppercase tracking-wider mb-sm">404</p>
             <h1 className="font-display text-display-lg-mobile md:text-display-lg text-on-background tracking-tight mb-md">{title}</h1>
             <p className="font-body text-body-lg text-text-secondary mb-xl">{message}</p>
-            <Link to={backTo} className="inline-flex items-center gap-sm h-12 px-xl rounded-full bg-primary text-on-primary font-label text-label-lg btn-primary-animated">
-              <span>{backLabel}</span>
-              <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
-            </Link>
+            <div className="flex flex-wrap items-center gap-sm">
+              <Link to={backTo} className="inline-flex items-center gap-sm h-12 px-xl rounded-full bg-primary text-on-primary font-label text-label-lg btn-primary-animated">
+                <span>{backLabel}</span>
+                <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
+              </Link>
+              <Link to="/search" className="inline-flex items-center gap-sm h-12 px-xl rounded-full border border-border bg-surface text-on-surface hover:border-text-muted font-label text-label-lg transition-colors duration-[150ms]">
+                <Search className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
+                <span>Search resources</span>
+              </Link>
+            </div>
           </div>
         </div>
       </div>
