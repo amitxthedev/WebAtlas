@@ -80,7 +80,7 @@ export default function AccountPage() {
           </nav>
 
           <div className="max-w-5xl">
-            <p className="font-mono text-mono-xs text-primary uppercase tracking-wider mb-sm">Account</p>
+            <p className="font-mono text-mono-sm text-on-surface-secondary mb-sm">Account</p>
             <h1 className="font-display text-display-lg-mobile md:text-display-lg text-on-background tracking-tight mb-md">
               {user ? 'Your profile' : 'Sign in'}
             </h1>
@@ -138,13 +138,13 @@ export default function AccountPage() {
 
                 <div className="lg:col-span-5 space-y-md">
                   <div className="rounded-2xl border border-border bg-surface p-lg">
-                    <p className="font-mono text-mono-xs text-text-muted uppercase tracking-wider mb-2">Your library</p>
+                    <p className="font-mono text-mono-sm text-on-surface-secondary mb-2">Your library</p>
                     <p className="font-display text-display-sm text-primary">{savedIds.length}</p>
                     <p className="font-body text-body-sm text-text-secondary mt-1">Saved {savedIds.length === 1 ? 'resource' : 'resources'} in your personal index.</p>
                     <Link to="/saved" className="inline-flex mt-md font-label text-label-md text-primary hover:underline underline-offset-4">Open saved resources</Link>
                   </div>
                   <div className="rounded-2xl border border-dashed border-border/80 bg-surface/20 p-lg">
-                    <p className="font-mono text-mono-xs text-text-muted uppercase tracking-wider mb-2">Privacy</p>
+                    <p className="font-mono text-mono-sm text-on-surface-secondary mb-2">Privacy</p>
                     <p className="font-body text-body-sm text-text-secondary leading-relaxed">
                       WebAtlas uses Google Sign-In only to authenticate your account. You can manage cookie preferences anytime.
                     </p>

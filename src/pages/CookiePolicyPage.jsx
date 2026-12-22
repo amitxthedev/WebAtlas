@@ -40,7 +40,7 @@ export default function CookiePolicyPage() {
           </nav>
 
           <div className="max-w-3xl mb-xl space-y-md">
-            <p className="font-mono text-mono-xs text-primary uppercase tracking-wider">Legal</p>
+            <p className="font-mono text-mono-sm text-on-surface-secondary">Legal</p>
             <h1 className="font-display text-display-lg-mobile md:text-display-lg text-on-background tracking-tight">Cookie Policy</h1>
             <p className="font-body text-body-md text-text-secondary max-w-2xl">
               WebAtlas uses local storage and similar technologies to work properly and to respect your choices. Optional technologies are off until you allow them.

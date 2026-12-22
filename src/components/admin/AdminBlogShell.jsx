@@ -32,7 +32,7 @@ export default function AdminBlogShell({ breadcrumb = 'Blogs', title = 'Blogs', 
             <div className="h-16 px-lg flex items-center justify-between border-b border-border">
               <Link to="/admin" className="flex items-center gap-sm min-w-0">
                 <BrandLogo className="h-6 w-auto" />
-                <span className="font-mono text-mono-xs uppercase tracking-wider px-2 py-0.5 rounded-sm bg-accent-surface text-on-accent-surface border border-border">Admin</span>
+                <span className="font-mono text-mono-sm text-on-surface-secondary px-2 py-0.5 rounded-sm bg-accent-surface text-on-accent-surface border border-border">Admin</span>
               </Link>
               <button type="button" aria-label="Close sidebar" onClick={close} className="lg:hidden w-8 h-8 rounded-lg flex items-center justify-center text-text-secondary hover:text-on-surface">
                 <X className="w-4 h-4" strokeWidth={1.5} />

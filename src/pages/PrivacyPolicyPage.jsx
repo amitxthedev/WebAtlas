@@ -79,7 +79,7 @@ export default function PrivacyPolicyPage() {
           </nav>
 
           <div className="max-w-3xl mb-xl space-y-md">
-            <p className="font-mono text-mono-xs text-primary uppercase tracking-wider">Legal</p>
+            <p className="font-mono text-mono-sm text-on-surface-secondary">Legal</p>
             <h1 className="font-display text-display-lg-mobile md:text-display-lg text-on-background tracking-tight">Privacy Policy</h1>
             <p className="font-body text-body-md text-text-secondary max-w-2xl">
               How WebAtlas handles information when you browse, sign in, or submit a resource.

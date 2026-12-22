@@ -40,7 +40,7 @@ export default function ContactPage() {
           </nav>
 
           <div className="max-w-3xl space-y-md mb-2xl">
-            <p className="font-mono text-mono-xs text-primary uppercase tracking-wider">Contact</p>
+            <p className="font-mono text-mono-sm text-on-surface-secondary">Contact</p>
             <h1 className="font-display text-display-lg-mobile md:text-display-lg text-on-background tracking-tight text-balance">Get in touch.</h1>
             <p className="font-body text-body-lg text-text-secondary text-pretty max-w-2xl">
               Have a question, a correction, or a site worth sharing? We read every message. For resource suggestions, the submission form is the fastest route.
@@ -139,7 +139,7 @@ export default function ContactPage() {
               </div>
 
               <div className="rounded-2xl border border-dashed border-border/80 bg-surface/20 p-lg">
-                <p className="font-mono text-mono-xs text-text-muted uppercase tracking-wider mb-2">A small note</p>
+                <p className="font-mono text-mono-sm text-on-surface-secondary mb-2">A small note</p>
                 <p className="font-body text-body-sm text-text-secondary leading-relaxed">
                   WebAtlas is an independent, editorial project. We may take a little time to reply, but we do read every message.
                 </p>

@@ -77,7 +77,7 @@ export default function TermsPage() {
           </nav>
 
           <div className="max-w-3xl mb-xl space-y-md">
-            <p className="font-mono text-mono-xs text-primary uppercase tracking-wider">Legal</p>
+            <p className="font-mono text-mono-sm text-on-surface-secondary">Legal</p>
             <h1 className="font-display text-display-lg-mobile md:text-display-lg text-on-background tracking-tight">Terms of Use</h1>
             <p className="font-body text-body-md text-text-secondary max-w-2xl">
               The ground rules for using WebAtlas and submitting resources to the directory.

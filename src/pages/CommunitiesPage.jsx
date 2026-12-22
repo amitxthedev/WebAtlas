@@ -20,7 +20,7 @@ export default function CommunitiesPage() {
             </Link>
           </nav>
           <div className="max-w-xl space-y-xs mb-xl">
-            <p className="font-mono text-mono-xs text-primary uppercase tracking-wider">Communities</p>
+            <p className="font-mono text-mono-sm text-on-surface-secondary">Communities</p>
             <h1 className="font-display text-display-lg-mobile md:text-display-lg text-on-background tracking-tight">Places where curious people gather</h1>
             <p className="font-body text-body-md text-text-secondary">Forums, networks, and corners of the web with real conversation and shared curiosity.</p>
           </div>

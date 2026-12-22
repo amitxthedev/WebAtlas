@@ -55,7 +55,7 @@ export default function AdminMarketingPage(){
     <div className="space-y-lg">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-md">
         <div>
-          <p className="font-mono text-mono-xs text-primary uppercase tracking-wider">Growth</p>
+          <p className="font-mono text-mono-sm text-on-surface-secondary">Growth</p>
           <h2 className="font-display text-headline-lg text-on-surface tracking-tight">Marketing system</h2>
           <p className="font-body text-body-sm text-text-secondary mt-1">Research platforms, draft content, manage a manual distribution queue, and track results. No spam automation.</p>
         </div>
@@ -97,7 +97,7 @@ export default function AdminMarketingPage(){
             <div className="p-md border-b border-border flex items-center justify-between"><h3 className="font-display text-headline-sm text-on-surface">Platform database</h3><span className="font-mono text-mono-xs text-text-secondary">{platforms.length} items</span></div>
             <div className="overflow-x-auto">
               <table className="w-full min-w-[900px] text-left">
-                <thead><tr className="border-b border-border text-text-secondary font-mono text-mono-xs uppercase tracking-wider"><th className="p-md">Name</th><th className="p-md">Type</th><th className="p-md">Free</th><th className="p-md">Links</th><th className="p-md">Relevance</th><th className="p-md">Status</th></tr></thead>
+                <thead><tr className="border-b border-border text-text-secondary font-mono text-mono-sm text-on-surface-secondary"><th className="p-md">Name</th><th className="p-md">Type</th><th className="p-md">Free</th><th className="p-md">Links</th><th className="p-md">Relevance</th><th className="p-md">Status</th></tr></thead>
                 <tbody>
                   {platforms.map(p=>(<tr key={p.id} className="border-b border-border/60 align-top"><td className="p-md"><a href={p.url} target="_blank" rel="noreferrer" className="font-label text-label-md text-on-surface hover:text-primary">{p.name}</a><p className="font-body text-body-sm text-text-secondary mt-1 line-clamp-2">{p.submission_requirements || p.notes || p.url}</p></td><td className="p-md font-body text-body-sm text-text-secondary">{p.platform_type}</td><td className="p-md font-body text-body-sm text-text-secondary">{p.is_free?'Yes':'No'}</td><td className="p-md font-body text-body-sm text-text-secondary">{p.allows_promotional_links?'Check rules':'Usually no'}</td><td className="p-md font-body text-body-sm text-text-secondary">{p.relevance}</td><td className="p-md font-mono text-mono-xs text-text-secondary">{p.verification_status}</td></tr>))}
                   {platforms.length===0 && <tr><td className="p-lg font-body text-body-sm text-text-secondary" colSpan={6}>No platforms yet. Add real opportunities or run the seed script.</td></tr>}
@@ -122,7 +122,7 @@ export default function AdminMarketingPage(){
           </form>
           <div className="xl:col-span-8 space-y-md">
             {content.map(item=>(<div key={item.id} className="rounded-2xl border border-border bg-surface p-lg space-y-sm">
-              <div className="flex items-start justify-between gap-md"><div><p className="font-mono text-mono-xs text-primary uppercase tracking-wider">{item.channel} {item.platform_name?`· ${item.platform_name}`:''}</p><h3 className="font-display text-headline-sm text-on-surface">{item.title||'Untitled draft'}</h3></div><span className="font-mono text-mono-xs text-text-secondary">{item.status}</span></div>
+              <div className="flex items-start justify-between gap-md"><div><p className="font-mono text-mono-sm text-on-surface-secondary">{item.channel} {item.platform_name?`· ${item.platform_name}`:''}</p><h3 className="font-display text-headline-sm text-on-surface">{item.title||'Untitled draft'}</h3></div><span className="font-mono text-mono-xs text-text-secondary">{item.status}</span></div>
               <pre className="whitespace-pre-wrap font-body text-body-sm text-text-secondary bg-background border border-border rounded-xl p-md max-h-56 overflow-auto">{item.body}</pre>
               <div className="flex flex-wrap gap-sm"><Btn kind="secondary" onClick={()=>approveContent(item)}>Approve</Btn><Btn kind="secondary" onClick={()=>addToQueue(item)}>Add to queue</Btn><button type="button" onClick={()=>deleteContent(item.id)} className="font-label text-label-md text-text-secondary hover:text-badge-new">Delete</button></div>
             </div>))}

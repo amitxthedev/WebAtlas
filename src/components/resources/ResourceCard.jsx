@@ -45,7 +45,7 @@ export default function ResourceCard({ resource, showDate = false, className = '
           </div>
         </div>
         {resource.isNew && (
-          <span className="font-mono text-mono-xs uppercase tracking-wider bg-badge-new text-on-badge-new px-2 py-0.5 rounded-sm shrink-0">
+          <span className="font-mono text-mono-sm text-on-surface-secondary bg-badge-new text-on-badge-new px-2 py-0.5 rounded-sm shrink-0">
             New
           </span>
         )}

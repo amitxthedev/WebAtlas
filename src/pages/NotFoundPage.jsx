@@ -14,7 +14,7 @@ export default function NotFoundPage({
       <div className="border-t border-b border-dashed border-border/80 rounded-t-3xl bg-black">
         <div className="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl py-3xl min-h-[60vh] flex items-center">
           <div className="max-w-xl">
-            <p className="font-mono text-mono-xs text-primary uppercase tracking-wider mb-sm">404</p>
+            <p className="font-mono text-mono-sm text-on-surface-secondary mb-sm">404</p>
             <h1 className="font-display text-display-lg-mobile md:text-display-lg text-on-background tracking-tight mb-md">{title}</h1>
             <p className="font-body text-body-lg text-text-secondary mb-xl">{message}</p>
             <div className="flex flex-wrap items-center gap-sm">

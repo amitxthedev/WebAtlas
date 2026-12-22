@@ -75,7 +75,7 @@ export default function ChangelogPage() {
           </nav>
 
           <div className="max-w-3xl space-y-md mb-2xl">
-            <p className="font-mono text-mono-xs text-primary uppercase tracking-wider">Changelog</p>
+            <p className="font-mono text-mono-sm text-on-surface-secondary">Changelog</p>
             <h1 className="font-display text-display-lg-mobile md:text-display-lg text-on-background tracking-tight text-balance">
               What’s new in WebAtlas.
             </h1>
@@ -90,7 +90,7 @@ export default function ChangelogPage() {
               return (
                 <article key={entry.date + entry.title} className="grid grid-cols-1 md:grid-cols-12 gap-md md:gap-lg py-xl border-t border-dashed border-border/80">
                   <div className="md:col-span-3">
-                    <p className="font-mono text-mono-xs text-text-muted uppercase tracking-wider">{entry.label}</p>
+                    <p className="font-mono text-mono-sm text-on-surface-secondary">{entry.label}</p>
                   </div>
                   <div className="md:col-span-9 space-y-md">
                     <div className="flex items-start gap-sm">

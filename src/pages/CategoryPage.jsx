@@ -53,7 +53,7 @@ export default function CategoryPage() {
           </nav>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-md mb-xl">
             <div className="space-y-xs max-w-xl">
-              <p className="font-mono text-mono-xs text-primary uppercase tracking-wider">Category</p>
+              <p className="font-mono text-mono-sm text-on-surface-secondary">Category</p>
               <h1 className="font-display text-display-lg-mobile md:text-display-lg text-on-background tracking-tight">{category.name}</h1>
               <p className="font-body text-body-md text-text-secondary">{category.description || `Browse ${category.name.toLowerCase()} resources from the WebAtlas directory.`}</p>
             </div>
@@ -84,7 +84,7 @@ export default function CategoryPage() {
           )}
 
           <section className="mt-2xl pt-xl border-t border-dashed border-border/80">
-            <p className="font-mono text-mono-xs text-primary uppercase tracking-wider mb-sm">FAQ</p>
+            <p className="font-mono text-mono-sm text-on-surface-secondary mb-sm">FAQ</p>
             <h2 className="font-display text-headline-lg text-on-background tracking-tight mb-lg">Common questions</h2>
             <div className="space-y-sm">
               {faqs.map((f) => (

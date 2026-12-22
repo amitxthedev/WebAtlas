@@ -74,7 +74,7 @@ export default function EditorialNotesPage() {
           </nav>
 
           <div className="max-w-3xl space-y-md mb-2xl">
-            <p className="font-mono text-mono-xs text-primary uppercase tracking-wider inline-flex items-center gap-xs">
+            <p className="font-mono text-mono-sm text-on-surface-secondary inline-flex items-center gap-xs">
               <PenLine className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
               <span>Editorial Notes</span>
             </p>
@@ -101,7 +101,7 @@ export default function EditorialNotesPage() {
                     <div className="flex items-start justify-between gap-md">
                       <div className="space-y-sm min-w-0">
                         <div className="flex items-center gap-sm flex-wrap">
-                          <span className="font-mono text-mono-xs text-primary uppercase tracking-wider">{note.tag}</span>
+                          <span className="font-mono text-mono-sm text-on-surface-secondary">{note.tag}</span>
                           <span className="font-mono text-mono-xs text-text-muted">{note.date}</span>
                           <span className="inline-flex items-center gap-1 font-mono text-mono-xs text-text-muted">
                             <Clock className="w-3 h-3" strokeWidth={1.5} aria-hidden="true" />

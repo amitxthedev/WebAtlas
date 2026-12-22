@@ -45,7 +45,7 @@ export default function AboutPage() {
           </nav>
 
           <div className="max-w-3xl space-y-md mb-2xl">
-            <p className="font-mono text-mono-xs text-primary uppercase tracking-wider">About WebAtlas</p>
+            <p className="font-mono text-mono-sm text-on-surface-secondary">About WebAtlas</p>
             <h1 className="font-display text-display-lg-mobile md:text-display-lg text-on-background tracking-tight text-balance">
               A better way to find useful websites.
             </h1>
@@ -88,7 +88,7 @@ export default function AboutPage() {
 
           <div className="border-t border-dashed border-border/80 pt-2xl mb-2xl">
             <div className="max-w-xl space-y-xs mb-xl">
-              <p className="font-mono text-mono-xs text-primary uppercase tracking-wider">Our principles</p>
+              <p className="font-mono text-mono-sm text-on-surface-secondary">Our principles</p>
               <h2 className="font-display text-headline-lg text-on-background tracking-tight">What we care about</h2>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-lg">

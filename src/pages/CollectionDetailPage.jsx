@@ -121,7 +121,7 @@ export default function CollectionDetailPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start mb-xl">
             <div className="lg:col-span-7 space-y-md">
               <div className="space-y-xs">
-                <p className="font-mono text-mono-xs text-primary uppercase tracking-wider inline-flex items-center gap-xs">
+                <p className="font-mono text-mono-sm text-on-surface-secondary inline-flex items-center gap-xs">
                   <Layers className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
                   <span>Collection</span>
                 </p>
@@ -130,7 +130,7 @@ export default function CollectionDetailPage() {
               </div>
               <div className="flex items-center gap-md flex-wrap">
                 <span className="font-mono text-mono-xs text-text-secondary bg-surface border border-border px-3 py-1 rounded-full">{resources.length} {resources.length === 1 ? 'resource' : 'resources'}</span>
-                {collection.featured ? <span className="font-mono text-mono-xs uppercase tracking-wider bg-badge-new text-on-badge-new px-2 py-0.5 rounded-sm">Featured</span> : null}
+                
               </div>
             </div>
             <div className="lg:col-span-5">

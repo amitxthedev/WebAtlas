@@ -78,7 +78,7 @@ export default function SignInPage() {
           </nav>
 
           <div className="max-w-md mx-auto">
-            <p className="font-mono text-mono-xs text-primary uppercase tracking-wider mb-sm">Account</p>
+            <p className="font-mono text-mono-sm text-on-surface-secondary mb-sm">Account</p>
             <h1 className="font-display text-display-lg-mobile md:text-display-lg text-on-background tracking-tight mb-md">Sign in</h1>
             <p className="font-body text-body-md text-text-secondary mb-xl max-w-sm">
               Save resources and keep your personal index in one place.

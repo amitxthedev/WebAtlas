@@ -69,7 +69,7 @@ export default function AdminLoginPage() {
           <div className="space-y-sm text-center">
             <div className="inline-flex items-center gap-sm justify-center">
               <BrandLogo className="h-7 w-auto" />
-              <span className="font-mono text-mono-xs uppercase tracking-wider px-2 py-0.5 rounded-sm bg-accent-surface text-on-accent-surface border border-border">Admin</span>
+              <span className="font-mono text-mono-sm text-on-surface-secondary px-2 py-0.5 rounded-sm bg-accent-surface text-on-accent-surface border border-border">Admin</span>
             </div>
             <h1 className="font-display text-headline-md text-on-surface pt-xs">Sign in to WebAtlas Admin</h1>
             <p className="font-body text-body-sm text-text-secondary">Access is restricted to verified curators and directory administrators.</p>

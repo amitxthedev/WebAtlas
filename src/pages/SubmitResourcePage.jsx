@@ -63,7 +63,7 @@ export default function SubmitResourcePage() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-xl">
             <div className="lg:col-span-5 space-y-md">
-              <p className="font-mono text-mono-xs text-primary uppercase tracking-wider">Submit a resource</p>
+              <p className="font-mono text-mono-sm text-on-surface-secondary">Submit a resource</p>
               <h1 className="font-display text-display-lg-mobile md:text-display-lg text-on-background tracking-tight">Share a good corner of the internet</h1>
               <p className="font-body text-body-lg text-text-secondary max-w-md">
                 Know a useful website, tool, or community that belongs in WebAtlas? Send it our way. We review every submission by hand.

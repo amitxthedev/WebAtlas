@@ -50,7 +50,7 @@ export default function Footer() {
 
           <div className="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8">
             <div>
-              <p className="font-mono text-mono-sm text-on-surface-secondary uppercase tracking-[0.08em]">Explore</p>
+              <p className="font-mono text-mono-sm text-on-surface-secondary ">Explore</p>
               <ul className="mt-4 space-y-3">
                 {explore.map((item) => (
                   <li key={item.to}>
@@ -60,7 +60,7 @@ export default function Footer() {
               </ul>
             </div>
             <div>
-              <p className="font-mono text-mono-sm text-on-surface-secondary uppercase tracking-[0.08em]">Product</p>
+              <p className="font-mono text-mono-sm text-on-surface-secondary ">Product</p>
               <ul className="mt-4 space-y-3">
                 {product.map((item) => (
                   <li key={item.to}>
@@ -70,7 +70,7 @@ export default function Footer() {
               </ul>
             </div>
             <div>
-              <p className="font-mono text-mono-sm text-on-surface-secondary uppercase tracking-[0.08em]">Legal</p>
+              <p className="font-mono text-mono-sm text-on-surface-secondary ">Legal</p>
               <ul className="mt-4 space-y-3">
                 {legal.map((item) => (
                   <li key={item.to}>

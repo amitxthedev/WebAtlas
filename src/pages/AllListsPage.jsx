@@ -166,7 +166,7 @@ export default function AllListsPage() {
                             <div className="min-w-0">
                               <div className="flex items-center gap-xs">
                                 <h3 className="font-headline text-headline-sm text-on-surface truncate">{resource.name}</h3>
-                                {resource.isNew ? <span className="font-mono text-mono-sm text-on-surface-secondary shrink-0">New</span> : null}
+                                
                               </div>
                               <p className="font-mono text-mono-sm text-on-surface-secondary truncate">{resource.domain} · {resource.categoryLabel}</p>
                             </div>
