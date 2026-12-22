@@ -26,6 +26,15 @@ router.post('/search', async (req, res, next) => {
     res.status(201).json({ item: { id: r.insertId } });
   } catch (err) { next(err); }
 });
+router.post('/marketing-event', async (req, res, next) => {
+  try {
+    const { event_type, source, medium, campaign, landing_page, referrer, meta } = req.body || {};
+    if (!event_type) return res.status(400).json({ error: 'event_type required' });
+    const r = await query(`INSERT INTO marketing_events (event_type,source,medium,campaign,landing_page,referrer,meta) VALUES (?,?,?,?,?,?,?)`,
+      [event_type, source || null, medium || null, campaign || null, landing_page || null, referrer || null, JSON.stringify(meta || {})]);
+    res.status(201).json({ item: { id: r.insertId } });
+  } catch (err) { next(err); }
+});
 router.get('/top-searches', requireAuth, requireAdmin, async (_req, res, next) => {
   try { const r = await query(`SELECT query, COUNT(*) AS count, ROUND(AVG(results_count)) AS avg_results FROM search_events GROUP BY query ORDER BY count DESC LIMIT 20`); res.json({ items: r.rows }); } catch (err) { next(err); }
 });

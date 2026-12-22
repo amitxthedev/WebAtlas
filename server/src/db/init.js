@@ -177,6 +177,78 @@ const statements = [
   notes TEXT,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   CONSTRAINT fk_skill_source FOREIGN KEY (skill_id) REFERENCES ai_skills(id) ON DELETE CASCADE
+)`,
+`CREATE TABLE IF NOT EXISTS marketing_platforms (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(255) NOT NULL,
+  url TEXT NOT NULL,
+  platform_type VARCHAR(100) NOT NULL,
+  is_free TINYINT(1) NOT NULL DEFAULT 1,
+  submission_requirements TEXT,
+  relevance VARCHAR(50) NOT NULL DEFAULT 'medium',
+  submission_instructions TEXT,
+  allows_promotional_links TINYINT(1) NOT NULL DEFAULT 0,
+  verification_status VARCHAR(50) NOT NULL DEFAULT 'needs_review',
+  notes TEXT,
+  last_checked_at DATE NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  UNIQUE KEY uniq_marketing_platform_name (name)
+)`,
+`CREATE TABLE IF NOT EXISTS marketing_content (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  platform_id INT NULL,
+  platform_name VARCHAR(255),
+  channel VARCHAR(100) NOT NULL,
+  title VARCHAR(255),
+  body LONGTEXT NOT NULL,
+  target_audience VARCHAR(255),
+  status VARCHAR(50) NOT NULL DEFAULT 'draft',
+  notes TEXT,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  CONSTRAINT fk_marketing_content_platform FOREIGN KEY (platform_id) REFERENCES marketing_platforms(id) ON DELETE SET NULL
+)`,
+`CREATE TABLE IF NOT EXISTS marketing_queue (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  content_id INT NULL,
+  platform_id INT NULL,
+  platform_name VARCHAR(255),
+  campaign_name VARCHAR(255),
+  status VARCHAR(50) NOT NULL DEFAULT 'queued',
+  scheduled_for DATETIME NULL,
+  published_at DATETIME NULL,
+  published_url TEXT,
+  result_notes TEXT,
+  created_by VARCHAR(255),
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  CONSTRAINT fk_marketing_queue_content FOREIGN KEY (content_id) REFERENCES marketing_content(id) ON DELETE SET NULL,
+  CONSTRAINT fk_marketing_queue_platform FOREIGN KEY (platform_id) REFERENCES marketing_platforms(id) ON DELETE SET NULL
+)`,
+`CREATE TABLE IF NOT EXISTS marketing_seo (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  keyword VARCHAR(255) NOT NULL,
+  intent VARCHAR(100),
+  difficulty VARCHAR(50) DEFAULT 'low',
+  opportunity_score INT DEFAULT 0,
+  target_page VARCHAR(255),
+  recommended_action TEXT,
+  status VARCHAR(50) NOT NULL DEFAULT 'idea',
+  notes TEXT,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+)`,
+`CREATE TABLE IF NOT EXISTS marketing_events (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  event_type VARCHAR(100) NOT NULL,
+  source VARCHAR(255),
+  medium VARCHAR(255),
+  campaign VARCHAR(255),
+  landing_page VARCHAR(500),
+  referrer TEXT,
+  meta JSON,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 )`
 ];
 

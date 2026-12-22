@@ -49,6 +49,7 @@ import AdminSearchInsightsPage from './pages/admin/AdminSearchInsightsPage';
 import AdminProfilePage from './pages/admin/AdminProfilePage';
 import AdminErrorStatePage from './pages/admin/AdminErrorStatePage';
 import AdminGeoMonitoringPage from './pages/admin/AdminGeoMonitoringPage';
+import AdminMarketingPage from './pages/admin/AdminMarketingPage';
 import AdminAISkillsPage from './pages/admin/AdminAISkillsPage';
 import AdminBlogsPage from './pages/admin/blog/AdminBlogsPage';
 import AdminBlogNewPage from './pages/admin/blog/AdminBlogNewPage';
@@ -134,6 +135,7 @@ export default function App() {
         <Route path="broken-links" element={<AdminSiteHealthPage />} />
         <Route path="search-insights" element={<AdminSearchInsightsPage />} />
         <Route path="geo-monitoring" element={<AdminGeoMonitoringPage />} />
+        <Route path="marketing" element={<AdminMarketingPage />} />
         <Route path="profile" element={<AdminProfilePage />} />
         <Route path="error-states" element={<AdminErrorStatePage />} />
         <Route path="*" element={<AdminErrorStatePage />} />
