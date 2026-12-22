@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Bookmark } from 'lucide-react';
 import { useData } from '../context/DataContext';
 import { useSaved } from '../context/SavedContext';
 import NotFoundPage from './NotFoundPage';
-import SEO from '../components/SEO';
+import SEO, { SITE_URL } from '../components/SEO';
 import { resourceLogo, resourcePreview } from '../utils/image';
 
 const sideSections = [
@@ -73,7 +73,7 @@ export default function ResourceDetailPage() {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
     name: `${resource.name} - WebAtlas`,
-    url: `https://webatlas.top${canonicalPath}`,
+    url: SITE_URL + canonicalPath,
     description: resource.description || resource.longDescription || '',
     about: {
       '@type': 'SoftwareApplication',
@@ -453,5 +453,6 @@ export default function ResourceDetailPage() {
     </main>
   );
 }
+
 
 

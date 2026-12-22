@@ -7,7 +7,7 @@ import ResourceCard from '../components/resources/ResourceCard';
 import Spinner from '../components/common/Spinner';
 import SmartImage from '../components/common/SmartImage';
 import NotFoundPage from './NotFoundPage';
-import SEO from '../components/SEO';
+import SEO, { SITE_URL } from '../components/SEO';
 
 export default function CollectionDetailPage() {
   const { id } = useParams();
@@ -92,11 +92,11 @@ export default function CollectionDetailPage() {
   ];
   const jsonLd = [
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://webatlas.top/' },
-      { '@type': 'ListItem', position: 2, name: 'Collections', item: 'https://webatlas.top/collections' },
-      { '@type': 'ListItem', position: 3, name: collection.title, item: `https://webatlas.top/collections/${id}` },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Collections', item: SITE_URL + '/collections' },
+      { '@type': 'ListItem', position: 3, name: collection.title, item: SITE_URL + '/collections/' + id },
     ]},
-    { '@context': 'https://schema.org', '@type': 'ItemList', name: collection.title, itemListElement: resources.slice(0, 30).map((r, i) => ({ '@type': 'ListItem', position: i + 1, url: `https://webatlas.top/resource/${r.id}`, name: r.name })) },
+    { '@context': 'https://schema.org', '@type': 'ItemList', name: collection.title, itemListElement: resources.slice(0, 30).map((r, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE_URL + '/resource/' + r.id, name: r.name })) },
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
   ];
 
@@ -183,4 +183,5 @@ export default function CollectionDetailPage() {
     </main>
   );
 }
+
 

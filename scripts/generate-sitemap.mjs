@@ -1,6 +1,6 @@
 ﻿import fs from 'node:fs';
 
-const SITE = 'https://webatlas.top';
+const SITE = (process.env.SITE_URL || process.env.WEBATLAS_SITE || 'https://webatlas.top').replace(/\/$/, '');
 const API = process.env.WEBATLAS_API || `${SITE}/api`;
 
 async function getJson(url) {
@@ -54,4 +54,5 @@ const xml = [
 
 fs.writeFileSync('public/sitemap.xml', xml + '\n');
 console.log(`Sitemap: ${urls.length} URLs (${resources.length} resources, ${categories.length} categories, ${collections.length} collections, ${posts.length} blog posts)`);
+
 

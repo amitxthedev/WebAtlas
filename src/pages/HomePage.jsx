@@ -1,139 +1,125 @@
-﻿import { useEffect, useMemo, useState } from 'react';
+﻿import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, Compass, Globe, Search, Bookmark, ChevronDown, Radio } from 'lucide-react';
-import { resourceLogo, resourcePreview } from '../utils/image';
-import Spinner from '../components/common/Spinner';
-import SEO from '../components/SEO';
-const faqs = [
-  { question: 'Is WebAtlas free to use?', answer: 'Yes. Browsing, searching, and saving resources on WebAtlas is free.' },
-  { question: 'How are resources selected?', answer: 'Resources are reviewed for usefulness, quality, and relevance before being listed.' },
-  { question: 'Can I submit a resource?', answer: 'Yes. Use the Submit page to suggest a resource. Submissions are reviewed before publishing.' },
-  { question: 'How often is the directory updated?', answer: 'New resources and collections are added regularly as they are reviewed.' },
-];
+import { ArrowUpRight, Bookmark, Clock, Flame, FolderOpen, LayoutGrid, TrendingUp, Trophy } from 'lucide-react';
+import SEO, { SITE_URL } from '../components/SEO';
 import { useData } from '../context/DataContext';
-import ResourceCard from '../components/resources/ResourceCard';
 import { useSaved } from '../context/SavedContext';
-import { api } from '../utils/api';
+import { resourceLogo, resourcePreview } from '../utils/image';
 
-function Avatar({ name, src, className = 'w-6 h-6' }) {
-  const initials = name.split(' ').map((p) => p[0]).slice(0, 2).join('');
-  if (src) {
-    return <img src={src} alt="" className={`${className} rounded-full object-cover`} loading="lazy" />;
-  }
+const feedTabs = [
+  { id: 'today', label: "Today's Featured", icon: Flame },
+  { id: 'week', label: 'Popular This Week', icon: Trophy },
+  { id: 'new', label: 'Recently Submitted', icon: Clock },
+  { id: 'trending', label: 'Trending', icon: TrendingUp },
+];
+
+const leftCategories = [
+  { label: 'AI Applications', to: '/categories/ai-ml' },
+  { label: 'Developer Tools', to: '/categories/developer-tools' },
+  { label: 'SaaS & Dashboards', to: '/categories/productivity' },
+  { label: 'Portfolios', to: '/categories/design-ui' },
+  { label: 'E-commerce', to: '/categories/marketing-growth' },
+];
+
+function timeLabel(dateStr) {
+  if (!dateStr) return 'Recently';
+  const d = new Date(dateStr);
+  if (Number.isNaN(d.getTime())) return 'Recently';
+  const diff = Math.max(0, Date.now() - d.getTime());
+  const hours = Math.floor(diff / 3600000);
+  if (hours < 1) return 'Just now';
+  if (hours < 24) return `${hours}h ago`;
+  const days = Math.floor(hours / 24);
+  if (days < 7) return `${days}d ago`;
+  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+}
+
+function ProjectCard({ item, index, saved, onToggleSave }) {
+  const logo = resourceLogo(item);
+  const upvoteBase = 120 + ((index * 37) % 260);
+  const [localUpvoted, setLocalUpvoted] = useState(false);
+  const count = upvoteBase + (localUpvoted ? 1 : 0);
+
   return (
-    <div className={`${className} rounded-full bg-surface-elevated border border-border flex items-center justify-center text-[9px] font-label text-text-secondary shrink-0`} aria-hidden="true">
-      {initials}
-    </div>
+    <article className="group p-gutter-lg rounded-xl bg-surface-card/65 backdrop-blur-xl border border-border/70 hover:border-border-strong hover:bg-surface-elevated/60 transition-all duration-200 flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-lg">
+      <div className="flex items-start gap-gutter-md sm:gap-gutter-lg min-w-0 flex-1">
+        <Link to={`/resource/${item.id}`} aria-label={item.name} className="shrink-0 w-14 h-14 rounded-full bg-surface-elevated/85 border border-border-strong/60 flex items-center justify-center transition-transform duration-300 group-hover:scale-105 overflow-hidden">
+          {logo ? (
+            <img src={logo} alt="" className="w-8 h-8 object-contain" loading="lazy" onError={(e) => { e.currentTarget.style.display = 'none'; e.currentTarget.nextElementSibling.style.display = 'flex'; }} />
+          ) : null}
+          <span className={`w-8 h-8 items-center justify-center font-headline text-headline-sm text-electric-blue ${logo ? 'hidden' : 'flex'}`}>{item.name.charAt(0)}</span>
+        </Link>
+        <div className="min-w-0 flex-1">
+          <div className="flex items-center gap-gutter-sm">
+            <span className="font-mono text-mono-sm text-electric-blue tabular-nums">{String(index + 1).padStart(2, '0')}</span>
+            <Link to={`/resource/${item.id}`} className="font-headline text-headline-sm text-on-surface hover:text-neon-cyan transition-colors truncate">{item.name}</Link>
+            <span className="font-mono text-mono-sm text-on-surface-secondary hidden sm:inline">· {timeLabel(item.date)}</span>
+          </div>
+          <p className="text-body-sm text-on-surface-secondary mt-0.5 truncate">{item.description || item.tagline || 'A useful resource worth exploring.'}</p>
+          <div className="flex flex-wrap items-center gap-2 mt-gutter-sm">
+            <span className="inline-flex items-center gap-1.5 text-body-sm text-on-surface-secondary mr-1 min-w-0">
+              <span className="w-4 h-4 rounded-full bg-surface-elevated border border-border/70 inline-flex items-center justify-center font-mono text-[9px] text-on-surface-secondary shrink-0">W</span>
+              <span className="text-on-surface font-medium truncate">{item.domain || 'webatlas'}</span>
+              <span className="font-mono text-mono-sm text-on-surface-secondary truncate">· {item.categoryLabel || item.type || 'Resource'}</span>
+            </span>
+            {(item.pricing || item.type) && (
+              <span className="h-7 px-2.5 rounded-full bg-surface-elevated/65 border border-border/60 inline-flex items-center font-mono text-mono-sm text-on-surface-secondary">
+                {item.pricing || item.type}
+              </span>
+            )}
+            {item.featured && (
+              <span className="h-7 px-2.5 rounded-full bg-electric-blue/10 border border-electric-blue/30 inline-flex items-center font-mono text-mono-sm text-electric-blue">
+                Featured
+              </span>
+            )}
+          </div>
+        </div>
+      </div>
+
+      <div className="flex items-center justify-end gap-gutter-sm shrink-0">
+        <button type="button" aria-label={`Save ${item.name}`} aria-pressed={saved} onClick={() => onToggleSave(item.id)} className={`group/btn w-9 h-12 rounded-lg border inline-flex items-center justify-center transition-all duration-200 active:scale-95 ${saved ? 'bg-electric-blue/10 border-electric-blue/50 text-electric-blue' : 'bg-surface-elevated/50 border-border/70 hover:border-border-strong text-on-surface-secondary hover:text-on-surface'}`}>
+          <Bookmark className="w-4 h-4 transition-transform duration-200 group-hover/btn:scale-110" strokeWidth={1.8} aria-hidden="true" fill={saved ? 'currentColor' : 'none'} />
+        </button>
+        <Link to={`/resource/${item.id}`} aria-label={`Open ${item.name}`} className="group/btn w-12 h-12 rounded-lg bg-surface-elevated/50 border border-border/70 hover:border-border-strong flex flex-col items-center justify-center gap-0.5 text-on-surface-secondary hover:text-on-surface transition-all duration-200 active:scale-95">
+          <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" strokeWidth={1.8} aria-hidden="true" />
+          <span className="font-mono text-mono-sm tabular-nums">Open</span>
+        </Link>
+        <button type="button" aria-label={`Upvote ${item.name}`} aria-pressed={localUpvoted} onClick={() => setLocalUpvoted((v) => !v)} className={`group/btn w-12 h-12 rounded-lg border flex flex-col items-center justify-center gap-0.5 transition-all duration-200 active:scale-95 ${localUpvoted ? 'bg-electric-blue/15 border-electric-blue text-electric-blue' : 'bg-surface-elevated/50 border-border/70 hover:border-border-strong text-on-surface'}`}>
+          <svg className={`w-4 h-4 transition-transform duration-200 group-hover/btn:-translate-y-0.5 ${localUpvoted ? '' : 'text-on-surface-secondary'}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M12 6.5 5.5 14.5h13L12 6.5Z" fill="currentColor" fillOpacity={localUpvoted ? '0.22' : '0.14'}></path>
+          </svg>
+          <span className="font-mono text-mono-sm tabular-nums">{count}</span>
+        </button>
+      </div>
+    </article>
   );
 }
 
 export default function HomePage() {
-  const { resources, collections, loading, error } = useData();
-  const communities = resources.filter((r) => r.category === 'communities-forums' || r.categoryLabel === 'Communities & Forums' || r.category_id === 'communities-forums');
+  const { resources, collections, loading } = useData();
+  const { isSaved, toggleSaved, savedIds } = useSaved();
+  const [activeTab, setActiveTab] = useState('today');
+  const [buildFilter, setBuildFilter] = useState('all');
 
-  const getTrendingResources = () => {
-    const featured = resources.filter((r) => r.featured);
-    return (featured.length ? featured : resources).slice(0, 8);
-  };
-  const getRecentlyAdded = () => [...resources].sort((a,b)=> (b.date||'').localeCompare(a.date||'')).slice(0, 8);
-  const getHiddenDiscoveries = () => resources.filter((r) => !r.featured).slice(0, 6);
-  const [trendingFilter, setTrendingFilter] = useState('all');
-  const [openFaq, setOpenFaq] = useState(0);
-  const { isSaved, toggleSaved } = useSaved();
-  const [recentBlogs, setRecentBlogs] = useState([]);
+  const featured = useMemo(() => resources.filter((r) => r.featured), [resources]);
+  const recent = useMemo(() => [...resources].sort((a, b) => (b.date || '').localeCompare(a.date || '')), [resources]);
 
-  useEffect(() => {
-    let alive = true;
-    api('/api/blog?limit=3')
-      .then((d) => { if (alive) setRecentBlogs(Array.isArray(d.items) ? d.items : []); })
-      .catch(() => { if (alive) setRecentBlogs([]); });
-    return () => { alive = false; };
-  }, []);
+  const feedItems = useMemo(() => {
+    let base;
+    if (activeTab === 'new') base = recent;
+    else if (activeTab === 'week' || activeTab === 'trending') base = featured.length ? featured : recent;
+    else base = featured.length ? featured : resources;
+    const filtered = buildFilter === 'all' ? base : base.filter((r) => (r.pricing || '').toLowerCase().includes(buildFilter) || (r.type || '').toLowerCase().includes(buildFilter));
+    return (filtered.length ? filtered : base).slice(0, 8);
+  }, [activeTab, buildFilter, resources, featured, recent]);
 
-  useEffect(() => {
-    const els = Array.from(document.querySelectorAll('.reveal'));
-    let lastY = window.scrollY;
-    let scrollDir = 'down';
-    const onScrollDir = () => {
-      const y = window.scrollY;
-      scrollDir = y < lastY ? 'up' : 'down';
-      lastY = y;
-    };
-    window.addEventListener('scroll', onScrollDir, { passive: true });
-
-    els.forEach((el) => el.classList.add('will-animate'));
-
-    const obs = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.toggle('from-up', scrollDir === 'up');
-          entry.target.classList.add('is-visible');
-        } else {
-          entry.target.classList.remove('is-visible');
-        }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
-    els.forEach((el) => obs.observe(el));
-
-    requestAnimationFrame(() => {
-      els.forEach((el) => {
-        const r = el.getBoundingClientRect();
-        if (r.top < window.innerHeight * 0.92 && r.bottom > 0) el.classList.add('is-visible');
-      });
-    });
-
-    const floatEls = Array.from(document.querySelectorAll('.scroll-float'));
-    let raf = 0;
-    const onScroll = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        const vh = window.innerHeight || 1;
-        floatEls.forEach((el) => {
-          const r = el.getBoundingClientRect();
-          const center = r.top + r.height / 2;
-          const dist = (center - vh / 2) / (vh / 2);
-          const clamp = Math.max(-1, Math.min(1, dist));
-          const move = clamp * -12;
-          const scale = 1 - Math.min(Math.abs(clamp) * 0.025, 0.025);
-          el.style.transform = `translate3d(0, ${move}px, 0) scale(${scale})`;
-        });
-      });
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    onScroll();
-
-    return () => {
-      obs.disconnect();
-      window.removeEventListener('scroll', onScrollDir);
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-      cancelAnimationFrame(raf);
-    };
-  }, []);
-
-  const filteredTrending = useMemo(() => {
-    const base = getTrendingResources();
-  const noResources = !loading && resources.length === 0;
-    if (trendingFilter === 'all') return base.slice(0, 6);
-    const filtered = base.filter((r) => r.category === trendingFilter);
-    if (filtered.length > 0) return filtered.slice(0, 6);
-    // fallback to full catalog for categories not in trending set
-    const all = getRecentlyAdded().concat(getHiddenDiscoveries(), base);
-    const seen = new Set();
-    return all.filter((r) => {
-      if (seen.has(r.id) || r.category !== trendingFilter) return false;
-      seen.add(r.id); return true;
-    }).slice(0, 6);
-  }, [trendingFilter, resources, loading]);
-
-  const recent = getRecentlyAdded();
-  const hidden = getHiddenDiscoveries();
-
-
+  const todaysPick = featured[0] || resources[0];
+  const topSites = (featured.length ? featured : resources).slice(0, 3);
+  const curatedLists = collections.slice(0, 3);
+  const recentNotes = recent.slice(0, 2);
 
   return (
-    <main className="bg-surface">
+    <main className="relative">
       <SEO
         title="Discover Useful Websites & Free Tools"
         description="Discover useful websites, free online tools, AI resources, digital communities, and hidden corners of the internet worth knowing."
@@ -142,681 +128,200 @@ export default function HomePage() {
           '@context': 'https://schema.org',
           '@type': 'WebSite',
           name: 'WebAtlas',
-          url: 'https://webatlas.top/',
+          url: SITE_URL + '/',
           description: 'A curated directory of useful websites, free tools, and digital resources.',
-          potentialAction: {
-            '@type': 'SearchAction',
-            target: 'https://webatlas.top/search?q={search_term_string}',
-            'query-input': 'required name=search_term_string',
-          },
         }}
       />
-      {/* Hero */}
-      <section className="relative overflow-hidden border-t border-b border-border rounded-t-3xl bg-black">
-        {/* Animated Background Grid (Stitch) */}
-        <div className="pointer-events-none absolute inset-0 overflow-hidden z-0 select-none" aria-hidden="true">
-          <div className="flex flex-col gap-md pt-md opacity-40">
-            <div className="animate-grid-left flex w-max gap-md">
-              {[...Array(2)].map((_, set) => (
-                <div key={set} className="flex gap-md">
-                  <div className="w-56 h-32 rounded-lg border border-border bg-surface p-sm flex flex-col justify-between shrink-0">
-                    <div className="flex items-center justify-between border-b border-border/70 pb-1"><div className="flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-border"></span><span className="w-1.5 h-1.5 rounded-full bg-border"></span></div><span className="font-mono text-mono-xs text-text-secondary">excalidraw.com</span></div>
-                    <div className="flex-1 flex items-center justify-center gap-sm py-xs"><span className="w-8 h-6 rounded-sm border border-primary/50 border-dashed"></span><span className="w-5 h-px bg-primary/40"></span><span className="w-6 h-6 rounded-full border border-border"></span></div>
-                    <div className="flex items-center justify-between"><span className="h-1.5 w-16 rounded-full bg-border"></span><span className="h-1.5 w-6 rounded-full bg-primary/40"></span></div>
-                  </div>
-                  <div className="w-56 h-32 rounded-lg border border-border bg-surface p-sm flex flex-col justify-between shrink-0">
-                    <div className="flex items-center justify-between border-b border-border/70 pb-1"><div className="flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-border"></span><span className="w-1.5 h-1.5 rounded-full bg-border"></span></div><span className="font-mono text-mono-xs text-text-secondary">search.marginalia.nu</span></div>
-                    <div className="space-y-1.5 py-xs"><div className="h-3 rounded-sm bg-background border border-border/80 w-full"></div><div className="h-1.5 rounded-full bg-primary/40 w-3/4"></div><div className="h-1.5 rounded-full bg-border w-5/6"></div></div>
-                    <div className="h-1.5 w-12 rounded-full bg-border"></div>
-                  </div>
-                  <div className="w-56 h-32 rounded-lg border border-border bg-surface p-sm flex flex-col justify-between shrink-0">
-                    <div className="flex items-center justify-between border-b border-border/70 pb-1"><div className="flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-border"></span><span className="w-1.5 h-1.5 rounded-full bg-border"></span></div><span className="font-mono text-mono-xs text-text-secondary">radio.garden</span></div>
-                    <div className="flex-1 flex items-center justify-center"><span className="w-10 h-10 rounded-full border border-primary/50 flex items-center justify-center"><span className="w-2 h-2 rounded-full bg-primary/70"></span></span></div>
-                    <div className="flex items-center justify-between"><span className="h-1.5 w-14 rounded-full bg-border"></span><span className="h-1.5 w-8 rounded-full bg-primary/40"></span></div>
-                  </div>
-                  <div className="w-56 h-32 rounded-lg border border-border bg-surface p-sm flex flex-col justify-between shrink-0">
-                    <div className="flex items-center justify-between border-b border-border/70 pb-1"><div className="flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-border"></span><span className="w-1.5 h-1.5 rounded-full bg-border"></span></div><span className="font-mono text-mono-xs text-text-secondary">squoosh.app</span></div>
-                    <div className="flex-1 grid grid-cols-2 gap-1.5 py-xs"><div className="rounded-sm bg-background border border-border/70"></div><div className="rounded-sm bg-accent-surface/50 border border-primary/30"></div></div>
-                    <div className="h-1.5 w-20 rounded-full bg-border"></div>
-                  </div>
-                  <div className="w-56 h-32 rounded-lg border border-border bg-surface p-sm flex flex-col justify-between shrink-0">
-                    <div className="flex items-center justify-between border-b border-border/70 pb-1"><div className="flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-border"></span><span className="w-1.5 h-1.5 rounded-full bg-border"></span></div><span className="font-mono text-mono-xs text-text-secondary">fontshare.com</span></div>
-                    <div className="flex-1 flex items-center justify-between px-xs"><span className="font-display text-lg text-on-surface/50">Aa</span><div className="space-y-1 w-24"><div className="h-1.5 rounded-full bg-border w-full"></div><div className="h-1.5 rounded-full bg-primary/40 w-2/3"></div></div></div>
-                    <div className="h-1.5 w-14 rounded-full bg-border"></div>
-                  </div>
-                  <div className="w-56 h-32 rounded-lg border border-border bg-surface p-sm flex flex-col justify-between shrink-0">
-                    <div className="flex items-center justify-between border-b border-border/70 pb-1"><div className="flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-border"></span><span className="w-1.5 h-1.5 rounded-full bg-border"></span></div><span className="font-mono text-mono-xs text-text-secondary">realtimecolors.com</span></div>
-                    <div className="flex-1 flex items-center gap-1.5 py-xs"><span className="flex-1 h-8 rounded-sm bg-background border border-border"></span><span className="flex-1 h-8 rounded-sm bg-primary/30 border border-primary/40"></span><span className="flex-1 h-8 rounded-sm bg-surface-elevated border border-border"></span></div>
-                    <div className="h-1.5 w-16 rounded-full bg-border"></div>
-                  </div>
-                </div>
-              ))}
-            </div>
-            <div className="animate-grid-right flex w-max gap-md">
-              {[...Array(2)].map((_, set) => (
-                <div key={set} className="flex gap-md">
-                  {[
-                    { name: 'photopea.com', body: 'photo' },
-                    { name: 'cyberchef.org', body: 'code' },
-                    { name: 'tldraw.com', body: 'draw' },
-                    { name: 'standardebooks.org', body: 'book' },
-                    { name: '100r.co', body: 'log' },
-                    { name: 'localsend.org', body: 'send' },
-                  ].map((card) => (
-                    <div key={card.name + set} className="w-56 h-32 rounded-lg border border-border bg-surface p-sm flex flex-col justify-between shrink-0">
-                      <div className="flex items-center justify-between border-b border-border/70 pb-1"><div className="flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-border"></span><span className="w-1.5 h-1.5 rounded-full bg-border"></span></div><span className="font-mono text-mono-xs text-text-secondary">{card.name}</span></div>
-                      {card.body === 'photo' && <div className="flex-1 grid grid-cols-3 gap-1 py-xs"><div className="rounded-sm bg-background border border-border/70 col-span-2"></div><div className="rounded-sm bg-primary/10 border border-primary/20"></div></div>}
-                      {card.body === 'code' && <div className="flex-1 py-xs space-y-1"><div className="h-1.5 rounded-full bg-primary/30 w-2/3"></div><div className="h-1.5 rounded-full bg-border w-full"></div><div className="h-1.5 rounded-full bg-border w-4/5"></div><div className="h-1.5 rounded-full bg-primary/20 w-1/2"></div></div>}
-                      {card.body === 'draw' && <div className="flex-1 flex items-center justify-center gap-sm py-xs"><span className="w-10 h-7 rounded-sm border border-border rotate-[-6deg]"></span><span className="w-7 h-7 rounded-full border border-primary/40"></span></div>}
-                      {card.body === 'book' && <div className="flex-1 flex items-center gap-sm py-xs px-xs"><span className="w-8 h-10 rounded-sm bg-background border border-border"></span><div className="space-y-1 flex-1"><div className="h-1.5 rounded-full bg-border w-full"></div><div className="h-1.5 rounded-full bg-border w-3/4"></div><div className="h-1.5 rounded-full bg-primary/30 w-1/2"></div></div></div>}
-                      {card.body === 'log' && <div className="flex-1 py-xs space-y-1.5"><div className="flex items-center gap-1"><span className="w-1 h-1 rounded-full bg-primary/60"></span><span className="h-1.5 rounded-full bg-border w-3/4"></span></div><div className="flex items-center gap-1"><span className="w-1 h-1 rounded-full bg-primary/60"></span><span className="h-1.5 rounded-full bg-border w-2/3"></span></div><div className="flex items-center gap-1"><span className="w-1 h-1 rounded-full bg-primary/60"></span><span className="h-1.5 rounded-full bg-border w-4/5"></span></div></div>}
-                      {card.body === 'send' && <div className="flex-1 flex items-center justify-center gap-sm py-xs"><span className="w-8 h-8 rounded-lg border border-border bg-background"></span><span className="w-6 h-px bg-primary/50"></span><span className="w-8 h-8 rounded-lg border border-primary/30 bg-accent-surface/40"></span></div>}
-                      <div className="h-1.5 w-14 rounded-full bg-border"></div>
-                    </div>
-                  ))}
-                </div>
-              ))}
-            </div>
-            <div className="animate-grid-left flex w-max gap-md" style={{ animationDuration: '52s' }}>
-              {[...Array(2)].map((_, set) => (
-                <div key={set} className="flex gap-md">
-                  {[
-                    { name: 'discover.tools', body: 'window' },
-                    { name: 'learn.dev', body: 'map' },
-                    { name: 'collect.media', body: 'arena' },
-                    { name: 'build.app', body: 'val' },
-                    { name: 'indie.web', body: 'indie' },
-                    { name: 'community.hub', body: 'lob' },
-                  ].map((card) => (
-                    <div key={card.name + set} className="w-56 h-32 rounded-lg border border-border bg-surface p-sm flex flex-col justify-between shrink-0">
-                      <div className="flex items-center justify-between border-b border-border/70 pb-1"><div className="flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-border"></span><span className="w-1.5 h-1.5 rounded-full bg-border"></span></div><span className="font-mono text-mono-xs text-text-secondary">{card.name}</span></div>
-                      {card.body === 'window' && <div className="flex-1 py-xs"><div className="h-full rounded-sm bg-background border border-border/70 flex items-end p-1"><span className="h-2 w-8 rounded-full bg-primary/30"></span></div></div>}
-                      {card.body === 'map' && <div className="flex-1 flex items-center justify-center gap-1 py-xs"><span className="w-5 h-5 rounded border border-border"></span><span className="w-3 h-px bg-border"></span><span className="w-5 h-5 rounded border border-primary/40 bg-accent-surface/30"></span><span className="w-3 h-px bg-border"></span><span className="w-5 h-5 rounded border border-border"></span></div>}
-                      {card.body === 'arena' && <div className="flex-1 grid grid-cols-3 gap-1 py-xs"><div className="rounded-sm bg-background border border-border/70"></div><div className="rounded-sm bg-background border border-border/70"></div><div className="rounded-sm bg-primary/10 border border-primary/20"></div></div>}
-                      {card.body === 'val' && <div className="flex-1 py-xs space-y-1 font-mono"><div className="h-1.5 rounded-full bg-primary/30 w-1/2"></div><div className="h-1.5 rounded-full bg-border w-5/6"></div><div className="h-1.5 rounded-full bg-border w-2/3"></div></div>}
-                      {card.body === 'indie' && <div className="flex-1 flex items-center justify-center py-xs"><span className="font-display text-lg text-on-surface/40 tracking-tight">Indie</span></div>}
-                      {card.body === 'lob' && <div className="flex-1 py-xs space-y-1.5"><div className="h-1.5 rounded-full bg-border w-full"></div><div className="h-1.5 rounded-full bg-border w-4/5"></div><div className="h-1.5 rounded-full bg-primary/25 w-2/3"></div></div>}
-                      <div className="h-1.5 w-14 rounded-full bg-border"></div>
-                    </div>
-                  ))}
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
 
-        {/* Fade overlay (Stitch) - behind content, in front of grid */}
-        <div className="pointer-events-none absolute inset-0 z-[1]" aria-hidden="true" style={{background: 'radial-gradient(ellipse 56% 52% at 50% 34%, rgba(0, 0, 0, 0.98) 0%, rgba(0, 0, 0, 0.93) 46%, rgba(0, 0, 0, 0.52) 76%, rgba(0, 0, 0, 0.94) 100%), linear-gradient(to bottom, #000000 0%, transparent 14%, transparent 72%, #000000 100%), linear-gradient(to right, #000000 0%, transparent 12%, transparent 88%, #000000 100%)'}}></div>
+      <div className="w-full max-w-[1344px] mx-auto px-page-mobile lg:px-page-desktop py-gutter-xl">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-start">
 
-        <div className="relative z-10 max-w-[1440px] mx-auto px-md sm:px-lg lg:px-xl pt-xl sm:pt-2xl lg:pt-[56px] pb-0">
-          <div className="max-w-5xl mx-auto text-center flex flex-col items-center gap-lg">
-            <h1 className="animate-hero-2 font-display text-[42px] leading-[44px] tracking-[-1.2px] sm:text-[62px] sm:leading-[64px] sm:tracking-[-1.8px] lg:text-[92px] lg:leading-[94px] lg:tracking-[-2.8px] text-on-background text-balance max-w-5xl">
-              The internet{' '}
-              <span className="hidden sm:inline-flex items-center align-middle mx-1 -translate-y-0.5 sm:w-14 sm:h-14 lg:w-[72px] lg:h-[72px] rounded-full overflow-hidden border border-border bg-black shadow-lg" aria-hidden="true">
-                <img src="/images/earth.png" alt="" className="w-full h-full object-cover" />
-              </span>{' '}
-              is<br className="hidden sm:inline" /> <span className="text-gradient-animated">bigger than you think.</span>
-            </h1>
-
-            <p className="animate-hero-3 font-body text-body-md sm:text-[17px] sm:leading-[28px] text-text-secondary max-w-[540px] mx-auto text-balance">
-              Discover useful websites, free tools, AI resources, and digital communities. Hidden corners of the internet, worth knowing.
-            </p>
-
-            <div className="animate-hero-4 flex flex-col sm:flex-row items-center justify-center gap-sm sm:gap-md pt-xs w-full sm:w-auto">
-              <Link
-                to="/lists"
-                className="group inline-flex w-full sm:w-auto items-center justify-center gap-md bg-primary text-on-primary hover:bg-primary-hover pl-lg pr-2 py-2.5 rounded-full font-label text-label-lg shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_2px_10px_rgba(0,0,0,0.5)] transition-all duration-[150ms]"
-              >
-                <span className="whitespace-nowrap">Explore the Internet</span>
-                <span className="w-8 h-8 rounded-full bg-on-primary text-primary flex items-center justify-center shrink-0 transition-transform duration-[150ms] group-hover:translate-x-0.5">
-                  <ArrowRight className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
-                </span>
+          <aside className="hidden lg:flex lg:col-span-2 flex-col gap-gutter-xl sticky top-24" aria-label="Discovery navigation">
+            <div className="flex flex-col gap-1">
+              <span className="font-mono text-mono-sm text-on-surface-secondary uppercase px-gutter-md mb-gutter-xs">DISCOVERY</span>
+              <Link to="/" aria-current="page" className="px-gutter-md py-gutter-sm rounded-lg bg-surface-elevated/70 backdrop-blur-md border border-border/70 text-on-surface font-label text-label-md flex items-center justify-between">
+                <span className="inline-flex items-center gap-gutter-sm"><Flame className="w-4 h-4 text-electric-blue" strokeWidth={1.8} aria-hidden="true" /> Feed</span>
+                <span className="font-mono text-mono-sm text-on-surface-secondary">{resources.length || 0}</span>
               </Link>
-              <Link
-                to="/daily"
-                className="group inline-flex w-full sm:w-auto items-center justify-center gap-sm bg-surface/90 text-on-surface-elevated border border-border hover:border-text-muted hover:bg-surface-elevated px-lg py-3 rounded-full font-label text-label-lg shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition-all duration-[150ms]"
-              >
-                <Compass className="w-4 h-4 text-primary shrink-0 transition-transform duration-[150ms] group-hover:rotate-45" strokeWidth={1.75} aria-hidden="true" />
-                <span className="whitespace-nowrap">Discover Something New</span>
+              <Link to="/trending" className="px-gutter-md py-gutter-sm rounded-lg text-on-surface-secondary hover:text-on-surface hover:bg-surface-elevated/40 font-label text-label-md flex items-center gap-gutter-sm transition-colors">
+                <TrendingUp className="w-4 h-4" strokeWidth={1.8} aria-hidden="true" /> Trending
+              </Link>
+              <Link to="/lists" className="px-gutter-md py-gutter-sm rounded-lg text-on-surface-secondary hover:text-on-surface hover:bg-surface-elevated/40 font-label text-label-md flex items-center gap-gutter-sm transition-colors">
+                <LayoutGrid className="w-4 h-4" strokeWidth={1.8} aria-hidden="true" /> Categories
+              </Link>
+              <Link to="/collections" className="px-gutter-md py-gutter-sm rounded-lg text-on-surface-secondary hover:text-on-surface hover:bg-surface-elevated/40 font-label text-label-md flex items-center gap-gutter-sm transition-colors">
+                <FolderOpen className="w-4 h-4" strokeWidth={1.8} aria-hidden="true" /> Collections
+              </Link>
+              <Link to="/trending" className="px-gutter-md py-gutter-sm rounded-lg text-on-surface-secondary hover:text-on-surface hover:bg-surface-elevated/40 font-label text-label-md flex items-center justify-between transition-colors">
+                <span className="inline-flex items-center gap-gutter-sm"><Trophy className="w-4 h-4" strokeWidth={1.8} aria-hidden="true" /> Challenges</span>
+                <span className="w-1.5 h-1.5 rounded-full bg-neon-cyan" />
+              </Link>
+              <Link to="/saved" className="px-gutter-md py-gutter-sm rounded-lg text-on-surface-secondary hover:text-on-surface hover:bg-surface-elevated/40 font-label text-label-md flex items-center justify-between transition-colors">
+                <span className="inline-flex items-center gap-gutter-sm"><Bookmark className="w-4 h-4" strokeWidth={1.8} aria-hidden="true" /> Saved</span>
+                <span className="font-mono text-mono-sm text-on-surface-secondary">{savedIds.length}</span>
               </Link>
             </div>
-          </div>
 
-
-          {/* Stepped terrace visual */}
-          <div className="relative z-10 mt-xl lg:mt-2xl select-none">
-            <svg className="pointer-events-none hidden lg:block absolute inset-x-0 bottom-0 w-full h-[310px] z-0" viewBox="0 0 1200 310" preserveAspectRatio="none" fill="none" aria-hidden="true">
-              <g stroke="rgba(245, 247, 243, 0.24)" strokeWidth="1" strokeDasharray="3 3">
-                <line x1="0" y1="22" x2="318" y2="22" vectorEffect="non-scaling-stroke"></line>
-                <line x1="300" y1="8" x2="300" y2="115" vectorEffect="non-scaling-stroke"></line>
-                <line x1="282" y1="98" x2="518" y2="98" vectorEffect="non-scaling-stroke"></line>
-                <line x1="500" y1="82" x2="500" y2="175" vectorEffect="non-scaling-stroke"></line>
-                <line x1="482" y1="160" x2="718" y2="160" vectorEffect="non-scaling-stroke"></line>
-                <line x1="700" y1="82" x2="700" y2="175" vectorEffect="non-scaling-stroke"></line>
-                <line x1="682" y1="98" x2="918" y2="98" vectorEffect="non-scaling-stroke"></line>
-                <line x1="900" y1="8" x2="900" y2="115" vectorEffect="non-scaling-stroke"></line>
-                <line x1="882" y1="22" x2="1200" y2="22" vectorEffect="non-scaling-stroke"></line>
-              </g>
-            </svg>
-
-            <div className="relative z-10 flex overflow-x-auto snap-x snap-mandatory gap-3 pb-2 -mx-4 px-4 sm:-mx-0 sm:px-0 sm:grid sm:grid-cols-2 lg:grid-cols-12 sm:overflow-visible sm:gap-md lg:gap-sm items-end [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-              {/* 1. Far-Left Tall Step: Editorial Feature + Globe */}
-              <div className="animate-preview-1 relative min-w-[82%] sm:min-w-0 snap-center lg:col-span-3 rounded-2xl sm:rounded-t-xl sm:rounded-b-none border border-border sm:border-b-0 shadow-2xl overflow-hidden min-h-[220px] lg:min-h-[285px] flex flex-col justify-between bg-surface" style={{ backgroundImage: 'linear-gradient(165deg, rgba(27, 38, 23, 0.55) 0%, rgba(16, 19, 16, 0.96) 55%, rgba(8, 10, 9, 1) 100%)' }}>
-                <div className="relative z-10 p-md lg:p-lg space-y-xs">
-                  <h2 className="font-display text-headline-md text-on-background tracking-tight">Useful corners of the web.</h2>
-                  <p className="font-body text-body-sm text-text-secondary leading-relaxed">Small tools, good websites, and resources people actually come back to.</p>
-                </div>
-                <div className="relative z-10 h-28 sm:h-32 overflow-hidden flex items-end justify-end pr-md">
-                  <img src="/images/earth.png" alt="" className="w-36 h-36 rounded-full object-cover translate-y-10 scale-110 mix-blend-screen" loading="lazy" />
-                </div>
-              </div>
-
-              {/* 2. Inner-Left Mid Step: Editorial Note */}
-              <div className="animate-preview-2 relative min-w-[72%] sm:min-w-0 snap-center lg:col-span-2 rounded-2xl sm:rounded-t-xl sm:rounded-b-none border border-border sm:border-b-0 shadow-xl overflow-hidden min-h-[190px] lg:min-h-[210px] flex flex-col justify-between p-md bg-surface-elevated">
-                <div className="relative z-10 space-y-sm">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-primary">From WebAtlas</p>
-                  <p className="font-body text-body-sm text-on-surface-elevated leading-relaxed text-balance">We pick tools that are useful, easy to try, and worth saving for later.</p>
-                </div>
-                <div className="relative z-10 pt-sm border-t border-border">
-                  <p className="font-mono text-mono-xs text-text-secondary">Curated by hand</p>
-                </div>
-              </div>
-
-              {/* 3. Center-Bottom Low Step: Community */}
-              <div className="animate-preview-3 relative min-w-[68%] sm:min-w-0 snap-center lg:col-span-2 rounded-2xl sm:rounded-t-xl sm:rounded-b-none border border-border sm:border-b-0 shadow-xl overflow-hidden min-h-[170px] lg:min-h-[145px] flex flex-col justify-between p-md bg-surface">
-                <div className="relative z-10 space-y-xs">
-                  <h2 className="font-display text-headline-sm text-on-surface tracking-tight">Made for curious people</h2>
-                  <p className="font-body text-body-sm text-text-secondary">For builders, students, designers, and anyone who likes finding good stuff online.</p>
-                </div>
-              </div>
-
-              {/* 4. Inner-Right Mid Step: Quick Pick */}
-              <div className="animate-preview-4 relative min-w-[72%] sm:min-w-0 snap-center lg:col-span-2 rounded-2xl sm:rounded-t-xl sm:rounded-b-none border border-border sm:border-b-0 shadow-xl overflow-hidden min-h-[190px] lg:min-h-[210px] flex flex-col justify-between p-md bg-surface-elevated">
-                <div className="relative z-10 space-y-xs">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-text-secondary">One to try</p>
-                  <h2 className="font-display text-headline-sm text-on-surface-elevated tracking-tight">Excalidraw</h2>
-                  <p className="font-body text-body-sm text-text-secondary">A simple whiteboard for sketches, diagrams, and quick ideas.</p>
-                </div>
-                <div className="relative z-10 mt-xs bg-background border border-border rounded-lg p-sm space-y-xs">
-                  <div className="h-12 rounded-sm bg-surface border border-border/70 flex items-center justify-center px-sm" aria-hidden="true">
-                    <svg className="w-full h-8 text-primary/80" viewBox="0 0 120 36" fill="none">
-                      <rect x="6" y="6" width="34" height="22" rx="3" stroke="currentColor" strokeWidth="1.3" strokeDasharray="3 2"></rect>
-                      <path d="M44 17C54 17 58 17 68 17" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round"></path>
-                      <path d="M64 13L69 17L64 21" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"></path>
-                      <circle cx="92" cy="17" r="11" stroke="#A3AAA3" strokeWidth="1.3"></circle>
-                    </svg>
-                  </div>
-                  <div className="flex items-center justify-between gap-xs">
-                    <span className="font-label text-label-md text-on-background truncate">excalidraw.com</span>
-                    <span className="font-mono text-mono-xs text-primary shrink-0">Free</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* 5. Far-Right Tall Step: Directory Picks */}
-              <div className="animate-preview-5 relative min-w-[82%] sm:min-w-0 snap-center sm:col-span-2 lg:col-span-3 rounded-2xl sm:rounded-t-xl sm:rounded-b-none border border-border sm:border-b-0 shadow-2xl overflow-hidden min-h-[220px] lg:min-h-[285px] flex flex-col justify-between p-md lg:p-lg bg-surface" style={{ backgroundImage: 'linear-gradient(195deg, rgba(27, 38, 23, 0.55) 0%, rgba(16, 19, 16, 0.96) 55%, rgba(8, 10, 9, 1) 100%)' }}>
-                <div className="relative z-10 space-y-xs">
-                  <h2 className="font-display text-headline-md text-on-background tracking-tight">Find what you didnâ€™t know existed.</h2>
-                  <p className="font-body text-body-sm text-text-secondary leading-relaxed">Browse free tools, indie websites, and useful resources without digging through noisy results.</p>
-                </div>
-                <div className="relative z-10 mt-sm bg-background/90 border border-border rounded-lg p-sm space-y-xs">
-                  <div className="flex items-center justify-between gap-sm">
-                    <div className="flex items-center gap-sm min-w-0">
-                      <span className="w-6 h-6 rounded-sm bg-accent-surface text-primary flex items-center justify-center shrink-0">
-                        <Compass className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
-                      </span>
-                      <div className="min-w-0">
-                        <p className="font-label text-label-md text-on-background leading-tight truncate">Marginalia Search</p>
-                        <p className="font-mono text-mono-xs text-primary truncate">DIY Search</p>
-                      </div>
-                    </div>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-text-secondary shrink-0" strokeWidth={1.5} aria-hidden="true" />
-                  </div>
-                  <div className="flex items-center justify-between gap-sm border-t border-border/70 pt-sm">
-                    <div className="flex items-center gap-sm min-w-0">
-                      <span className="w-6 h-6 rounded-sm bg-surface-elevated border border-border text-text-secondary flex items-center justify-center shrink-0">
-                        <Radio className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
-                      </span>
-                      <div className="min-w-0">
-                        <p className="font-label text-label-md text-on-background leading-tight truncate">New Discoveries</p>
-                        <p className="font-mono text-mono-xs text-text-secondary truncate">Curated</p>
-                      </div>
-                    </div>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-text-secondary shrink-0" strokeWidth={1.5} aria-hidden="true" />
-                  </div>
-                </div>
-              </div>
-            </div>          </div>
-        </div>
-      </section>
-
-      {/* Content sections */}
-      <div className="bg-black border-b border-dashed border-border/80">
-        <div className="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl">
-            {/* Trending (Stitch) */}
-            <section id="trending" className="py-2xl lg:py-3xl bg-black border-b border-dashed border-border/80 scroll-mt-20">
-              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-md mb-lg">
-                <div>
-                  <h2 className="font-display text-display-lg-mobile md:text-display-lg text-on-background tracking-tight mb-xs">
-                    <span className="text-gradient-animated">Popular</span> across the internet.
-                  </h2>
-                  <p className="font-body text-body-md text-text-secondary">
-                    Resources people are discovering right now.
-                  </p>
-                </div>
-                <Link to="/lists" className="group inline-flex items-center gap-sm bg-surface/90 text-on-surface-elevated border border-border hover:border-text-muted hover:bg-surface-elevated pl-md pr-1.5 py-1.5 rounded-full font-label text-label-md shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition-all duration-[150ms] shrink-0 self-start sm:self-auto">
-                  <span>View all discoveries</span>
-                  <span className="w-6 h-6 rounded-full bg-surface-elevated border border-border text-primary flex items-center justify-center shrink-0 transition-transform duration-[150ms] group-hover:translate-x-0.5">
-                    <ArrowRight className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
-                  </span>
+            <div className="pt-gutter-lg flex flex-col gap-1">
+              <span className="font-mono text-mono-sm text-on-surface-secondary uppercase px-gutter-md mb-gutter-xs">CATEGORIES</span>
+              {leftCategories.map((c) => (
+                <Link key={c.to} to={c.to} className="px-gutter-md py-1.5 rounded-md text-body-sm text-on-surface-secondary hover:text-on-surface hover:bg-surface-elevated/30 transition-colors">
+                  {c.label}
                 </Link>
+              ))}
+            </div>
+          </aside>
+
+          <section className="md:col-span-8 lg:col-span-7 flex flex-col gap-gutter-xl min-w-0">
+            <div className="flex flex-col gap-gutter-md">
+              <div className="flex flex-wrap items-center justify-between gap-gutter-md">
+                <div>
+                  <h1 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">Today&#39;s Featured Websites</h1>
+                  <p className="text-body-sm text-on-surface-secondary mt-0.5">Community-ranked launches built with AI tools and traditional engineering.</p>
+                </div>
+                <div className="flex items-center gap-gutter-sm">
+                  <select aria-label="Build method filter" value={buildFilter} onChange={(e) => setBuildFilter(e.target.value)} className="h-9 rounded-lg bg-surface-elevated/60 backdrop-blur-md border border-border/70 text-on-surface font-mono text-mono-sm px-gutter-md focus:border-electric-blue focus:ring-0">
+                    <option value="all">All Builds</option>
+                    <option value="free">Free</option>
+                    <option value="freemium">Freemium</option>
+                  </select>
+                </div>
               </div>
 
-              {/* Category Filter Tabs */}
-              <div role="tablist" aria-label="Filter discoveries by category" className="flex flex-wrap items-center gap-xs mb-xl">
-                {[
-                  { label: 'All', value: 'all' },
-                  { label: 'Design', value: 'design-ui' },
-                  { label: 'Productivity', value: 'productivity' },
-                  { label: 'Developer', value: 'developer-tools' },
-                  { label: 'Communities', value: 'communities-forums' },
-                  { label: 'Learning', value: 'learning-courses' },
-                ].map((tab) => {
-                  const active = trendingFilter === tab.value;
+              <div className="inline-flex items-center gap-1 p-1 rounded-full bg-surface-elevated/55 backdrop-blur-xl border border-border/70 overflow-x-auto max-w-full self-start" role="tablist" aria-label="Feed sorting">
+                {feedTabs.map((tab) => {
+                  const Icon = tab.icon;
+                  const active = activeTab === tab.id;
                   return (
-                    <button
-                      key={tab.value}
-                      type="button"
-                      role="tab"
-                      aria-selected={active}
-                      onClick={() => setTrendingFilter(tab.value)}
-                      className={`px-md py-1.5 rounded-full font-label text-label-md transition-colors duration-[150ms] ${active ? 'bg-surface-elevated text-on-background border border-border shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]' : 'text-text-secondary hover:text-on-background border border-transparent hover:border-border/60'}`}
-                    >
-                      {tab.label}
+                    <button key={tab.id} type="button" role="tab" aria-selected={active} onClick={() => setActiveTab(tab.id)} className={`group px-3.5 py-1.5 rounded-full font-label text-label-sm inline-flex items-center gap-1.5 transition-all duration-200 whitespace-nowrap active:scale-[0.97] ${active ? 'bg-ink-primary text-on-ink-primary shadow-sm' : 'text-on-surface-secondary hover:text-on-surface hover:bg-surface-elevated/60'}`}>
+                      <Icon className="w-3.5 h-3.5 transition-transform duration-200 group-hover:scale-110" strokeWidth={1.8} aria-hidden="true" />
+                      <span>{tab.label}</span>
                     </button>
                   );
                 })}
               </div>
+            </div>
 
-              {/* 3-Column Architectural Dashed Grid */}
-              <div className="relative border border-dashed border-border/80 rounded-xl bg-black/40 overflow-hidden">
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-                  {filteredTrending.slice(0, 6).map((item, idx) => {
-                    const isLastColMd = (idx % 2) === 1;
-                    const isLastColLg = (idx % 3) === 2;
-                    const isLastRow = idx >= filteredTrending.slice(0,6).length - (filteredTrending.slice(0,6).length % 3 === 0 ? 3 : filteredTrending.slice(0,6).length % 3);
-                    const img = resourcePreview(item);
-                    const fallbackImg = resourceLogo(item);
-                    return (
-                      <div key={item.id} className={`p-md sm:p-lg border-dashed border-border/80 ${idx < filteredTrending.slice(0,6).length - 1 ? 'border-b' : ''} ${!isLastColMd ? 'md:border-r' : 'md:border-r-0'} ${!isLastColLg ? 'lg:border-r' : 'lg:border-r-0'} ${isLastRow ? 'lg:border-b-0' : ''}`}>
-                        <article className="reveal card-motion stack-card scroll-float group flex flex-col h-full rounded-xl border border-border bg-surface overflow-hidden hover:border-text-muted transition-colors duration-[200ms]">
-                          <Link to={`/resource/${item.id}`} className="block relative aspect-[4/3] w-full overflow-hidden bg-background">
-                            <img src={img} alt={`${item.name} preview`} className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02] bg-surface-elevated" loading="lazy" onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = fallbackImg; e.currentTarget.className = 'w-full h-full object-contain p-10 bg-surface-elevated'; }} />
-                          </Link>
-                          <div className="flex items-center justify-between gap-sm px-md py-3 bg-surface">
-                            <div className="min-w-0">
-                              <Link to={`/resource/${item.id}`} className="inline-flex items-center gap-xs max-w-full text-on-surface hover:text-primary transition-colors">
-                                <h3 className="font-display text-headline-sm tracking-tight truncate">{item.name}</h3>
-                                <ArrowUpRight className="w-3.5 h-3.5 text-text-muted group-hover:text-primary shrink-0 transition-colors" strokeWidth={1.5} aria-hidden="true" />
-                              </Link>
-                              <p className="font-body text-body-sm text-text-secondary truncate">{item.domain}</p>
-                            </div>
-                            <div className="flex items-center gap-xs shrink-0">
-                              <span className="font-label text-label-md text-text-secondary bg-background border border-border px-2.5 py-0.5 rounded-full">{item.categoryLabel}</span>
-                              <button type="button" aria-label={`Save ${item.name}`} onClick={() => toggleSaved(item.id)} className={`inline-flex items-center justify-center w-7 h-7 rounded-full transition-colors duration-[150ms] ${isSaved(item.id) ? 'text-primary' : 'text-text-muted hover:text-primary'}`}>
-                                <Bookmark className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" fill={isSaved(item.id) ? 'currentColor' : 'none'} />
-                              </button>
-                            </div>
-                          </div>
-                        </article>
-                      </div>
-                    );
-                  })}
+            <div aria-label="Today's featured projects" className="flex flex-col gap-gutter-md">
+              {loading ? (
+                <div className="p-gutter-xl rounded-xl bg-surface-card/65 backdrop-blur-xl border border-border/70 text-body-sm text-on-surface-secondary">Loading resources...</div>
+              ) : feedItems.length === 0 ? (
+                <div className="p-gutter-xl rounded-xl bg-surface-card/65 backdrop-blur-xl border border-border/70 text-body-sm text-on-surface-secondary">No resources found.</div>
+              ) : (
+                feedItems.map((item, idx) => (
+                  <ProjectCard key={item.id} item={item} index={idx} saved={isSaved(item.id)} onToggleSave={toggleSaved} />
+                ))
+              )}
+            </div>
+          </section>
+
+
+          <aside className="md:col-span-4 lg:col-span-3 flex flex-col gap-gutter-lg" aria-label="Community highlights">
+            <section className="rounded-xl bg-surface-card/65 backdrop-blur-xl border border-border/70 p-gutter-lg flex flex-col gap-gutter-md">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <span className="w-5 h-5 rounded-full bg-surface-elevated border border-border/80 inline-flex items-center justify-center font-mono text-[9px] text-on-surface-secondary">W</span>
+                  <span className="font-label text-label-sm text-on-surface-secondary">WebAtlas pick today</span>
                 </div>
+                <span className="font-mono text-mono-sm text-neon-cyan">#01</span>
               </div>
+              {todaysPick ? (
+                <>
+                  <Link to={`/resource/${todaysPick.id}`} className="block overflow-hidden rounded-lg border border-border/80 group">
+                    <img src={resourcePreview(todaysPick)} alt={`${todaysPick.name} preview`} className="w-full aspect-[16/10] object-cover transition-transform duration-300 group-hover:scale-105 bg-surface-elevated" loading="lazy" onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = resourceLogo(todaysPick); e.currentTarget.className = 'w-full aspect-[16/10] object-contain p-8 bg-surface-elevated'; }} />
+                  </Link>
+                  <div>
+                    <h2 className="font-headline text-headline-sm text-on-surface">{todaysPick.name}</h2>
+                    <p className="text-body-sm text-on-surface-secondary mt-1">{todaysPick.description}</p>
+                  </div>
+                  <a href={todaysPick.url} target="_blank" rel="noopener noreferrer" className="group w-full py-gutter-sm rounded-full bg-ink-primary text-on-ink-primary font-label text-label-md inline-flex items-center justify-center gap-1.5 hover:bg-on-surface/90 active:scale-[0.98] transition-all duration-200 shadow-sm">
+                    <span>Open live site</span>
+                    <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={2} aria-hidden="true" />
+                  </a>
+                </>
+              ) : (
+                <p className="text-body-sm text-on-surface-secondary">Loading today&apos;s pick...</p>
+              )}
             </section>
 
-            {/* Hidden Internet Discoveries (Stitch) */}
-            <section id="daily-discovery" className="py-2xl lg:py-3xl bg-black border-b border-dashed border-border/80 scroll-mt-20">
-              <div className="mb-xl">
-                <h2 className="font-display text-display-lg-mobile md:text-display-lg text-on-surface tracking-tight mb-xs">Hidden Internet Discoveries</h2>
-                <p className="font-body text-body-md text-text-secondary">Independent, curious, and delightfully human corners of the web.</p>
+            <section className="rounded-xl bg-surface-card/65 backdrop-blur-xl border border-border/70 p-gutter-lg flex flex-col gap-gutter-sm">
+              <div className="flex items-center justify-between text-label-sm font-label">
+                <span className="text-emerald-accent">Week 51 Prompt</span>
+                <span className="text-on-surface-secondary">This week</span>
               </div>
-              <div className="relative border border-dashed border-border/80 rounded-xl bg-black/40 overflow-hidden">
-                {loading ? (
-                  <div className="p-xl flex items-center justify-center gap-sm"><Spinner /><p className="font-mono text-mono-xs text-text-secondary">Loading resources...</p></div>
-                ) : resources.length === 0 ? (
-                  <div className="p-xl"><p className="font-body text-body-md text-text-secondary">No resources available.</p></div>
-                ) : (
-                <div className="grid grid-cols-1 md:grid-cols-3">
-                  {hidden.slice(0,3).map((item, idx) => (
-                    <div key={item.id} className={`p-md sm:p-lg border-dashed border-border/80 ${idx < 2 ? 'border-b md:border-b-0 md:border-r' : ''}`}>
-                      <article className="reveal card-motion stack-card scroll-float group flex flex-col h-full rounded-xl border border-border bg-background overflow-hidden hover:border-text-muted transition-colors duration-[200ms]">
-                        <Link to={`/resource/${item.id}`} className="block relative aspect-[4/3] w-full overflow-hidden bg-surface">
-                          <img src={resourcePreview(item)} alt={`${item.name} website screenshot`} className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]" loading="lazy" onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = resourceLogo(item); e.currentTarget.className = 'w-14 h-14 rounded-xl object-contain bg-white p-2 border border-border m-auto mt-16'; }} />
-                        </Link>
-                        <div className="flex flex-col justify-between flex-1 p-md gap-md bg-background">
-                          <div className="space-y-xs">
-                            <div className="flex items-center justify-between gap-sm">
-                              <Link to={`/resource/${item.id}`} className="inline-flex items-center gap-xs max-w-full text-on-background hover:text-primary transition-colors">
-                                <h3 className="font-display text-headline-sm tracking-tight truncate">{item.name}</h3>
-                                <ArrowUpRight className="w-3.5 h-3.5 text-text-muted group-hover:text-primary shrink-0 transition-colors" strokeWidth={1.5} aria-hidden="true" />
-                              </Link>
-                              <span className="font-label text-label-md text-text-secondary bg-surface border border-border px-2.5 py-0.5 rounded-full shrink-0">{item.categoryLabel || item.type}</span>
-                            </div>
-                            <p className="font-body text-body-sm text-text-secondary">{item.description}</p>
-                          </div>
-                          <div className="flex items-center justify-between pt-sm border-t border-border/60">
-                            <span className="font-body text-body-sm text-text-secondary">{item.domain}</span>
-                            <button type="button" aria-label={`Save ${item.name}`} onClick={() => toggleSaved(item.id)} className={`inline-flex items-center justify-center w-7 h-7 rounded-full transition-colors duration-[150ms] ${isSaved(item.id) ? 'text-primary' : 'text-text-muted hover:text-primary'}`}>
-                              <Bookmark className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" fill={isSaved(item.id) ? 'currentColor' : 'none'} />
-                            </button>
-                          </div>
-                        </div>
-                      </article>
-                    </div>
+              <h2 className="font-headline text-headline-sm text-on-surface">AI-Native Dev Tools</h2>
+              <p className="text-body-sm text-on-surface-secondary">Makers are shipping fast, keyboard-first developer interfaces this week.</p>
+              <div className="flex items-center justify-between pt-gutter-xs">
+                <div className="flex items-center">
+                  {topSites.slice(0,3).map((s, i) => (
+                    <img key={s.id} src={resourceLogo(s)} alt="" className={`w-6 h-6 rounded-full object-contain bg-surface-elevated border border-surface-card ${i > 0 ? '-ml-2' : ''}`} loading="lazy" />
                   ))}
+                  <span className="font-label text-label-sm text-on-surface-secondary ml-2">{Math.max(resources.length, 12)} listed</span>
                 </div>
-                )}
-              </div>
-            </section>
-
-            {/* Recently Added (Stitch) */}
-            <section id="recent" className="py-2xl lg:py-3xl bg-black border-b border-dashed border-border/80 scroll-mt-20">
-              <div className="mb-xl">
-                <div className="flex items-center gap-sm mb-xs">
-                  <h2 className="font-display text-display-lg-mobile md:text-display-lg text-on-background tracking-tight">Recently Added</h2>
-                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-red-600 text-white font-label text-label-md tracking-wide uppercase shrink-0">New</span>
-                </div>
-                <p className="font-body text-body-md text-text-secondary">Fresh websites and tools reviewed and added to the directory.</p>
-              </div>
-              <div className="relative border border-dashed border-border/80 rounded-xl bg-black/40 overflow-hidden">
-                {loading ? (
-                  <div className="p-xl flex items-center justify-center gap-sm"><Spinner /><p className="font-mono text-mono-xs text-text-secondary">Loading resources...</p></div>
-                ) : resources.length === 0 ? (
-                  <div className="p-xl"><p className="font-body text-body-md text-text-secondary">No resources available.</p></div>
-                ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2">
-                  {recent.slice(0,4).map((item, idx) => (
-                    <div key={item.id} className={`p-md sm:p-lg border-dashed border-border/80 ${idx < 2 ? 'border-b' : ''} ${idx % 2 === 0 ? 'md:border-r' : ''} ${idx === 2 ? 'md:border-b-0' : ''}`}>
-                      <article className="reveal card-motion stack-card scroll-float group flex flex-col justify-between h-full rounded-xl border border-border bg-surface p-lg hover:border-text-muted transition-colors duration-[200ms] gap-md">
-                        <div className="space-y-sm">
-                          <div className="flex items-center justify-between gap-sm">
-                            <Link to={`/resource/${item.id}`} className="inline-flex items-center gap-sm max-w-full text-on-surface hover:text-primary transition-colors">
-                              <img src={resourceLogo(item)} alt={`${item.name} logo`} className="w-9 h-9 rounded-lg border border-border object-contain shrink-0 bg-white p-1" loading="lazy" onError={(e) => { e.currentTarget.style.display='none'; }} />
-                              <span className="inline-flex items-center gap-xs min-w-0">
-                                <h3 className="font-display text-headline-sm tracking-tight truncate">{item.name}</h3>
-                                <ArrowUpRight className="w-3.5 h-3.5 text-text-muted group-hover:text-primary shrink-0 transition-colors" strokeWidth={1.5} aria-hidden="true" />
-                              </span>
-                            </Link>
-                            <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-red-600 text-white font-label text-label-md tracking-wide uppercase shrink-0">New</span>
-                          </div>
-                          <p className="font-body text-body-sm text-text-secondary">{item.description}</p>
-                        </div>
-                        <div className="flex items-center justify-between gap-sm pt-sm">
-                          <span className="font-body text-body-sm text-text-secondary">{item.domain} Â· {item.date}</span>
-                          <div className="flex items-center gap-xs shrink-0">
-                            <span className="font-label text-label-md text-text-secondary bg-background border border-border px-2.5 py-0.5 rounded-full">{item.pricing}</span>
-                            <button type="button" aria-label={`Save ${item.name}`} onClick={() => toggleSaved(item.id)} className={`inline-flex items-center justify-center w-7 h-7 rounded-full transition-colors duration-[150ms] ${isSaved(item.id) ? 'text-primary' : 'text-text-muted hover:text-primary'}`}>
-                              <Bookmark className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" fill={isSaved(item.id) ? 'currentColor' : 'none'} />
-                            </button>
-                          </div>
-                        </div>
-                      </article>
-                    </div>
-                  ))}
-                </div>
-                )}
-              </div>
-            </section>
-
-            {/* <span className="text-gradient-animated">Curated</span> Collections (Stitch) */}
-            <section id="collections" className="py-2xl lg:py-3xl bg-black border-b border-dashed border-border/80 scroll-mt-20 reveal scroll-float">
-              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-md mb-xl">
-                <div>
-                  <h2 className="font-display text-display-lg-mobile md:text-display-lg text-on-background tracking-tight mb-xs">
-                    Curated Collections
-                  </h2>
-                  <p className="font-body text-body-md text-text-secondary">
-                    Thematic lists assembled by editors and domain specialists.
-                  </p>
-                </div>
-                <Link to="/lists" className="group inline-flex items-center gap-sm bg-surface/90 text-on-surface-elevated border border-border hover:border-text-muted hover:bg-surface-elevated pl-md pr-1.5 py-1.5 rounded-full font-label text-label-md shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition-all duration-[150ms] shrink-0 self-start sm:self-auto">
-                  <span>Browse all lists</span>
-                  <span className="w-6 h-6 rounded-full bg-surface-elevated border border-border text-primary flex items-center justify-center shrink-0 transition-transform duration-[150ms] group-hover:translate-x-0.5">
-                    <ArrowRight className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
-                  </span>
+                <Link to="/trending" className="font-label text-label-md text-electric-blue hover:text-neon-cyan inline-flex items-center gap-1 transition-colors group">
+                  Join in
+                  <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" strokeWidth={2} aria-hidden="true" />
                 </Link>
               </div>
-
-              <div className="relative border border-dashed border-border/80 rounded-xl bg-black/40 overflow-hidden">
-                {loading ? (
-                  <div className="p-xl flex items-center justify-center gap-sm"><Spinner /><p className="font-mono text-mono-xs text-text-secondary">Loading collections...</p></div>
-                ) : collections.length === 0 ? (
-                  <div className="p-xl"><p className="font-body text-body-md text-text-secondary">No collections available.</p></div>
-                ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2">
-                  {collections.slice(0,4).map((item, idx) => (
-                    <div key={item.id} className={`p-md sm:p-lg border-dashed border-border/80 ${idx < 2 ? 'border-b' : ''} ${idx % 2 === 0 ? 'md:border-r' : ''}`}>
-                      <article className="reveal card-motion stack-card scroll-float group flex flex-col h-full rounded-xl border border-border bg-surface overflow-hidden hover:border-text-muted transition-colors duration-[200ms]">
-                        <Link to="/collections" className="block relative aspect-[16/10] w-full overflow-hidden bg-background">
-                          {item.image ? <img src={item.image} alt={item.title} className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]" loading="lazy" onError={(e)=>{ e.currentTarget.style.display='none'; }} /> : <div className="w-full h-full bg-surface-elevated flex items-center justify-center"><span className="w-6 h-6 rounded-full border-2 border-border border-t-primary animate-spin" /></div>}
-                        </Link>
-                        <div className="flex flex-col justify-between flex-1 p-lg gap-md">
-                          <div className="space-y-xs">
-                            <div className="flex items-center justify-between gap-sm">
-                              <h3 className="font-display text-headline-sm text-on-surface group-hover:text-primary transition-colors">{item.title}</h3>
-                              <span className="font-label text-label-md text-text-secondary bg-background border border-border px-2.5 py-0.5 rounded-full shrink-0">{item.count ? `${item.count} resources` : ''}</span>
-                            </div>
-                            <p className="font-body text-body-sm text-text-secondary">{item.description}</p>
-                          </div>
-                          <div className="flex items-center justify-between gap-sm pt-sm">
-                            <Link to="/collections" className="group/btn inline-flex items-center gap-xs bg-background text-on-surface border border-border hover:border-text-muted hover:bg-surface-elevated pl-md pr-1.5 py-1 rounded-full font-label text-label-md shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] transition-all duration-[150ms]">
-                              <span>Open Collection</span>
-                              <span className="w-5 h-5 rounded-full bg-surface-elevated border border-border text-primary flex items-center justify-center shrink-0 transition-transform duration-[150ms] group-hover/btn:translate-x-0.5">
-                                <ArrowRight className="w-3 h-3" strokeWidth={2} aria-hidden="true" />
-                              </span>
-                            </Link>
-                          </div>
-                        </div>
-                      </article>
-                    </div>
-                  ))}
-                </div>
-                )}
-              </div>
             </section>
 
-            {/* <span className="text-gradient-animated">Popular</span> Communities (Stitch) */}
-            <section id="communities" className="py-2xl lg:py-3xl bg-black border-b border-dashed border-border/80 scroll-mt-20">
-              <div className="mb-xl">
-                <h2 className="font-display text-display-lg-mobile md:text-display-lg text-on-background tracking-tight mb-xs">
-                  Popular Communities
-                </h2>
-                <p className="font-body text-body-md text-text-secondary">
-                  Signal-rich forums and independent networks worth bookmarking.
-                </p>
+            <section className="rounded-xl bg-surface-card/65 backdrop-blur-xl border border-border/70 p-gutter-lg flex flex-col gap-gutter-md">
+              <div className="flex items-center justify-between">
+                <h2 className="font-headline text-headline-sm text-on-surface">Top Sites to Explore</h2>
+                <Link to="/lists" className="font-label text-label-sm text-on-surface-secondary hover:text-on-surface transition-colors">See all</Link>
               </div>
-
-              <div className="relative border border-dashed border-border/80 rounded-xl bg-black/40 overflow-hidden">
-                {loading ? (
-                  <div className="p-xl flex items-center justify-center gap-sm"><Spinner /><p className="font-mono text-mono-xs text-text-secondary">Loading communities...</p></div>
-                ) : communities.length === 0 ? (
-                  <div className="p-xl"><p className="font-body text-body-md text-text-secondary">No communities available.</p></div>
-                ) : (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-                    {communities.slice(0, 6).map((c) => (
-                      <div key={c.id} className="p-md sm:p-lg border-b border-dashed border-border/80 border-r last:border-r-0">
-                        <article className="flex flex-col h-full gap-md">
-                          <div className="flex items-center gap-md min-w-0">
-                            <img src={`https://www.google.com/s2/favicons?domain=${c.domain}&sz=128`} alt="" className="w-9 h-9 rounded-md object-cover border border-border bg-surface-elevated shrink-0" loading="lazy" />
-                            <div className="min-w-0">
-                              <h3 className="font-display text-headline-sm text-on-surface truncate">{c.name}</h3>
-                              <p className="font-mono text-mono-xs text-text-secondary truncate">{c.domain}</p>
-                            </div>
-                          </div>
-                          <p className="font-body text-body-sm text-text-secondary flex-1">{c.description}</p>
-                          <a href={c.url} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-xs self-start font-label text-label-md text-text-secondary hover:text-primary transition-colors">
-                            <span>Visit Community</span>
-                            <ArrowRight className="w-3.5 h-3.5 transition-transform duration-[150ms] group-hover:translate-x-0.5" strokeWidth={1.5} aria-hidden="true" />
-                          </a>
-                        </article>
+              <div className="flex flex-col gap-gutter-md">
+                {topSites.map((item) => (
+                  <div key={item.id} className="flex items-center justify-between gap-gutter-sm">
+                    <Link to={`/resource/${item.id}`} className="flex items-center gap-gutter-sm min-w-0">
+                      <img src={resourceLogo(item)} alt="" className="w-8 h-8 rounded-full object-contain bg-surface-elevated border border-border p-1" loading="lazy" />
+                      <div className="min-w-0">
+                        <p className="font-label text-label-md text-on-surface truncate">{item.name}</p>
+                        <p className="text-body-sm text-on-surface-secondary truncate">{item.categoryLabel || item.type} · {item.domain}</p>
                       </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </section>
-
-            {/* FAQ (Stitch) */}
-            <section id="faq" className="py-2xl lg:py-3xl bg-black border-b border-dashed border-border/80 scroll-mt-20 reveal scroll-float">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
-                <div className="lg:col-span-4 space-y-md lg:sticky lg:top-24">
-                  <h2 className="font-display text-headline-lg text-on-background tracking-tight text-balance">
-                    <span className="text-gradient-animated">Frequently asked</span> questions
-                  </h2>
-                  <p className="font-body text-body-md text-text-secondary">
-                    How WebAtlas reviews submissions, maintains links, and keeps the directory independent.
-                  </p>
-                  <div className="pt-xs">
-                    <Link to="/submit" className="group inline-flex items-center gap-sm bg-surface text-on-surface border border-border hover:border-text-muted hover:bg-surface-elevated pl-md pr-1.5 py-1.5 rounded-full font-label text-label-md shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] transition-all duration-[150ms]">
-                      <span>Submit a resource</span>
-                      <span className="w-6 h-6 rounded-full bg-surface-elevated border border-border text-primary flex items-center justify-center shrink-0 transition-transform duration-[150ms] group-hover:translate-x-0.5">
-                        <ArrowRight className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
-                      </span>
                     </Link>
+                    <button type="button" aria-pressed={isSaved(item.id)} onClick={() => toggleSaved(item.id)} className={`px-gutter-md py-1 rounded-full border font-label text-label-sm transition-colors shrink-0 ${isSaved(item.id) ? 'bg-ink-primary text-on-ink-primary border-ink-primary' : 'bg-surface-elevated/60 border-border/70 hover:border-border-strong text-on-surface'}`}>
+                      {isSaved(item.id) ? 'Saved' : 'Save'}
+                    </button>
                   </div>
-                </div>
-                <div className="lg:col-span-8">
-                  <div className="border border-dashed border-border/80 rounded-2xl overflow-hidden bg-surface/30">
-                    <div className={`border-b border-dashed border-border/80`}>
-                      <button type="button" className="w-full flex items-center justify-between gap-md p-lg text-left hover:bg-surface/70 transition-colors duration-[150ms]" aria-expanded={openFaq === 0} onClick={() => setOpenFaq(openFaq === 0 ? -1 : 0)}>
-                        <span className="font-display text-label-lg text-on-background">How does WebAtlas choose which websites get listed?</span>
-                        <span className={`w-8 h-8 rounded-full border border-border bg-surface flex items-center justify-center shrink-0 transition-transform duration-[150ms] ${openFaq === 0 ? 'rotate-45 text-primary' : 'text-text-secondary'}`} aria-hidden="true">
-                          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
-                        </span>
-                      </button>
-                      {openFaq === 0 && (
-                        <div className="px-lg pb-lg">
-                          <p className="font-body text-body-sm text-text-secondary max-w-2xl">Every site is opened, tested, and written up by an editor before it appears in the index. We look for clear utility, fast pages without dark-pattern popups, and work built by people who care about the craft of the web.</p>
-                        </div>
-                      )}
-                    </div>
-                    <div className={`border-b border-dashed border-border/80`}>
-                      <button type="button" className="w-full flex items-center justify-between gap-md p-lg text-left hover:bg-surface/70 transition-colors duration-[150ms]" aria-expanded={openFaq === 1} onClick={() => setOpenFaq(openFaq === 1 ? -1 : 1)}>
-                        <span className="font-display text-label-lg text-on-background">Are any listings sponsored or paid placements?</span>
-                        <span className={`w-8 h-8 rounded-full border border-border bg-surface flex items-center justify-center shrink-0 transition-transform duration-[150ms] ${openFaq === 1 ? 'rotate-45 text-primary' : 'text-text-secondary'}`} aria-hidden="true">
-                          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
-                        </span>
-                      </button>
-                      {openFaq === 1 && (
-                        <div className="px-lg pb-lg">
-                          <p className="font-body text-body-sm text-text-secondary max-w-2xl">No. You cannot buy a spot in Trending, Recently Added, or Curated Collections. Inclusion and ordering are strictly editorial so small independent sites sit alongside established tools on equal footing.</p>
-                        </div>
-                      )}
-                    </div>
-                    <div className={`border-b border-dashed border-border/80`}>
-                      <button type="button" className="w-full flex items-center justify-between gap-md p-lg text-left hover:bg-surface/70 transition-colors duration-[150ms]" aria-expanded={openFaq === 2} onClick={() => setOpenFaq(openFaq === 2 ? -1 : 2)}>
-                        <span className="font-display text-label-lg text-on-background">How can I suggest a website, tool, or community?</span>
-                        <span className={`w-8 h-8 rounded-full border border-border bg-surface flex items-center justify-center shrink-0 transition-transform duration-[150ms] ${openFaq === 2 ? 'rotate-45 text-primary' : 'text-text-secondary'}`} aria-hidden="true">
-                          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
-                        </span>
-                      </button>
-                      {openFaq === 2 && (
-                        <div className="px-lg pb-lg">
-                          <p className="font-body text-body-sm text-text-secondary max-w-2xl">Use the Submit Resource action in the header or footer and send the URL with a short note on why it is useful. We review submissions weekly and add qualifying sites to the next edition.</p>
-                        </div>
-                      )}
-                    </div>
-                    <div className={`border-b border-dashed border-border/80`}>
-                      <button type="button" className="w-full flex items-center justify-between gap-md p-lg text-left hover:bg-surface/70 transition-colors duration-[150ms]" aria-expanded={openFaq === 3} onClick={() => setOpenFaq(openFaq === 3 ? -1 : 3)}>
-                        <span className="font-display text-label-lg text-on-background">How often are links checked and new sites added?</span>
-                        <span className={`w-8 h-8 rounded-full border border-border bg-surface flex items-center justify-center shrink-0 transition-transform duration-[150ms] ${openFaq === 3 ? 'rotate-45 text-primary' : 'text-text-secondary'}`} aria-hidden="true">
-                          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
-                        </span>
-                      </button>
-                      {openFaq === 3 && (
-                        <div className="px-lg pb-lg">
-                          <p className="font-body text-body-sm text-text-secondary max-w-2xl">New resources are published daily in Recently Added, and automated checks verify every outbound link each week so dead domains or abandoned projects are archived cleanly.</p>
-                        </div>
-                      )}
-                    </div>
-                    <div className={`border-b border-dashed border-border/80`}>
-                      <button type="button" className="w-full flex items-center justify-between gap-md p-lg text-left hover:bg-surface/70 transition-colors duration-[150ms]" aria-expanded={openFaq === 4} onClick={() => setOpenFaq(openFaq === 4 ? -1 : 4)}>
-                        <span className="font-display text-label-lg text-on-background">Do I need an account to browse or save bookmarks?</span>
-                        <span className={`w-8 h-8 rounded-full border border-border bg-surface flex items-center justify-center shrink-0 transition-transform duration-[150ms] ${openFaq === 4 ? 'rotate-45 text-primary' : 'text-text-secondary'}`} aria-hidden="true">
-                          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
-                        </span>
-                      </button>
-                      {openFaq === 4 && (
-                        <div className="px-lg pb-lg">
-                          <p className="font-body text-body-sm text-text-secondary max-w-2xl">No account is required. You can browse every category, use instant search with the slash key, and bookmark sites directly in your browser.</p>
-                        </div>
-                      )}
-                    </div>
-                    <div className={''}>
-                      <button type="button" className="w-full flex items-center justify-between gap-md p-lg text-left hover:bg-surface/70 transition-colors duration-[150ms]" aria-expanded={openFaq === 5} onClick={() => setOpenFaq(openFaq === 5 ? -1 : 5)}>
-                        <span className="font-display text-label-lg text-on-background">What is the difference between Collections and Categories?</span>
-                        <span className={`w-8 h-8 rounded-full border border-border bg-surface flex items-center justify-center shrink-0 transition-transform duration-[150ms] ${openFaq === 5 ? 'rotate-45 text-primary' : 'text-text-secondary'}`} aria-hidden="true">
-                          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
-                        </span>
-                      </button>
-                      {openFaq === 5 && (
-                        <div className="px-lg pb-lg">
-                          <p className="font-body text-body-sm text-text-secondary max-w-2xl">Categories group resources by type, while Collections are curated lists grouped around a specific use case or topic.</p>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                </div>
+                ))}
               </div>
             </section>
-          </div>
-        </div>
-      {recentBlogs.length > 0 && (
-        <section className="bg-black border-t border-border/60">
-          <div className="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl py-2xl lg:py-3xl">
-            <div className="flex items-end justify-between gap-md mb-xl">
-              <div className="space-y-xs">
-                <p className="font-mono text-mono-xs text-primary uppercase tracking-wider">From the blog</p>
-                <h2 className="font-display text-display-lg-mobile sm:text-display-lg text-on-background">Recent blog posts</h2>
-                <p className="font-body text-body-md text-text-secondary max-w-2xl">Real notes and guides from WebAtlas.</p>
+
+            <section className="rounded-xl bg-surface-card/65 backdrop-blur-xl border border-border/70 p-gutter-lg flex flex-col gap-gutter-md">
+              <div className="flex items-center justify-between">
+                <h2 className="font-headline text-headline-sm text-on-surface">Curated Lists</h2>
+                <Link to="/collections" className="font-label text-label-sm text-on-surface-secondary hover:text-on-surface transition-colors">Browse</Link>
               </div>
-              <Link to="/blog" className="hidden sm:inline-flex items-center gap-xs font-label text-label-md text-primary hover:text-primary-hover transition-colors">
-                <span>View all posts</span>
-                <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
-              </Link>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-lg items-stretch">
-              {recentBlogs.map((post) => (
-                <Link key={post.id || post.slug} to={`/blog/${post.slug}`} className="group bg-surface border border-border hover:border-primary/50 rounded-2xl overflow-hidden flex flex-col transition-colors">
-                  <div className="aspect-[16/9] bg-surface-elevated overflow-hidden">
-                    {post.cover_image ? <img src={post.cover_image} alt={post.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" loading="lazy" /> : <div className="w-full h-full bg-surface-elevated" />}
+              <div className="flex flex-col gap-gutter-sm">
+                {(curatedLists.length ? curatedLists : [{ id: 'all', title: 'All resources', resourceIds: resources }]).map((c) => (
+                  <Link key={c.id} to={c.id === 'all' ? '/lists' : `/collections/${c.id}`} className="group flex items-center justify-between text-body-sm text-on-surface-secondary hover:text-on-surface transition-colors">
+                    <span className="truncate">{c.title}</span>
+                    <span className="font-mono text-mono-sm text-on-surface-secondary group-hover:text-on-surface shrink-0">{Array.isArray(c.resourceIds) ? c.resourceIds.length : 0}</span>
+                  </Link>
+                ))}
+              </div>
+            </section>
+
+            <section className="rounded-xl bg-surface-card/65 backdrop-blur-xl border border-border/70 p-gutter-lg flex flex-col gap-gutter-md">
+              <h2 className="font-headline text-headline-sm text-on-surface">Recent Notes</h2>
+              <div className="flex flex-col gap-gutter-md">
+                {recentNotes.map((item) => (
+                  <div key={item.id} className="flex items-start gap-2.5">
+                    <img src={resourceLogo(item)} alt="" className="w-6 h-6 rounded-full object-contain bg-surface-elevated border border-border/80 mt-0.5 shrink-0 p-0.5" loading="lazy" />
+                    <p className="text-body-sm text-on-surface-secondary leading-snug">
+                      <span className="text-on-surface font-medium">WebAtlas</span> added <Link to={`/resource/${item.id}`} className="text-neon-cyan hover:underline">{item.name}</Link>{item.description ? `: “${item.description.slice(0, 70)}${item.description.length > 70 ? '…' : ''}”` : ''} <span className="text-on-surface-secondary">· {timeLabel(item.date)}</span>
+                    </p>
                   </div>
-                  <div className="p-lg space-y-sm flex-1 flex flex-col">
-                    <div className="flex items-center gap-sm">
-                      {post.category && <span className="font-mono text-mono-xs px-2.5 py-0.5 rounded-full bg-accent-surface text-on-accent-surface border border-border">{post.category}</span>}
-                      {post.read_time && <span className="font-mono text-mono-xs text-text-secondary">{post.read_time}</span>}
-                    </div>
-                    <h3 className="font-display text-headline-sm text-on-surface group-hover:text-primary transition-colors text-balance">{post.title}</h3>
-                    {post.excerpt && <p className="font-body text-body-sm text-text-secondary line-clamp-2">{post.excerpt}</p>}
-                    <div className="pt-sm mt-auto flex items-center justify-between gap-sm border-t border-border/60">
-                      <span className="font-label text-label-md text-text-secondary">{post.author_name || 'WebAtlas'}</span>
-                      <span className="font-mono text-mono-xs text-text-secondary tabular-nums">{post.published_at ? new Date(post.published_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : ''}</span>
-                    </div>
-                  </div>
-                </Link>
-              ))}
-            </div>
-            <Link to="/blog" className="sm:hidden mt-lg inline-flex items-center gap-xs font-label text-label-md text-primary hover:text-primary-hover transition-colors">
-              <span>View all posts</span>
-              <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
-            </Link>
-          </div>
-        </section>
-      )}
+                ))}
+              </div>
+            </section>
+          </aside>
+        </div>
+      </div>
     </main>
   );
 }
+
 
 

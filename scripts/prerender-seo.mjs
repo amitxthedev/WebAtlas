@@ -1,7 +1,7 @@
 ﻿import fs from 'node:fs';
 import path from 'node:path';
 
-const SITE = 'https://webatlas.top';
+const SITE = (process.env.SITE_URL || process.env.WEBATLAS_SITE || 'https://webatlas.top').replace(/\/$/, '');
 const DIST = path.resolve('dist');
 const API = process.env.WEBATLAS_API || `${SITE}/api`;
 
@@ -272,5 +272,6 @@ function faqSchema(items) {
 
   console.log(`Prerendered ${count} routes to dist/`);
 })();
+
 
 

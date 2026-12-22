@@ -4,7 +4,7 @@ import { ArrowLeft } from 'lucide-react';
 import { useData } from '../context/DataContext';
 import ResourceCard from '../components/resources/ResourceCard';
 import NotFoundPage from './NotFoundPage';
-import SEO from '../components/SEO';
+import SEO, { SITE_URL } from '../components/SEO';
 
 export default function CategoryPage() {
   const { id: categoryId } = useParams();
@@ -27,11 +27,11 @@ export default function CategoryPage() {
   ];
   const jsonLd = [
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://webatlas.top/' },
-      { '@type': 'ListItem', position: 2, name: 'Categories', item: 'https://webatlas.top/categories' },
-      { '@type': 'ListItem', position: 3, name: category.name, item: `https://webatlas.top/categories/${category.id}` },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Categories', item: SITE_URL + '/categories' },
+      { '@type': 'ListItem', position: 3, name: category.name, item: SITE_URL + '/categories/' + category.id },
     ]},
-    { '@context': 'https://schema.org', '@type': 'ItemList', name: `${category.name} Resources`, itemListElement: list.slice(0,20).map((r,i)=>({ '@type':'ListItem', position:i+1, url:`https://webatlas.top/resource/${r.id}`, name:r.name })) },
+    { '@context': 'https://schema.org', '@type': 'ItemList', name: `${category.name} Resources`, itemListElement: list.slice(0,20).map((r,i)=>({ '@type':'ListItem', position:i+1, url: SITE_URL + '/resource/' + r.id, name:r.name })) },
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(f=>({ '@type':'Question', name:f.q, acceptedAnswer:{ '@type':'Answer', text:f.a } })) },
   ];
 
@@ -100,5 +100,6 @@ export default function CategoryPage() {
     </main>
   );
 }
+
 
 

@@ -1,7 +1,7 @@
-import { useEffect } from 'react';
+﻿import { useEffect } from 'react';
 
 const SITE_NAME = 'WebAtlas';
-const SITE_URL = 'https://webatlas.top';
+export const SITE_URL = (import.meta.env.VITE_SITE_URL || 'https://webatlas.top').replace(/\/$/, '');
 const DEFAULT_IMAGE = `${SITE_URL}/og-image.png`;
 const DEFAULT_DESCRIPTION = 'Discover useful websites, free online tools, AI resources, digital communities, and hidden corners of the internet worth knowing.';
 
