@@ -38,7 +38,7 @@ export default function Footer() {
 
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-md md:pt-xs">
             <Link to="/new" className="inline-flex items-center gap-xs bg-surface text-on-surface border border-border hover:border-text-muted hover:bg-surface-elevated px-md py-1.5 rounded-full font-label text-label-md transition-colors duration-[150ms]">
-              <span>Weekly Digest</span>
+              <span>New resources</span>
             </Link>
             <Link to="/submit" className="group inline-flex items-center gap-sm bg-primary text-on-primary hover:bg-primary-hover pl-md pr-1.5 py-1.5 rounded-full font-label text-label-md shadow-[inset_0_1px_0_rgba(255,255,255,0.45)] transition-all duration-[150ms]">
               <span>Submit Resource</span>
@@ -64,7 +64,7 @@ export default function Footer() {
               </li>
               <li><Link to="/collections" className="font-body text-body-sm text-text-secondary hover:text-on-background transition-colors">Curated Collections</Link></li>
               <li><Link to="/communities" className="font-body text-body-sm text-text-secondary hover:text-on-background transition-colors">Communities</Link></li>
-              <li><a href="#voices" className="font-body text-body-sm text-text-secondary hover:text-on-background transition-colors">Reader Notes</a></li>
+              
             </ul>
           </div>
 
