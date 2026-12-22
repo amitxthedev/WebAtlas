@@ -4,8 +4,8 @@ import { useConsent } from '../../hooks/useConsent.js';
 export default function Footer() {
   const { openPreferences } = useConsent();
   return (
-    <footer className="relative z-10 bg-surface-secondary/70 backdrop-blur-xl py-gutter-xl px-page-mobile lg:px-page-desktop mt-gutter-xl border-t border-border/40">
-      <div className="max-w-[1344px] mx-auto flex flex-col gap-gutter-lg">
+    <footer className="relative z-10 border-t border-border/40 bg-surface-secondary/40 backdrop-blur-xl mt-auto">
+      <div className="max-w-[1344px] mx-auto px-page-mobile lg:px-page-desktop py-gutter-xl flex flex-col gap-gutter-lg">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-lg">
           <div className="flex items-center gap-gutter-md">
             <span className="font-headline text-headline-sm text-on-surface">WebAtlas Showcase</span>
@@ -32,3 +32,4 @@ export default function Footer() {
     </footer>
   );
 }
+
