@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+﻿import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, Compass, Globe, Search, Bookmark, ChevronDown, Radio } from 'lucide-react';
 import { resourceLogo, resourcePreview } from '../utils/image';
@@ -30,11 +30,7 @@ function Avatar({ name, src, className = 'w-6 h-6' }) {
 export default function HomePage() {
   const { resources, collections, loading, error } = useData();
   const communities = resources.filter((r) => r.category === 'communities-forums' || r.categoryLabel === 'Communities & Forums' || r.category_id === 'communities-forums');
-  const testimonials = [
-  { name: 'Aarav Mehta', role: 'Indie Builder', avatar: '/images/avatars/avatar-1.png', quote: 'WebAtlas feels like the old internet in the best way. I keep finding tools I would never see on social feeds.', resource: 'Developer Tools' },
-  { name: 'Sara Lin', role: 'Product Designer', avatar: '/images/avatars/avatar-2.png', quote: 'The collections are genuinely useful. Clean picks, no spam, and the descriptions actually help me decide what to open.', resource: 'Design & UI' },
-  { name: 'Rohan Patel', role: 'Student & Maker', avatar: '/images/avatars/avatar-3.png', quote: 'I use it to discover learning resources and communities. It saves me hours of random searching.', resource: 'Learning & Courses' },
-];
+
   const getTrendingResources = () => {
     const featured = resources.filter((r) => r.featured);
     return (featured.length ? featured : resources).slice(0, 8);
@@ -307,53 +303,39 @@ export default function HomePage() {
               {/* 1. Far-Left Tall Step: Editorial Feature + Globe */}
               <div className="animate-preview-1 relative min-w-[82%] sm:min-w-0 snap-center lg:col-span-3 rounded-2xl sm:rounded-t-xl sm:rounded-b-none border border-border sm:border-b-0 shadow-2xl overflow-hidden min-h-[220px] lg:min-h-[285px] flex flex-col justify-between bg-surface" style={{ backgroundImage: 'linear-gradient(165deg, rgba(27, 38, 23, 0.55) 0%, rgba(16, 19, 16, 0.96) 55%, rgba(8, 10, 9, 1) 100%)' }}>
                 <div className="relative z-10 p-md lg:p-lg space-y-xs">
-                  <h2 className="font-display text-headline-md text-on-background tracking-tight">The good parts of the internet.</h2>
-                  <p className="font-body text-body-sm text-text-secondary leading-relaxed">Quiet tools, thoughtful blogs, and useful websites you rarely find in a feed.</p>
+                  <h2 className="font-display text-headline-md text-on-background tracking-tight">Useful corners of the web.</h2>
+                  <p className="font-body text-body-sm text-text-secondary leading-relaxed">Small tools, good websites, and resources people actually come back to.</p>
                 </div>
                 <div className="relative z-10 h-28 sm:h-32 overflow-hidden flex items-end justify-end pr-md">
                   <img src="/images/earth.png" alt="" className="w-36 h-36 rounded-full object-cover translate-y-10 scale-110 mix-blend-screen" loading="lazy" />
                 </div>
               </div>
 
-              {/* 2. Inner-Left Mid Step: Clean Editorial Quote */}
+              {/* 2. Inner-Left Mid Step: Editorial Note */}
               <div className="animate-preview-2 relative min-w-[72%] sm:min-w-0 snap-center lg:col-span-2 rounded-2xl sm:rounded-t-xl sm:rounded-b-none border border-border sm:border-b-0 shadow-xl overflow-hidden min-h-[190px] lg:min-h-[210px] flex flex-col justify-between p-md bg-surface-elevated">
-                <div className="relative z-10 space-y-xs">
-                  <span className="font-display text-xl leading-none text-primary block" aria-hidden="true">“</span>
-                  <p className="font-body text-body-sm text-on-surface-elevated leading-relaxed text-balance">Every Monday I open three tabs from here before checking email.</p>
+                <div className="relative z-10 space-y-sm">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-primary">From WebAtlas</p>
+                  <p className="font-body text-body-sm text-on-surface-elevated leading-relaxed text-balance">We pick tools that are useful, easy to try, and worth saving for later.</p>
                 </div>
-                <div className="relative z-10 flex items-center gap-sm pt-sm border-t border-border">
-                  <img src="/images/avatars/avatar-2.png" alt="" className="w-6 h-6 rounded-full object-cover shrink-0" loading="lazy" />
-                  <div className="min-w-0">
-                    <p className="font-label text-label-md text-on-surface-elevated leading-tight">Maya Lin</p>
-                    <p className="font-mono text-mono-xs text-text-secondary">UI Designer</p>
-                  </div>
+                <div className="relative z-10 pt-sm border-t border-border">
+                  <p className="font-mono text-mono-xs text-text-secondary">Curated by hand</p>
                 </div>
               </div>
 
-              {/* 3. Center-Bottom Low Step: Community Voices */}
+              {/* 3. Center-Bottom Low Step: Community */}
               <div className="animate-preview-3 relative min-w-[68%] sm:min-w-0 snap-center lg:col-span-2 rounded-2xl sm:rounded-t-xl sm:rounded-b-none border border-border sm:border-b-0 shadow-xl overflow-hidden min-h-[170px] lg:min-h-[145px] flex flex-col justify-between p-md bg-surface">
                 <div className="relative z-10 space-y-xs">
-                  <h2 className="font-display text-headline-sm text-on-surface tracking-tight">Shared by people</h2>
-                  <p className="font-body text-body-sm text-text-secondary">Designers, devs, and curious minds.</p>
-                </div>
-                <div className="relative z-10 flex items-center justify-between gap-sm pt-xs mt-xs border-t border-border">
-                  <div className="flex items-center -space-x-2 shrink-0" aria-hidden="true">
-                    <img src="/images/avatars/avatar-1.png" alt="" className="w-6 h-6 rounded-full object-cover ring-2 ring-surface" loading="lazy" />
-                    <img src="/images/avatars/avatar-2.png" alt="" className="w-6 h-6 rounded-full object-cover ring-2 ring-surface" loading="lazy" />
-                    <img src="/images/avatars/avatar-3.png" alt="" className="w-6 h-6 rounded-full object-cover ring-2 ring-surface" loading="lazy" />
-                  </div>
-                  <span className="inline-flex items-center gap-xs font-mono text-mono-xs text-primary bg-accent-surface border border-border px-sm py-0.5 rounded-full shrink-0">
-                    <span className="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true"></span>
-                    Daily
-                  </span>
+                  <h2 className="font-display text-headline-sm text-on-surface tracking-tight">Made for curious people</h2>
+                  <p className="font-body text-body-sm text-text-secondary">For builders, students, designers, and anyone who likes finding good stuff online.</p>
                 </div>
               </div>
 
-              {/* 4. Inner-Right Mid Step: Worth a Tab + Mini Sketch Preview */}
+              {/* 4. Inner-Right Mid Step: Quick Pick */}
               <div className="animate-preview-4 relative min-w-[72%] sm:min-w-0 snap-center lg:col-span-2 rounded-2xl sm:rounded-t-xl sm:rounded-b-none border border-border sm:border-b-0 shadow-xl overflow-hidden min-h-[190px] lg:min-h-[210px] flex flex-col justify-between p-md bg-surface-elevated">
                 <div className="relative z-10 space-y-xs">
-                  <h2 className="font-display text-headline-sm text-on-surface-elevated tracking-tight">Worth a tab</h2>
-                  <p className="font-body text-body-sm text-text-secondary">Tested and written up by hand.</p>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-text-secondary">One to try</p>
+                  <h2 className="font-display text-headline-sm text-on-surface-elevated tracking-tight">Excalidraw</h2>
+                  <p className="font-body text-body-sm text-text-secondary">A simple whiteboard for sketches, diagrams, and quick ideas.</p>
                 </div>
                 <div className="relative z-10 mt-xs bg-background border border-border rounded-lg p-sm space-y-xs">
                   <div className="h-12 rounded-sm bg-surface border border-border/70 flex items-center justify-center px-sm" aria-hidden="true">
@@ -365,7 +347,7 @@ export default function HomePage() {
                     </svg>
                   </div>
                   <div className="flex items-center justify-between gap-xs">
-                    <span className="font-label text-label-md text-on-background truncate">Excalidraw</span>
+                    <span className="font-label text-label-md text-on-background truncate">excalidraw.com</span>
                     <span className="font-mono text-mono-xs text-primary shrink-0">Free</span>
                   </div>
                 </div>
@@ -374,8 +356,8 @@ export default function HomePage() {
               {/* 5. Far-Right Tall Step: Directory Picks */}
               <div className="animate-preview-5 relative min-w-[82%] sm:min-w-0 snap-center sm:col-span-2 lg:col-span-3 rounded-2xl sm:rounded-t-xl sm:rounded-b-none border border-border sm:border-b-0 shadow-2xl overflow-hidden min-h-[220px] lg:min-h-[285px] flex flex-col justify-between p-md lg:p-lg bg-surface" style={{ backgroundImage: 'linear-gradient(195deg, rgba(27, 38, 23, 0.55) 0%, rgba(16, 19, 16, 0.96) 55%, rgba(8, 10, 9, 1) 100%)' }}>
                 <div className="relative z-10 space-y-xs">
-                  <h2 className="font-display text-headline-md text-on-background tracking-tight">Find what you didn’t know existed.</h2>
-                  <p className="font-body text-body-sm text-text-secondary leading-relaxed">Browse free browser utilities, indie search engines, and open type foundries—without a single ad.</p>
+                  <h2 className="font-display text-headline-md text-on-background tracking-tight">Find what you didnâ€™t know existed.</h2>
+                  <p className="font-body text-body-sm text-text-secondary leading-relaxed">Browse free tools, indie websites, and useful resources without digging through noisy results.</p>
                 </div>
                 <div className="relative z-10 mt-sm bg-background/90 border border-border rounded-lg p-sm space-y-xs">
                   <div className="flex items-center justify-between gap-sm">
@@ -572,7 +554,7 @@ export default function HomePage() {
                           <p className="font-body text-body-sm text-text-secondary">{item.description}</p>
                         </div>
                         <div className="flex items-center justify-between gap-sm pt-sm">
-                          <span className="font-body text-body-sm text-text-secondary">{item.domain} · {item.date}</span>
+                          <span className="font-body text-body-sm text-text-secondary">{item.domain} Â· {item.date}</span>
                           <div className="flex items-center gap-xs shrink-0">
                             <span className="font-label text-label-md text-text-secondary bg-background border border-border px-2.5 py-0.5 rounded-full">{item.pricing}</span>
                             <button type="button" aria-label={`Save ${item.name}`} onClick={() => toggleSaved(item.id)} className={`inline-flex items-center justify-center w-7 h-7 rounded-full transition-colors duration-[150ms] ${isSaved(item.id) ? 'text-primary' : 'text-text-muted hover:text-primary'}`}>
@@ -686,214 +668,6 @@ export default function HomePage() {
               </div>
             </section>
 
-            {/* 9F. Readers & Builders (Masonry Community Voices) — Stitch */}
-            <section id="voices" className="py-2xl lg:py-3xl bg-black border-b border-dashed border-border/80">
-              <div className="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl">
-                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-md mb-xl">
-                  <div className="max-w-xl space-y-xs">
-                    <h2 className="font-display text-headline-lg text-on-background tracking-tight text-balance">
-                      Notes from readers &amp; builders
-                    </h2>
-                    <p className="font-body text-body-md text-text-secondary text-pretty">
-                      What designers, engineers, and independent researchers say about finding tools here.
-                    </p>
-                  </div>
-                  <Link to="/submit" className="group inline-flex items-center gap-sm bg-surface text-on-surface border border-border hover:border-text-muted hover:bg-surface-elevated pl-md pr-1.5 py-1.5 rounded-full font-label text-label-md shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] transition-all duration-[150ms] self-start sm:self-auto shrink-0">
-                    <span>Share a site</span>
-                    <span className="w-6 h-6 rounded-full bg-surface-elevated border border-border text-primary flex items-center justify-center shrink-0 transition-transform duration-[150ms] group-hover:translate-x-0.5">
-                      <ArrowRight className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
-                    </span>
-                  </Link>
-                </div>
-
-                <div className="border border-dashed border-border/80 rounded-2xl overflow-hidden">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 items-stretch">
-                    {/* Column 1 */}
-                    <div className="flex flex-col border-b sm:border-r lg:border-b-0 border-dashed border-border/80">
-                      <div className="p-md sm:p-lg border-b border-dashed border-border/80">
-                        <article className="rounded-xl border border-border bg-surface p-lg hover:border-text-muted transition-colors duration-[220ms] flex flex-col gap-md">
-                          <div className="flex items-center gap-sm">
-                            <img src="/images/avatars/voice_pfp_1.jpg" alt="Ananya Patel" className="w-10 h-10 rounded-full object-cover border border-border shrink-0" loading="lazy" />
-                            <div className="min-w-0 flex-1">
-                              <div className="flex items-center gap-1">
-                                <span className="font-label text-label-lg text-on-surface truncate">Ananya Patel</span>
-                                <svg viewBox="0 0 22 22" className="w-4 h-4 shrink-0" aria-label="Verified"><path fill="#1D9BF0" d="M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.969.854-1.24 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.688-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.606-.274 1.263-.144 1.896.13.634.433 1.218.877 1.688.47.443 1.054.747 1.687.878.633.132 1.29.084 1.897-.136.274.586.705 1.084 1.246 1.439.54.354 1.17.551 1.816.569.647-.016 1.276-.213 1.817-.567s.972-.854 1.245-1.44c.604.239 1.266.296 1.903.164.636-.132 1.22-.447 1.68-.907.46-.46.776-1.044.908-1.681s.075-1.299-.165-1.903c.586-.274 1.084-.705 1.439-1.246.354-.54.551-1.17.569-1.816z"></path><path fill="#FFFFFF" d="M9.662 14.85l-3.429-3.428 1.293-1.302 2.072 2.072 4.4-4.794 1.347 1.246z"></path></svg>
-                              </div>
-                              <p className="font-mono text-mono-xs text-text-secondary truncate">@ananyap_</p>
-                            </div>
-                          </div>
-                          <p className="font-body text-body-sm text-text-secondary text-pretty">
-                            Found <span className="text-on-surface">Fontshare</span> and <span className="text-on-surface">Standard Ebooks</span> in the same afternoon. My browser bookmarks finally feel like a library instead of an algorithm.
-                          </p>
-                          <span className="font-mono text-mono-xs text-text-secondary bg-background border border-border px-2.5 py-0.5 rounded-full w-fit">Saved 18 resources</span>
-                        </article>
-                      </div>
-                      <div className="p-md sm:p-lg border-b border-dashed border-border/80">
-                        <article className="rounded-xl border border-border bg-surface p-lg hover:border-text-muted transition-colors duration-[220ms] flex flex-col gap-md">
-                          <div className="flex items-center gap-sm">
-                            <img src="/images/avatars/voice_pfp_2.jpg" alt="Omar Hassan" className="w-10 h-10 rounded-full object-cover border border-border shrink-0" loading="lazy" />
-                            <div className="min-w-0 flex-1">
-                              <span className="font-label text-label-lg text-on-surface truncate block">Omar Hassan</span>
-                              <p className="font-mono text-mono-xs text-text-secondary truncate">@omarhassan</p>
-                            </div>
-                          </div>
-                          <p className="font-body text-body-sm text-text-secondary text-pretty">Cleanest directory on the web right now.</p>
-                          <span className="font-mono text-mono-xs text-text-secondary bg-background border border-border px-2.5 py-0.5 rounded-full w-fit">Design Systems</span>
-                        </article>
-                      </div>
-                      <div className="p-md sm:p-lg flex-1">
-                        <article className="rounded-xl border border-border bg-surface p-lg hover:border-text-muted transition-colors duration-[220ms] flex flex-col gap-md">
-                          <div className="flex items-center gap-sm">
-                            <img src="/images/avatars/voice_pfp_3.jpg" alt="Amara Osei" className="w-10 h-10 rounded-full object-cover border border-border shrink-0" loading="lazy" />
-                            <div className="min-w-0 flex-1">
-                              <div className="flex items-center gap-1">
-                                <span className="font-label text-label-lg text-on-surface truncate">Amara Osei</span>
-                                <svg viewBox="0 0 22 22" className="w-4 h-4 shrink-0" aria-label="Verified"><path fill="#1D9BF0" d="M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.969.854-1.24 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.688-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.606-.274 1.263-.144 1.896.13.634.433 1.218.877 1.688.47.443 1.054.747 1.687.878.633.132 1.29.084 1.897-.136.274.586.705 1.084 1.246 1.439.54.354 1.17.551 1.816.569.647-.016 1.276-.213 1.817-.567s.972-.854 1.245-1.44c.604.239 1.266.296 1.903.164.636-.132 1.22-.447 1.68-.907.46-.46.776-1.044.908-1.681s.075-1.299-.165-1.903c.586-.274 1.084-.705 1.439-1.246.354-.54.551-1.17.569-1.816z"></path><path fill="#FFFFFF" d="M9.662 14.85l-3.429-3.428 1.293-1.302 2.072 2.072 4.4-4.794 1.347 1.246z"></path></svg>
-                              </div>
-                              <p className="font-mono text-mono-xs text-text-secondary truncate">@amaraosei</p>
-                            </div>
-                          </div>
-                          <p className="font-body text-body-sm text-text-secondary text-pretty">
-                            Every time I start a new project I check the Zero-Tracking Utilities collection first. No paywalls, no popups, just tools that work.
-                          </p>
-                          <span className="font-mono text-mono-xs text-text-secondary bg-background border border-border px-2.5 py-0.5 rounded-full w-fit">Product Engineer</span>
-                        </article>
-                      </div>
-                    </div>
-
-                    {/* Column 2 */}
-                    <div className="flex flex-col border-b lg:border-b-0 lg:border-r border-dashed border-border/80">
-                      <div className="p-md sm:p-lg border-b border-dashed border-border/80">
-                        <article className="rounded-xl border border-border bg-surface p-lg hover:border-text-muted transition-colors duration-[220ms] flex flex-col gap-md">
-                          <div className="flex items-center gap-sm">
-                            <img src="/images/avatars/voice_pfp_4.jpg" alt="Liam O'Connor" className="w-10 h-10 rounded-full object-cover border border-border shrink-0" loading="lazy" />
-                            <div className="min-w-0 flex-1">
-                              <div className="flex items-center gap-1">
-                                <span className="font-label text-label-lg text-on-surface truncate">Liam O'Connor</span>
-                                <svg viewBox="0 0 22 22" className="w-4 h-4 shrink-0" aria-label="Verified"><path fill="#1D9BF0" d="M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.969.854-1.24 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.688-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.606-.274 1.263-.144 1.896.13.634.433 1.218.877 1.688.47.443 1.054.747 1.687.878.633.132 1.29.084 1.897-.136.274.586.705 1.084 1.246 1.439.54.354 1.17.551 1.816.569.647-.016 1.276-.213 1.817-.567s.972-.854 1.245-1.44c.604.239 1.266.296 1.903.164.636-.132 1.22-.447 1.68-.907.46-.46.776-1.044.908-1.681s.075-1.299-.165-1.903c.586-.274 1.084-.705 1.439-1.246.354-.54.551-1.17.569-1.816z"></path><path fill="#FFFFFF" d="M9.662 14.85l-3.429-3.428 1.293-1.302 2.072 2.072 4.4-4.794 1.347 1.246z"></path></svg>
-                              </div>
-                              <p className="font-mono text-mono-xs text-text-secondary truncate">@liamoconnor</p>
-                            </div>
-                          </div>
-                          <p className="font-body text-body-sm text-text-secondary text-pretty">
-                            <span className="text-on-surface">Hundred Rabbits</span> and <span className="text-on-surface">Marginalia</span> alone made this worth bookmarking. Half the sites I actually enjoy reading came from scrolling here on a Sunday morning.
-                          </p>
-                          <span className="font-mono text-mono-xs text-text-secondary bg-background border border-border px-2.5 py-0.5 rounded-full w-fit">Hidden Discoveries</span>
-                        </article>
-                      </div>
-                      <div className="p-md sm:p-lg flex-1">
-                        <article className="rounded-xl border border-border bg-surface p-lg hover:border-text-muted transition-colors duration-[220ms] flex flex-col gap-md">
-                          <div className="flex items-center gap-sm">
-                            <img src="/images/avatars/voice_pfp_5.jpg" alt="Mila Novak" className="w-10 h-10 rounded-full object-cover border border-border shrink-0" loading="lazy" />
-                            <div className="min-w-0 flex-1">
-                              <span className="font-label text-label-lg text-on-surface truncate block">Mila Novak</span>
-                              <p className="font-mono text-mono-xs text-text-secondary truncate">@milanovak</p>
-                            </div>
-                          </div>
-                          <p className="font-body text-body-sm text-text-secondary text-pretty">
-                            I keep WebAtlas pinned next to <span className="text-on-surface">Are.na</span>. Having real site favicons, short human notes, and zero sponsored placements makes a huge difference when researching.
-                          </p>
-                          <span className="font-mono text-mono-xs text-text-secondary bg-background border border-border px-2.5 py-0.5 rounded-full w-fit">Editorial Researcher</span>
-                        </article>
-                      </div>
-                    </div>
-
-                    {/* Column 3 */}
-                    <div className="flex flex-col border-b sm:border-b-0 sm:border-r border-dashed border-border/80">
-                      <div className="p-md sm:p-lg border-b border-dashed border-border/80">
-                        <article className="rounded-xl border border-border bg-surface p-lg hover:border-text-muted transition-colors duration-[220ms] flex flex-col gap-md">
-                          <div className="flex items-center gap-sm">
-                            <img src="/images/avatars/voice_pfp_6.jpg" alt="Daniel Park" className="w-10 h-10 rounded-full object-cover border border-border shrink-0" loading="lazy" />
-                            <div className="min-w-0 flex-1">
-                              <div className="flex items-center gap-1">
-                                <span className="font-label text-label-lg text-on-surface truncate">Daniel Park</span>
-                                <svg viewBox="0 0 22 22" className="w-4 h-4 shrink-0" aria-label="Verified"><path fill="#1D9BF0" d="M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.969.854-1.24 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.688-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.606-.274 1.263-.144 1.896.13.634.433 1.218.877 1.688.47.443 1.054.747 1.687.878.633.132 1.29.084 1.897-.136.274.586.705 1.084 1.246 1.439.54.354 1.17.551 1.816.569.647-.016 1.276-.213 1.817-.567s.972-.854 1.245-1.44c.604.239 1.266.296 1.903.164.636-.132 1.22-.447 1.68-.907.46-.46.776-1.044.908-1.681s.075-1.299-.165-1.903c.586-.274 1.084-.705 1.439-1.246.354-.54.551-1.17.569-1.816z"></path><path fill="#FFFFFF" d="M9.662 14.85l-3.429-3.428 1.293-1.302 2.072 2.072 4.4-4.794 1.347 1.246z"></path></svg>
-                              </div>
-                              <p className="font-mono text-mono-xs text-text-secondary truncate">@dpark_ui</p>
-                            </div>
-                          </div>
-                          <p className="font-body text-body-sm text-text-secondary text-pretty">
-                            Finally a place where indie tools like <span className="text-on-surface">Val Town</span> and <span className="text-on-surface">tldraw</span> sit right next to quiet personal archives.
-                          </p>
-                          <span className="font-mono text-mono-xs text-text-secondary bg-background border border-border px-2.5 py-0.5 rounded-full w-fit">Software Engineer</span>
-                        </article>
-                      </div>
-                      <div className="p-md sm:p-lg border-b border-dashed border-border/80">
-                        <article className="rounded-xl border border-border bg-surface p-lg hover:border-text-muted transition-colors duration-[220ms] flex flex-col gap-md">
-                          <div className="flex items-center gap-sm">
-                            <img src="/images/avatars/voice_pfp_7.jpg" alt="Hannah Meyer" className="w-10 h-10 rounded-full object-cover border border-border shrink-0" loading="lazy" />
-                            <div className="min-w-0 flex-1">
-                              <div className="flex items-center gap-1">
-                                <span className="font-label text-label-lg text-on-surface truncate">Hannah Meyer</span>
-                                <svg viewBox="0 0 22 22" className="w-4 h-4 shrink-0" aria-label="Verified"><path fill="#1D9BF0" d="M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.969.854-1.24 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.688-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.606-.274 1.263-.144 1.896.13.634.433 1.218.877 1.688.47.443 1.054.747 1.687.878.633.132 1.29.084 1.897-.136.274.586.705 1.084 1.246 1.439.54.354 1.17.551 1.816.569.647-.016 1.276-.213 1.817-.567s.972-.854 1.245-1.44c.604.239 1.266.296 1.903.164.636-.132 1.22-.447 1.68-.907.46-.46.776-1.044.908-1.681s.075-1.299-.165-1.903c.586-.274 1.084-.705 1.439-1.246.354-.54.551-1.17.569-1.816z"></path><path fill="#FFFFFF" d="M9.662 14.85l-3.429-3.428 1.293-1.302 2.072 2.072 4.4-4.794 1.347 1.246z"></path></svg>
-                              </div>
-                              <p className="font-mono text-mono-xs text-text-secondary truncate">@hmeyer</p>
-                            </div>
-                          </div>
-                          <p className="font-body text-body-sm text-text-secondary text-pretty">
-                            Sent the <span className="text-on-surface">Quiet Writing Spaces</span> collection to our whole studio. Three of us switched our daily notes setup the same week because everything listed is actually usable.
-                          </p>
-                          <span className="font-mono text-mono-xs text-text-secondary bg-background border border-border px-2.5 py-0.5 rounded-full w-fit">Type &amp; Print</span>
-                        </article>
-                      </div>
-                      <div className="p-md sm:p-lg flex-1">
-                        <article className="rounded-xl border border-border bg-surface p-lg hover:border-text-muted transition-colors duration-[220ms] flex flex-col gap-md">
-                          <div className="flex items-center gap-sm">
-                            <img src="/images/avatars/voice_pfp_8.jpg" alt="Mateo Silva" className="w-10 h-10 rounded-full object-cover border border-border shrink-0" loading="lazy" />
-                            <div className="min-w-0 flex-1">
-                              <span className="font-label text-label-lg text-on-surface truncate block">Mateo Silva</span>
-                              <p className="font-mono text-mono-xs text-text-secondary truncate">@mateosilva</p>
-                            </div>
-                          </div>
-                          <p className="font-body text-body-sm text-text-secondary text-pretty">
-                            No tracking, no SEO listicles, just good taste.
-                          </p>
-                          <span className="font-mono text-mono-xs text-text-secondary bg-background border border-border px-2.5 py-0.5 rounded-full w-fit">IndieWeb</span>
-                        </article>
-                      </div>
-                    </div>
-
-                    {/* Column 4 */}
-                    <div className="flex flex-col">
-                      <div className="p-md sm:p-lg border-b border-dashed border-border/80">
-                        <article className="rounded-xl border border-border bg-surface p-lg hover:border-text-muted transition-colors duration-[220ms] flex flex-col gap-md">
-                          <div className="flex items-center gap-sm">
-                            <img src="/images/avatars/voice_pfp_9.jpg" alt="Rachel Kim" className="w-10 h-10 rounded-full object-cover border border-border shrink-0" loading="lazy" />
-                            <div className="min-w-0 flex-1">
-                              <div className="flex items-center gap-1">
-                                <span className="font-label text-label-lg text-on-surface truncate">Rachel Kim</span>
-                                <svg viewBox="0 0 22 22" className="w-4 h-4 shrink-0" aria-label="Verified"><path fill="#1D9BF0" d="M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.969.854-1.24 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.688-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.606-.274 1.263-.144 1.896.13.634.433 1.218.877 1.688.47.443 1.054.747 1.687.878.633.132 1.29.084 1.897-.136.274.586.705 1.084 1.246 1.439.54.354 1.17.551 1.816.569.647-.016 1.276-.213 1.817-.567s.972-.854 1.245-1.44c.604.239 1.266.296 1.903.164.636-.132 1.22-.447 1.68-.907.46-.46.776-1.044.908-1.681s.075-1.299-.165-1.903c.586-.274 1.084-.705 1.439-1.246.354-.54.551-1.17.569-1.816z"></path><path fill="#FFFFFF" d="M9.662 14.85l-3.429-3.428 1.293-1.302 2.072 2.072 4.4-4.794 1.347 1.246z"></path></svg>
-                              </div>
-                              <p className="font-mono text-mono-xs text-text-secondary truncate">@rachelkim</p>
-                            </div>
-                          </div>
-                          <p className="font-body text-body-sm text-text-secondary text-pretty">
-                            <span className="text-on-surface">WindowSwap</span> and <span className="text-on-surface">Radio Garden</span> got me through two months of late-night thesis writing. Glad to see them curated properly.
-                          </p>
-                          <span className="font-mono text-mono-xs text-text-secondary bg-background border border-border px-2.5 py-0.5 rounded-full w-fit">Architecture</span>
-                        </article>
-                      </div>
-                      <div className="p-md sm:p-lg flex-1">
-                        <article className="rounded-xl border border-border bg-surface p-lg hover:border-text-muted transition-colors duration-[220ms] flex flex-col gap-md">
-                          <div className="flex items-center gap-sm">
-                            <img src="/images/avatars/voice_pfp_10.jpg" alt="Toby Jenkins" className="w-10 h-10 rounded-full object-cover border border-border shrink-0" loading="lazy" />
-                            <div className="min-w-0 flex-1">
-                              <span className="font-label text-label-lg text-on-surface truncate block">Toby Jenkins</span>
-                              <p className="font-mono text-mono-xs text-text-secondary truncate">@tobyjenkins</p>
-                            </div>
-                          </div>
-                          <p className="font-body text-body-sm text-text-secondary text-pretty">
-                            Every link feels like a friend slid a sticky note across the desk. Rare to find a directory where someone clearly tested the sites before listing them.
-                          </p>
-                          <span className="font-mono text-mono-xs text-text-secondary bg-background border border-border px-2.5 py-0.5 rounded-full w-fit">Frontend Craft</span>
-                        </article>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </section>
-
             {/* FAQ (Stitch) */}
             <section id="faq" className="py-2xl lg:py-3xl bg-black border-b border-dashed border-border/80 scroll-mt-20 reveal scroll-float">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
@@ -989,7 +763,7 @@ export default function HomePage() {
                       </button>
                       {openFaq === 5 && (
                         <div className="px-lg pb-lg">
-                          <p className="font-body text-body-sm text-text-secondary max-w-2xl">Categories group resources by type, while Collections are hand-picked thematic lists curated by editors for a specific use case or mood.</p>
+                          <p className="font-body text-body-sm text-text-secondary max-w-2xl">Categories group resources by type, while Collections are curated lists grouped around a specific use case or topic.</p>
                         </div>
                       )}
                     </div>
@@ -1044,3 +818,5 @@ export default function HomePage() {
     </main>
   );
 }
+
+
