@@ -4,6 +4,8 @@ import AdminLayout from './components/admin/AdminLayout';
 import ProtectedAdminRoute from './components/admin/ProtectedAdminRoute';
 import GoogleOneTap from './components/auth/GoogleOneTap';
 import BlogSiteLayout from './components/blog/BlogSiteLayout';
+import ScrollToTop from './components/common/ScrollToTop';
+import RouteLoadingBar from './components/common/RouteLoadingBar';
 import HomePage from './pages/HomePage';
 import AllListsPage from './pages/AllListsPage';
 import ResourceDetailPage from './pages/ResourceDetailPage';
@@ -59,6 +61,8 @@ export default function App() {
   return (
     <>
       <GoogleOneTap />
+      <ScrollToTop />
+      <RouteLoadingBar />
       <Routes>
       <Route path="/admin/login" element={<AdminLoginPage />} />
       <Route path="/admin/reset-password" element={<AdminResetPasswordPage />} />
