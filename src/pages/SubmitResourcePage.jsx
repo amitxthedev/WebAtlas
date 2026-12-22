@@ -3,10 +3,12 @@ import { Link } from 'react-router-dom';
 import { ArrowLeft, Check } from 'lucide-react';
 import { api } from '../utils/api.js';
 import SEO from '../components/SEO';
+import { useAuth } from '../context/AuthContext.jsx';
 
 const initial = { name: '', url: '', category: '', pricing: 'Free', description: '', email: '' };
 
 export default function SubmitResourcePage() {
+  const { user } = useAuth();
   const [form, setForm] = useState(initial);
   const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
@@ -80,7 +82,16 @@ export default function SubmitResourcePage() {
 
             <div className="lg:col-span-7">
               <div className="border border-dashed border-border/80 rounded-2xl bg-surface/30 p-lg sm:p-xl">
-                {submitted ? (
+                {!user ? (
+                  <div className="py-xl text-center max-w-md mx-auto">
+                    <h2 className="font-display text-headline-lg text-on-background mb-sm">Sign in to submit</h2>
+                    <p className="font-body text-body-md text-text-secondary mb-xl">You need an account to submit a website. This helps us review submissions and prevent spam.</p>
+                    <div className="flex flex-wrap items-center justify-center gap-md">
+                      <Link to="/account" className="inline-flex items-center gap-sm bg-primary text-on-primary hover:bg-primary-hover px-lg py-2 rounded-full font-label text-label-md transition-colors duration-[150ms]">Sign in</Link>
+                      <Link to="/lists" className="inline-flex items-center gap-sm bg-surface text-on-surface border border-border hover:border-text-muted hover:bg-surface-elevated px-lg py-2 rounded-full font-label text-label-md transition-all duration-[150ms]">Browse directory</Link>
+                    </div>
+                  </div>
+                ) : submitted ? (
                   <div className="py-xl text-center">
                     <div className="w-12 h-12 rounded-full bg-accent-surface border border-primary/30 text-primary flex items-center justify-center mx-auto mb-md">
                       <Check className="w-5 h-5" strokeWidth={1.8} aria-hidden="true" />
