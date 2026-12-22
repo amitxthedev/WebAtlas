@@ -146,7 +146,7 @@ export default function SubmitResourcePage() {
                       </button>
                       <p className="font-body text-body-sm text-text-muted">Reviewed by hand.</p>
                     </div>
-                  {submitError && <p className="font-mono text-mono-xs text-badge-new">{submitError}</p>}
+                  {submitError && <p className="font-mono text-mono-xs text-red-400">{submitError}</p>}
                   </form>
                 )}
               </div>

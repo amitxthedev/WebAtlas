@@ -40,7 +40,7 @@ export default function ExplorePage() {
           <section>
             <div className="flex items-end justify-between gap-md mb-gutter-lg">
               <div>
-                <p className="font-mono text-mono-sm text-electric-blue uppercase mb-1">Trending</p>
+                <p className="font-mono text-mono-sm text-on-surface-secondary mb-1">Trending</p>
                 <h2 className="font-headline text-headline-md text-on-surface tracking-tight">Popular right now</h2>
               </div>
               <Link to="/trending" className="font-label text-label-md text-on-surface-secondary hover:text-on-surface transition-colors">View all</Link>

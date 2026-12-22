@@ -19,7 +19,7 @@ export default function CollectionsPage() {
             <p className="text-body-md text-on-surface-secondary mt-2">Themed lists of useful websites and tools.</p>
           </div>
           {loading && <div className="p-gutter-xl flex items-center gap-sm rounded-xl bg-surface-card/65 border border-border/70"><Spinner /><p className="text-body-sm text-on-surface-secondary">Loading collections...</p></div>}
-          {!loading && error && <div className="p-gutter-xl rounded-xl bg-surface-card/65 border border-border/70"><p className="text-body-sm text-badge-new">{error}</p></div>}
+          {!loading && error && <div className="p-gutter-xl rounded-xl bg-surface-card/65 border border-border/70"><p className="text-body-sm text-red-400">{error}</p></div>}
           {!loading && !error && collections.length === 0 && <div className="p-gutter-xl rounded-xl bg-surface-card/65 border border-border/70"><p className="text-body-md text-on-surface-secondary">No collections available.</p></div>}
           {!loading && collections.length > 0 && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">

@@ -57,9 +57,7 @@ export default function Navbar() {
         <div className="max-w-[1344px] mx-auto h-full flex items-center justify-between gap-gutter-lg">
           <div className="flex items-center gap-gutter-2xl min-w-0">
             <Link to="/" className="flex items-center gap-gutter-sm text-on-surface shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue rounded-sm" aria-label="WebAtlas home" onClick={close}>
-              <span className="w-7 h-7 rounded-md bg-ink-primary text-on-ink-primary flex items-center justify-center font-mono text-mono-md font-bold">W</span>
-              <span className="font-headline text-headline-sm text-on-surface">WebAtlas</span>
-              <span className="font-mono text-mono-sm text-on-surface-secondary uppercase hidden sm:inline">Showcase</span>
+              <img src="/images/brand-logo-final.png" alt="WebAtlas" className="h-8 w-auto object-contain" />
             </Link>
 
             <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-1 p-1 rounded-full bg-surface-elevated/55 backdrop-blur-xl border border-border/70">
@@ -147,8 +145,7 @@ export default function Navbar() {
         <div id="mobile-menu" className={`absolute top-0 left-0 bottom-0 w-[min(86vw,340px)] bg-surface border-r border-border shadow-2xl transition-transform duration-300 ease-[cubic-bezier(.22,1,.36,1)] ${open ? 'translate-x-0' : '-translate-x-full'}`}>
           <div className="h-16 px-page-mobile flex items-center justify-between border-b border-border/80">
             <Link to="/" onClick={close} aria-label="WebAtlas home" className="flex items-center gap-gutter-sm">
-              <span className="w-7 h-7 rounded-md bg-ink-primary text-on-ink-primary flex items-center justify-center font-mono text-mono-md font-bold">W</span>
-              <span className="font-headline text-headline-sm text-on-surface">WebAtlas</span>
+              <img src="/images/brand-logo-final.png" alt="WebAtlas" className="h-8 w-auto object-contain" />
             </Link>
             <button type="button" aria-label="Close menu" onClick={close} className="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-border/70 bg-surface-elevated/60 text-on-surface">
               <X className="w-4 h-4" strokeWidth={1.8} aria-hidden="true" />

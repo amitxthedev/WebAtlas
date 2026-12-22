@@ -24,7 +24,7 @@ export default function AdminCollectionsPage() {
   return (
     <main className="flex-1 p-md lg:p-xl max-w-[1440px] w-full mx-auto space-y-lg">
       <div className="flex items-center justify-end"><button type="button" onClick={openAdd} className="inline-flex items-center gap-xs bg-primary text-on-primary hover:bg-primary-hover px-md py-2 rounded-full font-label text-label-md"><Plus className="w-4 h-4" strokeWidth={1.5} /><span>Add Collection</span></button></div>
-      {error && <p className="font-mono text-mono-xs text-badge-new">{error}</p>}
+      {error && <p className="font-mono text-mono-xs text-red-400">{error}</p>}
       <section className="bg-surface border border-border rounded-2xl overflow-hidden"><div className="overflow-x-auto"><table className="w-full text-left border-collapse min-w-[860px]"><thead><tr className="border-b border-border font-mono text-mono-xs text-text-secondary uppercase"><th className="py-3 px-lg font-medium">Collection</th><th className="py-3 px-md font-medium">Items</th><th className="py-3 px-md font-medium">Status</th><th className="py-3 px-md font-medium">Featured</th><th className="py-3 px-lg font-medium text-right">Actions</th></tr></thead><tbody className="divide-y divide-border font-body text-body-sm">
         {loading ? (
           <tr><td colSpan="5" className="py-10 px-lg"><div className="flex items-center gap-sm"><Spinner /><span className="font-mono text-mono-xs text-text-secondary">Loading collections...</span></div></td></tr>

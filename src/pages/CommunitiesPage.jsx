@@ -26,7 +26,7 @@ export default function CommunitiesPage() {
           </div>
           <div className="border border-dashed border-border/80 rounded-2xl overflow-hidden">
             {loading && <div className="p-xl flex items-center gap-sm"><Spinner /><p className="font-mono text-mono-xs text-text-secondary">Loading communities...</p></div>}
-            {!loading && error && <div className="p-xl"><p className="font-mono text-mono-xs text-badge-new">{error}</p></div>}
+            {!loading && error && <div className="p-xl"><p className="font-mono text-mono-xs text-red-400">{error}</p></div>}
             {!loading && !error && communities.length === 0 && <div className="p-xl"><p className="font-body text-body-md text-text-secondary">No communities available.</p></div>}
             {communities.length > 0 && (
               <div className="grid grid-cols-1 md:grid-cols-2 items-stretch">

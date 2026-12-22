@@ -59,7 +59,7 @@ export default function AdminResourcesPage() {
         </button>
       </div>
 
-      {error && <p className="font-mono text-mono-xs text-badge-new">{error}</p>}
+      {error && <p className="font-mono text-mono-xs text-red-400">{error}</p>}
       <section className="bg-surface border border-border rounded-2xl overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse min-w-[900px]">
@@ -91,7 +91,7 @@ export default function AdminResourcesPage() {
                   <td className="py-3.5 px-lg">
                     <div className="flex items-center justify-end gap-xs">
                       <button type="button" onClick={()=>setDrawer({mode:'edit', item:{...r, tags: Array.isArray(r.tags)?r.tags:[]}})} className="w-8 h-8 rounded-lg border border-border bg-background flex items-center justify-center text-text-secondary hover:text-on-surface"><Pencil className="w-4 h-4" strokeWidth={1.5} /></button>
-                      <button type="button" onClick={()=>remove(r.id)} className="w-8 h-8 rounded-lg border border-border bg-background flex items-center justify-center text-text-secondary hover:text-badge-new"><Trash2 className="w-4 h-4" strokeWidth={1.5} /></button>
+                      <button type="button" onClick={()=>remove(r.id)} className="w-8 h-8 rounded-lg border border-border bg-background flex items-center justify-center text-text-secondary hover:text-red-400"><Trash2 className="w-4 h-4" strokeWidth={1.5} /></button>
                     </div>
                   </td>
                 </tr>

@@ -112,7 +112,7 @@ export default function SignInPage() {
                   )}
                   <div className="flex justify-center min-h-[44px]" ref={btnRef} />
                   {busy && <p className="font-mono text-mono-xs text-text-secondary text-center">Signing in...</p>}
-                  {error && <p className="font-mono text-mono-xs text-badge-new text-center">{error}</p>}
+                  {error && <p className="font-mono text-mono-xs text-red-400 text-center">{error}</p>}
                   <p className="font-body text-body-sm text-text-muted text-center">Google One Tap may also appear automatically. You can use this button anytime as a fallback.</p>
                 </div>
               )}

@@ -74,7 +74,7 @@ export default function CollectionDetailPage() {
               <span>Collections</span>
             </Link>
             <div className="border border-dashed border-border/80 rounded-2xl p-xl bg-surface/30">
-              <p className="font-mono text-mono-xs text-badge-new">{error}</p>
+              <p className="font-mono text-mono-xs text-red-400">{error}</p>
             </div>
           </div>
         </div>

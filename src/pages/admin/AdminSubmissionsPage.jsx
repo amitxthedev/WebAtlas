@@ -22,7 +22,7 @@ export default function AdminSubmissionsPage() {
 
   return (
     <main className="flex-1 p-md lg:p-xl max-w-[1440px] w-full mx-auto space-y-lg">
-      {error && <p className="font-mono text-mono-xs text-badge-new">{error}</p>}
+      {error && <p className="font-mono text-mono-xs text-red-400">{error}</p>}
       <section className="bg-surface border border-border rounded-2xl overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse min-w-[860px]">

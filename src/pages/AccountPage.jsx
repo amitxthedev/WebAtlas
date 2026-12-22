@@ -106,9 +106,7 @@ export default function AccountPage() {
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-sm flex-wrap">
                         <p className="font-display text-headline-md text-on-background truncate">{user.name || 'WebAtlas user'}</p>
-                        <span className={`font-mono text-mono-xs px-2 py-0.5 rounded-full border ${isAdmin ? 'text-primary border-primary/30 bg-primary/5' : 'text-text-secondary border-border bg-surface'}`}>
-                          {isAdmin ? 'Admin' : 'Member'}
-                        </span>
+                <span className="font-mono text-mono-sm text-on-surface-secondary">{isAdmin ? 'Admin' : 'Member'}</span>
                       </div>
                       <p className="font-body text-body-sm text-text-secondary mt-1 break-all">{user.email}</p>
                       <p className="font-mono text-mono-xs text-text-muted mt-3">Signed in with Google</p>
@@ -166,7 +164,7 @@ export default function AccountPage() {
                   )}
                   <div className="flex justify-center min-h-[44px]" ref={btnRef} />
                   {busy && <p className="font-mono text-mono-xs text-text-secondary text-center">Signing in...</p>}
-                  {error && <p className="font-mono text-mono-xs text-badge-new text-center">{error}</p>}
+                  {error && <p className="font-mono text-mono-xs text-red-400 text-center">{error}</p>}
                   <p className="font-body text-body-sm text-text-muted text-center">Google One Tap may also appear automatically. You can use this button anytime as a fallback.</p>
                 </div>
                 <p className="font-body text-body-sm text-text-muted mt-lg text-center">

@@ -58,7 +58,7 @@ export default function AdminBlogEditPage() {
         </>
       )}>
       {loading && <div className="font-body text-body-sm text-text-secondary">Loading post...</div>}
-      {error && <div className="mb-md bg-badge-new/10 border border-badge-new/30 text-badge-new rounded-xl px-md py-sm font-body text-body-sm">{error}</div>}
+      {error && <div className="mb-md bg-badge-new/10 border border-badge-new/30 text-red-400 rounded-xl px-md py-sm font-body text-body-sm">{error}</div>}
       {form && (
         <div className="space-y-md">
           <div className="flex sm:hidden flex-wrap items-center gap-xs">

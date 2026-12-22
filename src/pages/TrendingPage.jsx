@@ -12,7 +12,7 @@ export default function TrendingPage() {
       <ShowcaseShell>
         <div className="space-y-gutter-xl">
           <div className="max-w-xl">
-            <p className="font-mono text-mono-sm text-electric-blue uppercase mb-1">Trending</p>
+            <p className="font-mono text-mono-sm text-on-surface-secondary mb-1">Trending</p>
             <h1 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface tracking-tight">Trending resources</h1>
             <p className="text-body-md text-on-surface-secondary mt-2">Popular websites and tools from the directory.</p>
           </div>

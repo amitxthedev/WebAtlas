@@ -9,9 +9,9 @@ import RouteLoadingBar from '../common/RouteLoadingBar.jsx';
 const navItemsBase = [
   { label: 'Overview', to: '/admin', icon: LayoutDashboard, end: true },
   { label: 'Analytics', to: '/admin/analytics', icon: BarChart3 },
-  { label: 'Resources', to: '/admin/resources', icon: Globe, badgeKey: 'resources' },
-  { label: 'Blogs', to: '/admin/blogs', icon: FileText, badgeKey: 'blogs' },
-  { label: 'Submissions', to: '/admin/submissions', icon: Inbox, badgeKey: 'submissions', accent: true },
+  { label: 'Resources', to: '/admin/resources', icon: Globe},
+  { label: 'Blogs', to: '/admin/blogs', icon: FileText},
+  { label: 'Submissions', to: '/admin/submissions', icon: Inbox},
   { label: 'Collections', to: '/admin/collections', icon: Layers },
   { label: 'Categories', to: '/admin/categories', icon: Tag },
   { label: 'Users', to: '/admin/users', icon: Users },
@@ -50,7 +50,6 @@ export default function AdminLayout() {
 
   const navItems = navItemsBase.map((item) => ({
     ...item,
-    badge: item.badgeKey ? (counts[item.badgeKey] || 0) : 0,
   }));
 
   const closeDrawer = () => setIsDrawerOpen(false);

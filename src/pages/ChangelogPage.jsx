@@ -57,7 +57,7 @@ const entries = [
 
 function typeStyles(type) {
   if (type === 'Release') return 'text-primary border-primary/30 bg-primary/5';
-  if (type === 'Milestone') return 'text-badge-new border-badge-new/30 bg-badge-new/5';
+  if (type === 'Milestone') return 'text-on-surface-secondary border-border bg-transparent';
   return 'text-text-secondary border-border bg-surface';
 }
 

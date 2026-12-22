@@ -7,9 +7,9 @@ import { useAuth } from '../../context/AuthContext';
 const navItems = [
   { label: 'Overview', to: '/admin', icon: LayoutDashboard, end: true },
   { label: 'Analytics', to: '/admin/analytics', icon: BarChart3 },
-  { label: 'Resources', to: '/admin/resources', icon: Globe, badge: '148' },
-  { label: 'Blogs', to: '/admin/blogs', icon: FileText, badge: '6' },
-  { label: 'Submissions', to: '/admin/submissions', icon: Inbox, badge: '4', accent: true },
+  { label: 'Resources', to: '/admin/resources', icon: Globe},
+  { label: 'Blogs', to: '/admin/blogs', icon: FileText},
+  { label: 'Submissions', to: '/admin/submissions', icon: Inbox},
   { label: 'Collections', to: '/admin/collections', icon: Layers },
   { label: 'Categories', to: '/admin/categories', icon: Tag },
   { label: 'Users', to: '/admin/users', icon: Users },
@@ -50,10 +50,7 @@ export default function AdminBlogShell({ breadcrumb = 'Blogs', title = 'Blogs', 
                     className={() => `flex items-center justify-between px-md py-2.5 rounded-xl font-label text-label-md transition-colors ${isBlog ? 'bg-accent-surface text-primary border border-border' : 'text-text-secondary hover:text-on-surface hover:bg-surface-elevated border border-transparent'}`}
                   >
                     <span className="flex items-center gap-sm"><Icon className="w-4 h-4" strokeWidth={1.5} /><span>{item.label}</span></span>
-                    {item.badge ? (
-                      item.accent ? <span className="font-mono text-mono-xs px-1.5 py-0.5 rounded-full bg-primary text-on-primary tabular-nums">{item.badge}</span>
-                      : <span className={`font-mono text-mono-xs tabular-nums ${isBlog ? 'text-primary' : 'text-text-secondary'}`}>{item.badge}</span>
-                    ) : null}
+                    
                   </NavLink>
                 );
               })}

@@ -27,17 +27,12 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative z-10 mt-auto border-t border-border/40 bg-surface/60 backdrop-blur-xl">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-electric-blue/50 to-transparent" />
+    <footer className="relative z-10 mt-auto border-t border-border/40 bg-surface">
       <div className="max-w-[1344px] mx-auto px-page-mobile lg:px-page-desktop py-12 lg:py-14">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12">
           <div className="md:col-span-5 space-y-5">
             <Link to="/" className="inline-flex items-center gap-3 text-on-surface">
-              <span className="w-9 h-9 rounded-xl bg-ink-primary text-on-ink-primary flex items-center justify-center font-mono text-mono-md font-bold">W</span>
-              <div>
-                <p className="font-headline text-headline-sm text-on-surface leading-none">WebAtlas</p>
-                <p className="font-mono text-mono-sm text-on-surface-secondary mt-1">Showcase</p>
-              </div>
+              <img src="/images/brand-logo-final.png" alt="WebAtlas" className="h-10 w-auto object-contain" />
             </Link>
             <p className="text-body-sm text-on-surface-secondary max-w-sm leading-relaxed">
               A curated place to discover useful websites, tools, and products across the internet.

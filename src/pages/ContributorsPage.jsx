@@ -70,9 +70,7 @@ function PodiumCard({ item, place }) {
     >
       <div className="flex items-start justify-between gap-4">
         <span className="font-['IBM_Plex_Mono'] text-[11px] tracking-[0.2em] uppercase text-[#A3AAA3] tabular-nums">Rank #{String(place).padStart(2, '0')}</span>
-        <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 border border-dashed font-['IBM_Plex_Mono'] text-[10px] tracking-[0.08em] uppercase ${badgeTone(item.badge?.tone)}`}>
-          <Icon className="w-3 h-3" />{item.badge?.name || 'Explorer'}
-        </span>
+        <span className="inline-flex items-center gap-1.5 font-['IBM_Plex_Mono'] text-[11px] text-[#A3AAA3]"><Icon className="w-3 h-3" />{item.badge?.name || 'Explorer'}</span>
       </div>
       <div className="mt-6 flex items-center gap-4">
         <Avatar name={item.name} src={item.avatar} size="lg" />
@@ -222,7 +220,7 @@ export default function ContributorsPage() {
                     </div>
                     <div className="font-['IBM_Plex_Mono'] text-sm text-[#F5F7F3] tabular-nums">{item.contributions}</div>
                     <div className="font-['IBM_Plex_Mono'] text-[11px] text-[#747D75] tabular-nums">
-                      {period === 'all' ? '—' : item.movement === null ? 'New' : item.movement > 0 ? `↑ ${item.movement}` : item.movement < 0 ? `↓ ${Math.abs(item.movement)}` : 'No change'}
+                      {period === 'all' ? '—' : item.movement === null ? 'New entry' : item.movement > 0 ? `↑ ${item.movement}` : item.movement < 0 ? `↓ ${Math.abs(item.movement)}` : 'No change'}
                     </div>
                   </Link>
                 ))}

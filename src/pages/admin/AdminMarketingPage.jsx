@@ -124,7 +124,7 @@ export default function AdminMarketingPage(){
             {content.map(item=>(<div key={item.id} className="rounded-2xl border border-border bg-surface p-lg space-y-sm">
               <div className="flex items-start justify-between gap-md"><div><p className="font-mono text-mono-sm text-on-surface-secondary">{item.channel} {item.platform_name?`· ${item.platform_name}`:''}</p><h3 className="font-display text-headline-sm text-on-surface">{item.title||'Untitled draft'}</h3></div><span className="font-mono text-mono-xs text-text-secondary">{item.status}</span></div>
               <pre className="whitespace-pre-wrap font-body text-body-sm text-text-secondary bg-background border border-border rounded-xl p-md max-h-56 overflow-auto">{item.body}</pre>
-              <div className="flex flex-wrap gap-sm"><Btn kind="secondary" onClick={()=>approveContent(item)}>Approve</Btn><Btn kind="secondary" onClick={()=>addToQueue(item)}>Add to queue</Btn><button type="button" onClick={()=>deleteContent(item.id)} className="font-label text-label-md text-text-secondary hover:text-badge-new">Delete</button></div>
+              <div className="flex flex-wrap gap-sm"><Btn kind="secondary" onClick={()=>approveContent(item)}>Approve</Btn><Btn kind="secondary" onClick={()=>addToQueue(item)}>Add to queue</Btn><button type="button" onClick={()=>deleteContent(item.id)} className="font-label text-label-md text-text-secondary hover:text-red-400">Delete</button></div>
             </div>))}
             {content.length===0 && <div className="rounded-2xl border border-dashed border-border/80 bg-surface/30 p-xl font-body text-body-sm text-text-secondary">No content drafts yet.</div>}
           </div>

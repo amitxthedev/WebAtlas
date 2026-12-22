@@ -430,7 +430,7 @@ export default function ResourceDetailPage() {
                                   <p className="font-mono text-mono-xs text-text-secondary truncate">{item.domain}</p>
                                 </div>
                               </Link>
-                              {item.isNew ? <span className="font-mono text-mono-sm text-on-surface-secondary bg-red-600 text-white px-2 py-0.5 rounded-sm shrink-0">New</span> : null}
+                              
                             </div>
                             <p className="font-body text-body-sm text-text-secondary text-pretty">{item.description}</p>
                             <div className="flex items-center justify-between pt-xs">

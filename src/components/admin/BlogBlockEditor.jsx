@@ -98,7 +98,7 @@ export default function BlogBlockEditor({ value, onChange }) {
                 <button type="button" onClick={() => add('paragraph', i)} className="p-1.5 rounded border border-border bg-surface text-text-secondary hover:text-on-surface hover:border-primary" aria-label="Add block below" title="Add paragraph below"><Plus className="w-3.5 h-3.5" /></button>
                 <button type="button" onClick={() => move(i, -1)} className="p-1.5 rounded border border-border bg-surface text-text-secondary hover:text-on-surface hover:border-primary" aria-label="Move up"><ArrowUp className="w-3.5 h-3.5" /></button>
                 <button type="button" onClick={() => move(i, 1)} className="p-1.5 rounded border border-border bg-surface text-text-secondary hover:text-on-surface hover:border-primary" aria-label="Move down"><ArrowDown className="w-3.5 h-3.5" /></button>
-                <button type="button" onClick={() => remove(i)} className="p-1.5 rounded border border-border bg-surface text-badge-new hover:border-badge-new" aria-label="Delete block"><Trash2 className="w-3.5 h-3.5" /></button>
+                <button type="button" onClick={() => remove(i)} className="p-1.5 rounded border border-border bg-surface text-red-400 hover:border-badge-new" aria-label="Delete block"><Trash2 className="w-3.5 h-3.5" /></button>
               </div>
             </div>
 

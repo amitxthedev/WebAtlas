@@ -89,7 +89,7 @@ export default function AdminLoginPage() {
             )}
             <div className="flex justify-center min-h-[44px]" ref={btnRef} />
             {loading && <p className="font-mono text-mono-xs text-text-secondary text-center">Signing in...</p>}
-            {error && <p className="font-mono text-mono-xs text-badge-new text-center">{error}</p>}
+            {error && <p className="font-mono text-mono-xs text-red-400 text-center">{error}</p>}
           </div>
 
           <p className="font-body text-body-sm text-text-secondary text-center">

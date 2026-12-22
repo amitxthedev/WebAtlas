@@ -68,7 +68,7 @@ export default function CookiePolicyPage() {
                   <section key={row.name} className={`p-lg sm:p-xl ${idx !== rows.length - 1 ? 'border-b border-dashed border-border/80' : ''}`}>
                     <div className="flex items-center gap-sm mb-sm flex-wrap">
                       <h2 className="font-display text-headline-sm text-on-background">{row.name}</h2>
-                      <span className={`font-mono text-mono-xs px-2 py-0.5 rounded-full border ${row.required === 'Always on' ? 'text-primary border-primary/30 bg-primary/5' : 'text-text-secondary border-border bg-surface'}`}>{row.required}</span>
+                      <span className="font-mono text-mono-sm text-on-surface-secondary">{row.required}</span>
                     </div>
                     <div className="space-y-2">
                       <p className="font-body text-body-sm text-text-secondary leading-relaxed"><span className="text-on-surface">Purpose:</span> {row.purpose}</p>
