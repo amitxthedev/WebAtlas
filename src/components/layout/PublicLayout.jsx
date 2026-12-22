@@ -2,6 +2,7 @@
 import Navbar from './Navbar';
 import Footer from './Footer';
 import LeftSidebar from './LeftSidebar';
+import AuthModal from '../auth/AuthModal.jsx';
 
 export default function PublicLayout() {
   const { pathname } = useLocation();
@@ -17,6 +18,7 @@ export default function PublicLayout() {
         </main>
         {!hideFooter && <Footer />}
       </div>
+      <AuthModal />
     </div>
   );
 }

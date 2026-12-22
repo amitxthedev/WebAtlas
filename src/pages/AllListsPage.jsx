@@ -123,9 +123,9 @@ export default function AllListsPage() {
         </div>
 
         <div className={`lg:hidden fixed inset-0 z-[120] ${sidebarOpen ? 'pointer-events-auto' : 'pointer-events-none'}`} aria-hidden={!sidebarOpen}>
-          <button type="button" aria-label="Close filters" onClick={() => setSidebarOpen(false)} className={`absolute inset-0 bg-black/55 transition-opacity duration-300 ${sidebarOpen ? 'opacity-100' : 'opacity-0'}`} />
+          <button type="button" aria-label="Close filters" onClick={() => setSidebarOpen(false)} className={`absolute inset-0 bg-surface/55 transition-opacity duration-300 ${sidebarOpen ? 'opacity-100' : 'opacity-0'}`} />
           <aside className={`absolute top-0 left-0 bottom-0 w-[min(86vw,340px)] overflow-y-auto bg-surface border-r border-border p-md pt-lg space-y-xl transition-transform duration-300 ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}>
-            <div className="flex items-center justify-between pb-sm border-b border-border/80">
+            <div className="flex items-center justify-between pb-sm border-b border-border/70">
               <span className="font-label text-label-lg text-on-surface">Filters</span>
               <button type="button" onClick={() => setSidebarOpen(false)} aria-label="Close filters" className="w-9 h-9 inline-flex items-center justify-center rounded-full border border-border/70 text-on-surface">
                 <X className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />

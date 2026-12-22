@@ -139,7 +139,7 @@ export default function HomePage() {
               <SideCard title="Today's pick">
                 {todaysPick ? (
                   <>
-                    <Link to={`/resource/${todaysPick.id}`} className="block overflow-hidden rounded-lg border border-border/80 group">
+                    <Link to={`/resource/${todaysPick.id}`} className="block overflow-hidden rounded-lg border border-border/70 group">
                       <img src={resourcePreview(todaysPick)} alt={`${todaysPick.name} preview`} className="w-full aspect-[16/10] object-cover transition-transform duration-300 group-hover:scale-105 bg-surface-elevated" loading="lazy" onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = resourceLogo(todaysPick); e.currentTarget.className = 'w-full aspect-[16/10] object-contain p-8 bg-surface-elevated'; }} />
                     </Link>
                     <div>

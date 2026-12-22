@@ -8,7 +8,7 @@ import { useAuth } from '../context/AuthContext.jsx';
 const initial = { name: '', url: '', category: '', pricing: 'Free', description: '', email: '' };
 
 export default function SubmitResourcePage() {
-  const { user } = useAuth();
+  const { user, openAuth } = useAuth();
   const [form, setForm] = useState(initial);
   const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
@@ -95,7 +95,7 @@ export default function SubmitResourcePage() {
                   <h2 className="font-headline text-headline-sm text-on-surface mb-2">Sign in to submit a website</h2>
                   <p className="font-body text-body-sm text-on-surface-secondary mb-gutter-lg">You need an account to submit a website. This helps us review submissions and prevent spam.</p>
                   <div className="flex flex-wrap items-center justify-center gap-gutter-sm">
-                    <Link to="/account" className="inline-flex items-center gap-sm h-10 px-gutter-lg rounded-full bg-ink-primary text-on-ink-primary font-label text-label-md hover:bg-on-surface/90 transition-colors">Sign in</Link>
+                    <button type="button" onClick={openAuth} className="inline-flex items-center gap-sm h-10 px-gutter-lg rounded-full bg-ink-primary text-on-ink-primary font-label text-label-md hover:bg-on-surface/90 transition-colors">Sign in</button>
                     <Link to="/lists" className="inline-flex items-center gap-sm h-10 px-gutter-lg rounded-full border border-border/70 bg-surface-elevated/50 text-on-surface font-label text-label-md hover:border-border-strong transition-colors">Browse directory</Link>
                   </div>
                 </div>

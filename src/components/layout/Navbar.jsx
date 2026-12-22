@@ -19,7 +19,7 @@ export default function Navbar() {
   const [q, setQ] = useState('');
   const inputRef = useRef(null);
   const { savedIds } = useSaved();
-  const { user } = useAuth();
+  const { user, openAuth } = useAuth();
   const { resources } = useData();
   const navigate = useNavigate();
   const close = () => setOpen(false);
@@ -94,13 +94,19 @@ export default function Navbar() {
               {savedIds.length > 0 && <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-neon-cyan" />}
             </button>
 
-            <Link to="/account" aria-label="Account" className="hidden sm:flex items-center gap-gutter-xs shrink-0 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue" onClick={close}>
-              {user?.avatar_url ? (
-                <img src={user.avatar_url} alt={user.name || 'Account'} className="w-8 h-8 rounded-full object-cover border border-border-strong hover:border-electric-blue transition-colors" referrerPolicy="no-referrer" />
-              ) : (
-                <span className="w-8 h-8 rounded-full bg-surface-elevated border border-border-strong text-on-surface-secondary hover:text-on-surface hover:border-electric-blue transition-colors inline-flex items-center justify-center font-mono text-mono-sm">{(user?.name || 'U').charAt(0).toUpperCase()}</span>
-              )}
-            </Link>
+            {user ? (
+              <Link to="/account" aria-label="Account" className="hidden sm:flex items-center gap-gutter-xs shrink-0 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue" onClick={close}>
+                {user?.avatar_url ? (
+                  <img src={user.avatar_url} alt={user.name || 'Account'} className="w-8 h-8 rounded-full object-cover border border-border-strong hover:border-electric-blue transition-colors" referrerPolicy="no-referrer" />
+                ) : (
+                  <span className="w-8 h-8 rounded-full bg-surface-elevated border border-border-strong text-on-surface-secondary hover:text-on-surface hover:border-electric-blue transition-colors inline-flex items-center justify-center font-mono text-mono-sm">{(user?.name || 'U').charAt(0).toUpperCase()}</span>
+                )}
+              </Link>
+            ) : (
+              <button type="button" aria-label="Sign in" onClick={() => { close(); openAuth(); }} className="hidden sm:flex w-8 h-8 rounded-full bg-surface-elevated border border-border-strong text-on-surface-secondary hover:text-on-surface hover:border-electric-blue transition-colors items-center justify-center font-mono text-mono-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue">
+                U
+              </button>
+            )}
 
             <button type="button" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen((v) => !v)} className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg bg-surface-elevated/60 backdrop-blur-md border border-border/70 text-on-surface shrink-0">
               {open ? <X className="w-4 h-4" strokeWidth={1.8} aria-hidden="true" /> : <Menu className="w-4 h-4" strokeWidth={1.8} aria-hidden="true" />}
@@ -171,9 +177,15 @@ export default function Navbar() {
               <Plus className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
               Submit a Website
             </Link>
-            <Link to="/account" onClick={close} className="w-full inline-flex items-center justify-center gap-xs h-10 px-md rounded-full border border-border/70 bg-surface-elevated/60 font-label text-label-md text-on-surface">
-              {user ? (user.name || 'Account') : 'Sign In'}
-            </Link>
+            {user ? (
+              <Link to="/account" onClick={close} className="w-full inline-flex items-center justify-center gap-xs h-10 px-md rounded-full border border-border/70 bg-surface-elevated/60 font-label text-label-md text-on-surface">
+                {user.name || 'Account'}
+              </Link>
+            ) : (
+              <button type="button" onClick={() => { close(); openAuth(); }} className="w-full inline-flex items-center justify-center gap-xs h-10 px-md rounded-full border border-border/70 bg-surface-elevated/60 font-label text-label-md text-on-surface">
+                Sign in
+              </button>
+            )}
           </div>
         </div>
       </div>

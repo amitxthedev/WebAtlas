@@ -7,6 +7,9 @@ export function AuthProvider({ children }) {
   const [token, setToken] = useState(() => localStorage.getItem('webatlas_admin_token') || sessionStorage.getItem('webatlas_admin_token') || '');
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(!!token);
+  const [authOpen, setAuthOpen] = useState(false);
+  const openAuth = () => setAuthOpen(true);
+  const closeAuth = () => setAuthOpen(false);
 
   useEffect(() => {
     let ignore = false;
@@ -53,7 +56,7 @@ export function AuthProvider({ children }) {
     sessionStorage.removeItem('webatlas_admin_token');
   };
 
-  const value = useMemo(() => ({ token, user, loading, loginWithGoogle, logout, isAdmin: !!user && user.role === 'admin', API }), [token, user, loading]);
+  const value = useMemo(() => ({ token, user, loading, loginWithGoogle, logout, isAdmin: !!user && user.role === 'admin', API, authOpen, openAuth, closeAuth }), [token, user, loading, authOpen]);
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 

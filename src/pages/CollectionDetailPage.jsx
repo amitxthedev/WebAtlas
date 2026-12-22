@@ -53,11 +53,11 @@ export default function CollectionDetailPage() {
 
   if (loading) {
     return (
-      <main className="bg-surface">
-        <div className="border-t border-b border-dashed border-border/80 rounded-t-3xl bg-black">
-          <div className="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl py-2xl lg:py-3xl min-h-[50vh] flex items-center justify-center gap-sm">
+      <main>
+        <div>
+          <div className=" min-h-[50vh] flex items-center justify-center gap-sm">
             <Spinner />
-            <p className="font-mono text-mono-xs text-text-secondary">Loading collection...</p>
+            <p className="font-mono text-mono-xs text-on-surface-secondary">Loading collection...</p>
           </div>
         </div>
       </main>
@@ -66,14 +66,14 @@ export default function CollectionDetailPage() {
 
   if (error) {
     return (
-      <main className="bg-surface">
-        <div className="border-t border-b border-dashed border-border/80 rounded-t-3xl bg-black">
-          <div className="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl py-2xl lg:py-3xl">
-            <Link to="/collections" className="group inline-flex items-center gap-xs px-md py-1.5 rounded-full border border-border bg-surface text-text-secondary hover:text-on-surface hover:border-text-muted font-label text-label-md transition-colors duration-[150ms] mb-lg">
+      <main>
+        <div>
+          <div className="">
+            <Link to="/collections" className="group inline-flex items-center gap-xs px-md py-1.5 rounded-full border border-border bg-surface text-on-surface-secondary hover:text-on-surface hover:border-text-muted font-label text-label-md transition-colors duration-[150ms] mb-lg">
               <ArrowLeft className="w-3.5 h-3.5 transition-transform duration-[150ms] group-hover:-translate-x-0.5" strokeWidth={1.5} aria-hidden="true" />
               <span>Collections</span>
             </Link>
-            <div className="border border-dashed border-border/80 rounded-2xl p-xl bg-surface/30">
+            <div className="border border-dashed border-border/70 rounded-2xl p-xl bg-surface/30">
               <p className="font-mono text-mono-xs text-red-400">{error}</p>
             </div>
           </div>
@@ -101,7 +101,7 @@ export default function CollectionDetailPage() {
   ];
 
   return (
-    <main className="bg-surface">
+    <main>
       <SEO
         title={collection.title}
         description={collection.description || 'A curated collection of useful resources on WebAtlas.'}
@@ -109,10 +109,10 @@ export default function CollectionDetailPage() {
         image={collection.image || undefined}
         jsonLd={jsonLd}
       />
-      <div className="border-t border-b border-dashed border-border/80 rounded-t-3xl bg-black">
-        <div className="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl py-2xl lg:py-3xl">
+      <div>
+        <div className="">
           <nav aria-label="Breadcrumb" className="mb-lg">
-            <Link to="/collections" className="group inline-flex items-center gap-xs px-md py-1.5 rounded-full border border-border bg-surface text-text-secondary hover:text-on-surface hover:border-text-muted font-label text-label-md transition-colors duration-[150ms]">
+            <Link to="/collections" className="group inline-flex items-center gap-xs px-md py-1.5 rounded-full border border-border bg-surface text-on-surface-secondary hover:text-on-surface hover:border-text-muted font-label text-label-md transition-colors duration-[150ms]">
               <ArrowLeft className="w-3.5 h-3.5 transition-transform duration-[150ms] group-hover:-translate-x-0.5" strokeWidth={1.5} aria-hidden="true" />
               <span>Collections</span>
             </Link>
@@ -125,11 +125,11 @@ export default function CollectionDetailPage() {
                   <Layers className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
                   <span>Collection</span>
                 </p>
-                <h1 className="font-display text-display-lg-mobile md:text-display-lg text-on-background tracking-tight text-balance">{collection.title}</h1>
-                <p className="font-body text-body-md text-text-secondary max-w-2xl text-pretty">{collection.description || 'A curated set of resources from the WebAtlas directory.'}</p>
+                <h1 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface tracking-tight text-balance">{collection.title}</h1>
+                <p className="font-body text-body-md text-on-surface-secondary max-w-2xl text-pretty">{collection.description || 'A curated set of resources from the WebAtlas directory.'}</p>
               </div>
               <div className="flex items-center gap-md flex-wrap">
-                <span className="font-mono text-mono-xs text-text-secondary bg-surface border border-border px-3 py-1 rounded-full">{resources.length} {resources.length === 1 ? 'resource' : 'resources'}</span>
+                <span className="font-mono text-mono-xs text-on-surface-secondary bg-surface border border-border px-3 py-1 rounded-full">{resources.length} {resources.length === 1 ? 'resource' : 'resources'}</span>
                 
               </div>
             </div>
@@ -139,7 +139,7 @@ export default function CollectionDetailPage() {
                   <SmartImage src={collection.image} alt={collection.title} className="w-full h-full object-cover" wrapperClassName="w-full h-full" />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center bg-surface">
-                    <span className="font-display text-display-sm text-text-muted">WebAtlas</span>
+                    <span className="font-display text-display-sm text-on-surface-secondary">WebAtlas</span>
                   </div>
                 )}
               </div>
@@ -148,20 +148,20 @@ export default function CollectionDetailPage() {
 
           <div className="flex items-end justify-between gap-md mb-md">
             <div>
-              <h2 className="font-display text-headline-md text-on-background tracking-tight">Resources in this collection</h2>
-              <p className="font-body text-body-sm text-text-secondary mt-1">Resources included in this collection.</p>
+              <h2 className="font-display text-headline-md text-on-surface tracking-tight">Resources in this collection</h2>
+              <p className="font-body text-body-sm text-on-surface-secondary mt-1">Resources included in this collection.</p>
             </div>
           </div>
 
           {resources.length > 0 ? (
-            <div className="border border-dashed border-border/80 rounded-2xl overflow-hidden">
+            <div className="border border-dashed border-border/70 rounded-2xl overflow-hidden">
               <div className="grid grid-cols-1 md:grid-cols-2 items-stretch">
                 {resources.map((resource, idx) => {
                   const isLastOdd = resources.length % 2 === 1 && idx === resources.length - 1;
                   const isRightCol = idx % 2 === 1;
                   const isLastRow = idx >= resources.length - (resources.length % 2 === 0 ? 2 : 1);
                   return (
-                    <div key={resource.id} className={`p-lg ${!isLastRow ? 'border-b border-dashed border-border/80' : ''} ${!isRightCol && !isLastOdd ? 'md:border-r border-dashed border-border/80' : ''}`}>
+                    <div key={resource.id} className={`p-lg ${!isLastRow ? 'border-b border-dashed border-border/70' : ''} ${!isRightCol && !isLastOdd ? 'md:border-r border-dashed border-border/70' : ''}`}>
                       <ResourceCard resource={resource} showDate />
                     </div>
                   );
@@ -169,9 +169,9 @@ export default function CollectionDetailPage() {
               </div>
             </div>
           ) : (
-            <div className="border border-dashed border-border/80 rounded-2xl p-2xl text-center bg-surface/30">
-              <p className="font-display text-headline-md text-on-background mb-sm">No resources yet</p>
-              <p className="font-body text-body-md text-text-secondary mb-lg">This collection doesn't have resources yet. Explore the full directory in the meantime.</p>
+            <div className="border border-dashed border-border/70 rounded-2xl p-2xl text-center bg-surface/30">
+              <p className="font-display text-headline-md text-on-surface mb-sm">No resources yet</p>
+              <p className="font-body text-body-md text-on-surface-secondary mb-lg">This collection doesn't have resources yet. Explore the full directory in the meantime.</p>
               <Link to="/lists" className="inline-flex items-center gap-sm bg-primary text-on-primary hover:bg-primary-hover px-lg py-2 rounded-full font-label text-label-md transition-colors duration-[150ms]">
                 <span>Browse all lists</span>
                 <ArrowUpRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />

@@ -58,17 +58,17 @@ const entries = [
 function typeStyles(type) {
   if (type === 'Release') return 'text-primary border-primary/30 bg-primary/5';
   if (type === 'Milestone') return 'text-on-surface-secondary border-border bg-transparent';
-  return 'text-text-secondary border-border bg-surface';
+  return 'text-on-surface-secondary border-border bg-surface';
 }
 
 export default function ChangelogPage() {
   return (
-    <main className="bg-surface">
+    <main>
       <SEO title="Changelog" description="See what is new and updated on WebAtlas." path="/changelog" noindex={false} />
-      <div className="border-t border-b border-dashed border-border/80 rounded-t-3xl bg-black">
-        <div className="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl py-2xl lg:py-3xl">
+      <div>
+        <div className="">
           <nav aria-label="Breadcrumb" className="mb-lg">
-            <Link to="/" className="group inline-flex items-center gap-xs px-md py-1.5 rounded-full border border-border bg-surface text-text-secondary hover:text-on-surface hover:border-text-muted font-label text-label-md transition-colors duration-[150ms]">
+            <Link to="/" className="group inline-flex items-center gap-xs px-md py-1.5 rounded-full border border-border bg-surface text-on-surface-secondary hover:text-on-surface hover:border-text-muted font-label text-label-md transition-colors duration-[150ms]">
               <ArrowLeft className="w-3.5 h-3.5 transition-transform duration-[150ms] group-hover:-translate-x-0.5" strokeWidth={1.5} aria-hidden="true" />
               <span>Home</span>
             </Link>
@@ -76,10 +76,10 @@ export default function ChangelogPage() {
 
           <div className="max-w-3xl space-y-md mb-2xl">
             <p className="font-mono text-mono-sm text-on-surface-secondary">Changelog</p>
-            <h1 className="font-display text-display-lg-mobile md:text-display-lg text-on-background tracking-tight text-balance">
+            <h1 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface tracking-tight text-balance">
               What’s new in WebAtlas.
             </h1>
-            <p className="font-body text-body-lg text-text-secondary text-pretty max-w-2xl">
+            <p className="font-body text-body-lg text-on-surface-secondary text-pretty max-w-2xl">
               Product updates, catalog improvements, and small fixes that make the directory better.
             </p>
           </div>
@@ -88,7 +88,7 @@ export default function ChangelogPage() {
             {entries.map((entry, idx) => {
               const Icon = entry.icon;
               return (
-                <article key={entry.date + entry.title} className="grid grid-cols-1 md:grid-cols-12 gap-md md:gap-lg py-xl border-t border-dashed border-border/80">
+                <article key={entry.date + entry.title} className="grid grid-cols-1 md:grid-cols-12 gap-md md:gap-lg py-xl border-t border-dashed border-border/70">
                   <div className="md:col-span-3">
                     <p className="font-mono text-mono-sm text-on-surface-secondary">{entry.label}</p>
                   </div>
@@ -99,14 +99,14 @@ export default function ChangelogPage() {
                       </div>
                       <div className="space-y-2 min-w-0">
                         <div className="flex items-center gap-sm flex-wrap">
-                          <h2 className="font-display text-headline-sm text-on-background">{entry.title}</h2>
+                          <h2 className="font-display text-headline-sm text-on-surface">{entry.title}</h2>
                           <span className={`font-mono text-mono-xs px-2 py-0.5 rounded-full border ${typeStyles(entry.type)}`}>{entry.type}</span>
                         </div>
                       </div>
                     </div>
                     <ul className="space-y-2 pl-0">
                       {entry.items.map((item) => (
-                        <li key={item} className="flex items-start gap-sm font-body text-body-sm text-text-secondary leading-relaxed">
+                        <li key={item} className="flex items-start gap-sm font-body text-body-sm text-on-surface-secondary leading-relaxed">
                           <span className="mt-2 w-1 h-1 rounded-full bg-primary shrink-0" aria-hidden="true" />
                           <span>{item}</span>
                         </li>
@@ -118,10 +118,10 @@ export default function ChangelogPage() {
             })}
           </div>
 
-          <div className="max-w-4xl mt-xl border border-dashed border-border/80 rounded-2xl bg-surface/30 p-lg sm:p-xl flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+          <div className="max-w-4xl mt-xl border border-dashed border-border/70 rounded-2xl bg-surface/30 p-lg sm:p-xl flex flex-col sm:flex-row sm:items-center justify-between gap-md">
             <div>
               <p className="font-label text-label-lg text-on-surface">Looking for newly added resources?</p>
-              <p className="font-body text-body-sm text-text-secondary mt-1">The New page shows the latest additions to the directory.</p>
+              <p className="font-body text-body-sm text-on-surface-secondary mt-1">The New page shows the latest additions to the directory.</p>
             </div>
             <Link to="/new" className="group inline-flex items-center gap-sm bg-surface text-on-surface border border-border hover:border-text-muted hover:bg-surface-elevated pl-md pr-1.5 py-1.5 rounded-full font-label text-label-md transition-all duration-[150ms] self-start sm:self-auto">
               <span>See new resources</span>

@@ -9,14 +9,14 @@ export default function NotFoundPage({
   backLabel = 'Go home',
 }) {
   return (
-    <main className="bg-surface">
+    <main>
       <SEO title={title} description={message} path="/404" noindex={true} />
-      <div className="border-t border-b border-dashed border-border/80 rounded-t-3xl bg-black">
-        <div className="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl py-3xl min-h-[60vh] flex items-center">
+      <div>
+        <div className=" py-3xl min-h-[60vh] flex items-center">
           <div className="max-w-xl">
             <p className="font-mono text-mono-sm text-on-surface-secondary mb-sm">404</p>
-            <h1 className="font-display text-display-lg-mobile md:text-display-lg text-on-background tracking-tight mb-md">{title}</h1>
-            <p className="font-body text-body-lg text-text-secondary mb-xl">{message}</p>
+            <h1 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface tracking-tight mb-md">{title}</h1>
+            <p className="font-body text-body-lg text-on-surface-secondary mb-xl">{message}</p>
             <div className="flex flex-wrap items-center gap-sm">
               <Link to={backTo} className="inline-flex items-center gap-sm h-12 px-xl rounded-full bg-primary text-on-primary font-label text-label-lg btn-primary-animated">
                 <span>{backLabel}</span>

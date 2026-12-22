@@ -28,12 +28,12 @@ export default function ContactPage() {
   }
 
   return (
-    <main className="bg-surface">
+    <main>
       <SEO title="Contact" description="Contact the WebAtlas team with feedback, suggestions, or resource submissions." path="/contact" noindex={false} />
-      <div className="border-t border-b border-dashed border-border/80 rounded-t-3xl bg-black">
-        <div className="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl py-2xl lg:py-3xl">
+      <div>
+        <div className="">
           <nav aria-label="Breadcrumb" className="mb-lg">
-            <Link to="/" className="group inline-flex items-center gap-xs px-md py-1.5 rounded-full border border-border bg-surface text-text-secondary hover:text-on-surface hover:border-text-muted font-label text-label-md transition-colors duration-[150ms]">
+            <Link to="/" className="group inline-flex items-center gap-xs px-md py-1.5 rounded-full border border-border bg-surface text-on-surface-secondary hover:text-on-surface hover:border-text-muted font-label text-label-md transition-colors duration-[150ms]">
               <ArrowLeft className="w-3.5 h-3.5 transition-transform duration-[150ms] group-hover:-translate-x-0.5" strokeWidth={1.5} aria-hidden="true" />
               <span>Home</span>
             </Link>
@@ -41,15 +41,15 @@ export default function ContactPage() {
 
           <div className="max-w-3xl space-y-md mb-2xl">
             <p className="font-mono text-mono-sm text-on-surface-secondary">Contact</p>
-            <h1 className="font-display text-display-lg-mobile md:text-display-lg text-on-background tracking-tight text-balance">Get in touch.</h1>
-            <p className="font-body text-body-lg text-text-secondary text-pretty max-w-2xl">
+            <h1 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface tracking-tight text-balance">Get in touch.</h1>
+            <p className="font-body text-body-lg text-on-surface-secondary text-pretty max-w-2xl">
               Have a question, a correction, or a site worth sharing? We read every message. For resource suggestions, the submission form is the fastest route.
             </p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
             <div className="lg:col-span-7">
-              <form onSubmit={onSubmit} className="border border-dashed border-border/80 rounded-2xl bg-surface/30 p-lg sm:p-xl space-y-md">
+              <form onSubmit={onSubmit} className="border border-dashed border-border/70 rounded-2xl bg-surface/30 p-lg sm:p-xl space-y-md">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-md">
                   <label className="block space-y-1.5">
                     <span className="font-label text-label-md text-on-surface">Name</span>
@@ -58,7 +58,7 @@ export default function ContactPage() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Your name"
-                      className="w-full h-11 px-md rounded-xl bg-background border border-border text-on-surface font-body text-body-sm placeholder:text-text-muted focus:outline-none focus:border-primary/60 transition-colors"
+                      className="w-full h-11 px-md rounded-xl bg-background border border-border text-on-surface font-body text-body-sm placeholder:text-on-surface-secondary focus:outline-none focus:border-primary/60 transition-colors"
                       autoComplete="name"
                       required
                     />
@@ -70,7 +70,7 @@ export default function ContactPage() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@example.com"
-                      className="w-full h-11 px-md rounded-xl bg-background border border-border text-on-surface font-body text-body-sm placeholder:text-text-muted focus:outline-none focus:border-primary/60 transition-colors"
+                      className="w-full h-11 px-md rounded-xl bg-background border border-border text-on-surface font-body text-body-sm placeholder:text-on-surface-secondary focus:outline-none focus:border-primary/60 transition-colors"
                       autoComplete="email"
                       required
                     />
@@ -99,7 +99,7 @@ export default function ContactPage() {
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Tell us what's on your mind..."
                     rows={6}
-                    className="w-full px-md py-3 rounded-xl bg-background border border-border text-on-surface font-body text-body-sm placeholder:text-text-muted focus:outline-none focus:border-primary/60 transition-colors resize-y min-h-[140px]"
+                    className="w-full px-md py-3 rounded-xl bg-background border border-border text-on-surface font-body text-body-sm placeholder:text-on-surface-secondary focus:outline-none focus:border-primary/60 transition-colors resize-y min-h-[140px]"
                     required
                   />
                 </label>
@@ -111,7 +111,7 @@ export default function ContactPage() {
                       <Send className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
                     </span>
                   </button>
-                  {status && <p className="font-mono text-mono-xs text-text-secondary">{status}</p>}
+                  {status && <p className="font-mono text-mono-xs text-on-surface-secondary">{status}</p>}
                 </div>
               </form>
             </div>
@@ -122,7 +122,7 @@ export default function ContactPage() {
                   <Mail className="w-5 h-5" strokeWidth={1.5} aria-hidden="true" />
                 </div>
                 <h2 className="font-display text-headline-sm text-on-surface">Email directly</h2>
-                <p className="font-body text-body-sm text-text-secondary">Prefer your own mail client? Write to us anytime.</p>
+                <p className="font-body text-body-sm text-on-surface-secondary">Prefer your own mail client? Write to us anytime.</p>
                 <a href={`mailto:${CONTACT_EMAIL}`} className="inline-flex font-mono text-mono-xs text-primary hover:underline underline-offset-4 break-all">{CONTACT_EMAIL}</a>
               </div>
 
@@ -131,16 +131,16 @@ export default function ContactPage() {
                   <MessageSquarePlus className="w-5 h-5" strokeWidth={1.5} aria-hidden="true" />
                 </div>
                 <h2 className="font-display text-headline-sm text-on-surface">Suggest a resource</h2>
-                <p className="font-body text-body-sm text-text-secondary">The best way to get a site listed is through our submission form. It goes straight into the review queue.</p>
+                <p className="font-body text-body-sm text-on-surface-secondary">The best way to get a site listed is through our submission form. It goes straight into the review queue.</p>
                 <Link to="/submit" className="inline-flex items-center gap-xs font-label text-label-md text-primary hover:underline underline-offset-4">
                   <span>Submit a resource</span>
                   <ArrowLeft className="w-3.5 h-3.5 rotate-180" strokeWidth={1.5} aria-hidden="true" />
                 </Link>
               </div>
 
-              <div className="rounded-2xl border border-dashed border-border/80 bg-surface/20 p-lg">
+              <div className="rounded-2xl border border-dashed border-border/70 bg-surface/20 p-lg">
                 <p className="font-mono text-mono-sm text-on-surface-secondary mb-2">A small note</p>
-                <p className="font-body text-body-sm text-text-secondary leading-relaxed">
+                <p className="font-body text-body-sm text-on-surface-secondary leading-relaxed">
                   WebAtlas is an independent, editorial project. We may take a little time to reply, but we do read every message.
                 </p>
               </div>
