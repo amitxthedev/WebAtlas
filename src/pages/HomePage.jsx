@@ -254,24 +254,9 @@ export default function HomePage() {
 
         <div className="relative z-10 max-w-[1440px] mx-auto px-md sm:px-lg lg:px-xl pt-xl sm:pt-2xl lg:pt-[56px] pb-0">
           <div className="max-w-5xl mx-auto text-center flex flex-col items-center gap-lg">
-            <Link
-              to="/lists"
-              className="animate-hero-1 inline-flex items-center gap-sm sm:gap-md border border-border bg-surface/70 hover:border-text-muted rounded-full pl-1.5 pr-md py-1.5 transition-colors duration-[150ms]"
-            >
-              <span className="flex items-center -space-x-2 shrink-0" aria-hidden="true">
-                <img src="/images/avatars/avatar-1.png" alt="" className="w-6 h-6 rounded-full object-cover ring-2 ring-surface border border-border/40" loading="lazy" />
-                <img src="/images/avatars/avatar-2.png" alt="" className="w-6 h-6 rounded-full object-cover ring-2 ring-surface border border-border/40" loading="lazy" />
-                <img src="/images/avatars/avatar-3.png" alt="" className="w-6 h-6 rounded-full object-cover ring-2 ring-surface border border-border/40" loading="lazy" />
-              </span>
-              <span className="font-mono text-[11px] sm:text-mono-xs text-text-secondary uppercase tracking-wider whitespace-nowrap">
-                The internet, better discovered
-              </span>
-              <ArrowRight className="w-3.5 h-3.5 shrink-0 text-primary" strokeWidth={1.5} aria-hidden="true" />
-            </Link>
-
-            <h1 className="animate-hero-2 font-display text-[30px] leading-[34px] tracking-[-0.8px] sm:text-[48px] sm:leading-[52px] sm:tracking-[-1.2px] lg:text-display-xl text-on-background text-balance max-w-4xl">
+            <h1 className="animate-hero-2 font-display text-[42px] leading-[44px] tracking-[-1.2px] sm:text-[62px] sm:leading-[64px] sm:tracking-[-1.8px] lg:text-[92px] lg:leading-[94px] lg:tracking-[-2.8px] text-on-background text-balance max-w-5xl">
               The internet{' '}
-              <span className="hidden sm:inline-flex items-center align-middle mx-1 -translate-y-0.5 sm:w-12 sm:h-12 lg:w-14 lg:h-14 rounded-full overflow-hidden border border-border bg-black shadow-lg" aria-hidden="true">
+              <span className="hidden sm:inline-flex items-center align-middle mx-1 -translate-y-0.5 sm:w-14 sm:h-14 lg:w-[72px] lg:h-[72px] rounded-full overflow-hidden border border-border bg-black shadow-lg" aria-hidden="true">
                 <img src="/images/earth.png" alt="" className="w-full h-full object-cover" />
               </span>{' '}
               is<br className="hidden sm:inline" /> bigger than you think.
@@ -318,9 +303,9 @@ export default function HomePage() {
               </g>
             </svg>
 
-            <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-md lg:gap-sm items-end">
+            <div className="relative z-10 flex overflow-x-auto snap-x snap-mandatory gap-3 pb-2 -mx-4 px-4 sm:-mx-0 sm:px-0 sm:grid sm:grid-cols-2 lg:grid-cols-12 sm:overflow-visible sm:gap-md lg:gap-sm items-end [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {/* 1. Far-Left Tall Step: Editorial Feature + Globe */}
-              <div className="animate-preview-1 relative lg:col-span-3 rounded-t-xl border border-b-0 border-border shadow-2xl overflow-hidden lg:min-h-[285px] flex flex-col justify-between bg-surface" style={{ backgroundImage: 'linear-gradient(165deg, rgba(27, 38, 23, 0.55) 0%, rgba(16, 19, 16, 0.96) 55%, rgba(8, 10, 9, 1) 100%)' }}>
+              <div className="animate-preview-1 relative min-w-[82%] sm:min-w-0 snap-center lg:col-span-3 rounded-2xl sm:rounded-t-xl sm:rounded-b-none border border-border sm:border-b-0 shadow-2xl overflow-hidden min-h-[220px] lg:min-h-[285px] flex flex-col justify-between bg-surface" style={{ backgroundImage: 'linear-gradient(165deg, rgba(27, 38, 23, 0.55) 0%, rgba(16, 19, 16, 0.96) 55%, rgba(8, 10, 9, 1) 100%)' }}>
                 <div className="relative z-10 p-md lg:p-lg space-y-xs">
                   <h2 className="font-display text-headline-md text-on-background tracking-tight">The good parts of the internet.</h2>
                   <p className="font-body text-body-sm text-text-secondary leading-relaxed">Quiet tools, thoughtful blogs, and useful websites you rarely find in a feed.</p>
@@ -331,7 +316,7 @@ export default function HomePage() {
               </div>
 
               {/* 2. Inner-Left Mid Step: Clean Editorial Quote */}
-              <div className="animate-preview-2 relative lg:col-span-2 rounded-t-xl border border-b-0 border-border shadow-xl overflow-hidden lg:min-h-[210px] flex flex-col justify-between p-md bg-surface-elevated">
+              <div className="animate-preview-2 relative min-w-[72%] sm:min-w-0 snap-center lg:col-span-2 rounded-2xl sm:rounded-t-xl sm:rounded-b-none border border-border sm:border-b-0 shadow-xl overflow-hidden min-h-[190px] lg:min-h-[210px] flex flex-col justify-between p-md bg-surface-elevated">
                 <div className="relative z-10 space-y-xs">
                   <span className="font-display text-xl leading-none text-primary block" aria-hidden="true">“</span>
                   <p className="font-body text-body-sm text-on-surface-elevated leading-relaxed text-balance">Every Monday I open three tabs from here before checking email.</p>
@@ -346,7 +331,7 @@ export default function HomePage() {
               </div>
 
               {/* 3. Center-Bottom Low Step: Community Voices */}
-              <div className="animate-preview-3 relative lg:col-span-2 rounded-t-xl border border-b-0 border-border shadow-xl overflow-hidden lg:min-h-[145px] flex flex-col justify-between p-md bg-surface">
+              <div className="animate-preview-3 relative min-w-[68%] sm:min-w-0 snap-center lg:col-span-2 rounded-2xl sm:rounded-t-xl sm:rounded-b-none border border-border sm:border-b-0 shadow-xl overflow-hidden min-h-[170px] lg:min-h-[145px] flex flex-col justify-between p-md bg-surface">
                 <div className="relative z-10 space-y-xs">
                   <h2 className="font-display text-headline-sm text-on-surface tracking-tight">Shared by people</h2>
                   <p className="font-body text-body-sm text-text-secondary">Designers, devs, and curious minds.</p>
@@ -365,7 +350,7 @@ export default function HomePage() {
               </div>
 
               {/* 4. Inner-Right Mid Step: Worth a Tab + Mini Sketch Preview */}
-              <div className="animate-preview-4 relative lg:col-span-2 rounded-t-xl border border-b-0 border-border shadow-xl overflow-hidden lg:min-h-[210px] flex flex-col justify-between p-md bg-surface-elevated">
+              <div className="animate-preview-4 relative min-w-[72%] sm:min-w-0 snap-center lg:col-span-2 rounded-2xl sm:rounded-t-xl sm:rounded-b-none border border-border sm:border-b-0 shadow-xl overflow-hidden min-h-[190px] lg:min-h-[210px] flex flex-col justify-between p-md bg-surface-elevated">
                 <div className="relative z-10 space-y-xs">
                   <h2 className="font-display text-headline-sm text-on-surface-elevated tracking-tight">Worth a tab</h2>
                   <p className="font-body text-body-sm text-text-secondary">Tested and written up by hand.</p>
@@ -387,7 +372,7 @@ export default function HomePage() {
               </div>
 
               {/* 5. Far-Right Tall Step: Directory Picks */}
-              <div className="animate-preview-5 relative sm:col-span-2 lg:col-span-3 rounded-t-xl border border-b-0 border-border shadow-2xl overflow-hidden lg:min-h-[285px] flex flex-col justify-between p-md lg:p-lg bg-surface" style={{ backgroundImage: 'linear-gradient(195deg, rgba(27, 38, 23, 0.55) 0%, rgba(16, 19, 16, 0.96) 55%, rgba(8, 10, 9, 1) 100%)' }}>
+              <div className="animate-preview-5 relative min-w-[82%] sm:min-w-0 snap-center sm:col-span-2 lg:col-span-3 rounded-2xl sm:rounded-t-xl sm:rounded-b-none border border-border sm:border-b-0 shadow-2xl overflow-hidden min-h-[220px] lg:min-h-[285px] flex flex-col justify-between p-md lg:p-lg bg-surface" style={{ backgroundImage: 'linear-gradient(195deg, rgba(27, 38, 23, 0.55) 0%, rgba(16, 19, 16, 0.96) 55%, rgba(8, 10, 9, 1) 100%)' }}>
                 <div className="relative z-10 space-y-xs">
                   <h2 className="font-display text-headline-md text-on-background tracking-tight">Find what you didn’t know existed.</h2>
                   <p className="font-body text-body-sm text-text-secondary leading-relaxed">Browse free browser utilities, indie search engines, and open type foundries—without a single ad.</p>
