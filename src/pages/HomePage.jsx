@@ -27,40 +27,46 @@ function timeLabel(dateStr) {
   return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 }
 
-function ProjectCard({ item, saved, onToggleSave }) {
+function ProjectCard({ item, index, saved, onToggleSave }) {
   const logo = resourceLogo(item);
-  const preview = resourcePreview(item);
-  const meta = [item.categoryLabel || item.type, item.pricing].filter(Boolean).join(' · ');
+  const when = timeLabel(item.date);
+  const meta = [item.categoryLabel || item.type, item.pricing].filter(Boolean);
   return (
-    <article className="group rounded-xl bg-surface-card/65 backdrop-blur-xl border border-border/70 hover:border-border-strong overflow-hidden transition-all duration-200 flex flex-col">
-      <Link to={`/resource/${item.id}`} className="block relative aspect-[16/10] bg-surface-elevated overflow-hidden border-b border-border/60">
-        <img src={preview} alt={`${item.name} preview`} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" loading="lazy" onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = logo; e.currentTarget.className = 'w-full h-full object-contain p-10 bg-surface-elevated'; }} />
-        <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/50 to-transparent pointer-events-none" />
-      </Link>
-      <div className="p-gutter-lg flex flex-col gap-gutter-md flex-1">
-        <div className="flex items-start justify-between gap-gutter-md">
+    <article className="group p-gutter-lg rounded-xl bg-surface-card/65 backdrop-blur-xl border border-border/70 hover:border-border-strong hover:bg-surface-elevated/60 transition-all duration-200 flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-lg">
+      <div className="flex items-start gap-gutter-md sm:gap-gutter-lg min-w-0 flex-1">
+        <Link to={`/resource/${item.id}`} aria-label={item.name} className="shrink-0 w-14 h-14 rounded-full bg-surface-elevated/85 border border-border-strong/60 flex items-center justify-center transition-transform duration-300 group-hover:scale-105 overflow-hidden">
+          {logo ? (
+            <img src={logo} alt="" className="w-8 h-8 object-contain" loading="lazy" onError={(e) => { e.currentTarget.style.display = 'none'; e.currentTarget.nextElementSibling.style.display = 'flex'; }} />
+          ) : null}
+          <span className={`w-8 h-8 items-center justify-center font-headline text-headline-sm text-electric-blue ${logo ? 'hidden' : 'flex'}`}>{item.name.charAt(0)}</span>
+        </Link>
+        <div className="min-w-0 flex-1">
           <div className="flex items-center gap-gutter-sm min-w-0">
-            <Link to={`/resource/${item.id}`} aria-label={item.name} className="shrink-0 w-10 h-10 rounded-lg bg-surface-elevated border border-border/70 flex items-center justify-center overflow-hidden">
-              {logo ? <img src={logo} alt="" className="w-6 h-6 object-contain" loading="lazy" onError={(e) => { e.currentTarget.style.display = 'none'; e.currentTarget.nextElementSibling.style.display = 'flex'; }} /> : null}
-              <span className={`w-6 h-6 items-center justify-center font-headline text-body-sm text-electric-blue ${logo ? 'hidden' : 'flex'}`}>{item.name.charAt(0)}</span>
-            </Link>
-            <div className="min-w-0">
-              <Link to={`/resource/${item.id}`} className="font-headline text-headline-sm text-on-surface hover:text-neon-cyan transition-colors truncate block">{item.name}</Link>
-              <p className="text-body-sm text-on-surface-secondary truncate">{item.domain || meta || 'Website'}</p>
-            </div>
+            <span className="font-mono text-mono-sm text-electric-blue tabular-nums shrink-0">{String(index + 1).padStart(2, '0')}</span>
+            <Link to={`/resource/${item.id}`} className="font-headline text-headline-sm text-on-surface hover:text-neon-cyan transition-colors truncate">{item.name}</Link>
+            {when ? <span className="font-mono text-mono-sm text-on-surface-secondary hidden sm:inline shrink-0">· {when}</span> : null}
           </div>
-          <button type="button" aria-label={saved ? `Remove ${item.name} from saved` : `Save ${item.name}`} aria-pressed={saved} onClick={() => onToggleSave(item.id)} className={`shrink-0 w-9 h-9 rounded-lg border inline-flex items-center justify-center transition-all duration-200 active:scale-95 ${saved ? 'bg-electric-blue/10 border-electric-blue/50 text-electric-blue' : 'bg-surface-elevated/50 border-border/70 hover:border-border-strong text-on-surface-secondary hover:text-on-surface'}`}>
-            <Bookmark className="w-4 h-4" strokeWidth={1.8} aria-hidden="true" fill={saved ? 'currentColor' : 'none'} />
-          </button>
+          <p className="text-body-sm text-on-surface-secondary mt-0.5 line-clamp-2">{item.description || 'A useful website worth exploring.'}</p>
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mt-gutter-sm text-body-sm text-on-surface-secondary">
+            <span className="text-on-surface/90 truncate">{item.domain || item.name}</span>
+            {meta.map((m, i) => (
+              <span key={i} className="inline-flex items-center gap-2">
+                <span className="text-on-surface-secondary/60" aria-hidden="true">·</span>
+                <span className="font-mono text-mono-sm text-on-surface-secondary">{m}</span>
+              </span>
+            ))}
+          </div>
         </div>
-        <p className="text-body-sm text-on-surface-secondary line-clamp-2">{item.description || 'A useful website worth exploring.'}</p>
-        <div className="mt-auto flex items-center justify-between gap-gutter-sm pt-1">
-          <span className="font-mono text-mono-sm text-on-surface-secondary truncate">{meta || 'Resource'}</span>
-          <Link to={`/resource/${item.id}`} className="group/btn inline-flex items-center gap-1.5 text-on-surface-secondary hover:text-on-surface transition-colors shrink-0">
-            <span className="font-label text-label-sm">View</span>
-            <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" strokeWidth={1.8} aria-hidden="true" />
-          </Link>
-        </div>
+      </div>
+
+      <div className="flex items-center justify-end gap-gutter-sm shrink-0">
+        <button type="button" aria-label={saved ? `Remove ${item.name} from saved` : `Save ${item.name}`} aria-pressed={saved} onClick={() => onToggleSave(item.id)} className={`group/btn w-10 h-10 rounded-lg border inline-flex items-center justify-center transition-all duration-200 active:scale-95 ${saved ? 'bg-electric-blue/10 border-electric-blue/50 text-electric-blue' : 'bg-surface-elevated/50 border-border/70 hover:border-border-strong text-on-surface-secondary hover:text-on-surface'}`}>
+          <Bookmark className="w-4 h-4 transition-transform duration-200 group-hover/btn:scale-110" strokeWidth={1.8} aria-hidden="true" fill={saved ? 'currentColor' : 'none'} />
+        </button>
+        <Link to={`/resource/${item.id}`} className="group/btn h-10 px-3 rounded-lg bg-surface-elevated/50 border border-border/70 hover:border-border-strong inline-flex items-center gap-2 text-on-surface-secondary hover:text-on-surface transition-all duration-200 active:scale-95">
+          <span className="font-label text-label-sm">View</span>
+          <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" strokeWidth={1.8} aria-hidden="true" />
+        </Link>
       </div>
     </article>
   );
@@ -211,7 +217,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div aria-label="Products" className="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+          <div aria-label="Resources" className="flex flex-col gap-gutter-md">
             {loading ? (
               Array.from({ length: 6 }).map((_, i) => <div key={i} className="rounded-xl bg-surface-card/65 border border-border/70 overflow-hidden"><div className="aspect-[16/10] bg-white/[0.06] animate-pulse" /><div className="p-gutter-lg space-y-3"><div className="h-4 w-2/3 bg-white/[0.06] rounded animate-pulse" /><div className="h-3.5 w-full bg-white/[0.06] rounded animate-pulse" /><div className="h-3.5 w-4/5 bg-white/[0.06] rounded animate-pulse" /></div></div>)
             ) : error ? (
@@ -226,10 +232,11 @@ export default function HomePage() {
                 <p className="text-body-sm text-on-surface-secondary mt-1">Try a different filter or search term.</p>
               </div>
             ) : (
-              feedItems.map((item) => (
+              feedItems.map((item, index) => (
                 <ProjectCard
                   key={item.id}
                   item={item}
+                  index={index}
                   saved={isSaved(item.id)}
                   onToggleSave={toggleSaved}
                 />
