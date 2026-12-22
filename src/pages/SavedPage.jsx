@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+﻿import { Link } from 'react-router-dom';
 import { ArrowLeft, Bookmark } from 'lucide-react';
 import { useSaved } from '../context/SavedContext';
 import { useData } from '../context/DataContext';
@@ -55,7 +55,7 @@ export default function SavedPage() {
                 <Bookmark className="w-5 h-5" strokeWidth={1.5} aria-hidden="true" />
               </div>
               <p className="font-display text-headline-md text-on-background mb-sm">No saved resources yet</p>
-              <p className="font-body text-body-md text-text-secondary mb-lg max-w-md mx-auto">Save websites you want to revisit. They’ll be kept here on this device.</p>
+              <p className="font-body text-body-md text-text-secondary mb-lg max-w-md mx-auto">Save websites you want to revisit. They're saved in this browser on this device.</p>
               <Link to="/lists" className="inline-flex items-center gap-sm bg-primary text-on-primary hover:bg-primary-hover px-lg py-2 rounded-full font-label text-label-md transition-colors duration-[150ms]">
                 Browse the directory
               </Link>
@@ -66,3 +66,4 @@ export default function SavedPage() {
     </main>
   );
 }
+
