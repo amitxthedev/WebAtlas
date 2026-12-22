@@ -149,7 +149,7 @@ export default function CollectionDetailPage() {
           <div className="flex items-end justify-between gap-md mb-md">
             <div>
               <h2 className="font-display text-headline-md text-on-background tracking-tight">Resources in this collection</h2>
-              <p className="font-body text-body-sm text-text-secondary mt-1">Hand-picked links, in one place.</p>
+              <p className="font-body text-body-sm text-text-secondary mt-1">Resources included in this collection.</p>
             </div>
           </div>
 
@@ -171,7 +171,7 @@ export default function CollectionDetailPage() {
           ) : (
             <div className="border border-dashed border-border/80 rounded-2xl p-2xl text-center bg-surface/30">
               <p className="font-display text-headline-md text-on-background mb-sm">No resources yet</p>
-              <p className="font-body text-body-md text-text-secondary mb-lg">This collection is being curated. Explore the full directory in the meantime.</p>
+              <p className="font-body text-body-md text-text-secondary mb-lg">This collection doesn't have resources yet. Explore the full directory in the meantime.</p>
               <Link to="/lists" className="inline-flex items-center gap-sm bg-primary text-on-primary hover:bg-primary-hover px-lg py-2 rounded-full font-label text-label-md transition-colors duration-[150ms]">
                 <span>Browse all lists</span>
                 <ArrowUpRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />

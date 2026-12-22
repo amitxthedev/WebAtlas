@@ -176,12 +176,23 @@ export default function AllListsPage() {
                       className="w-full h-10 pl-10 pr-md rounded-full bg-surface border border-border text-on-surface placeholder:text-text-secondary font-body text-body-sm focus:outline-none focus:border-primary focus:ring-0"
                     />
                   </div>
+                  {(query || category !== 'all' || pricing !== 'All') && (
+                    <div className="mt-sm flex items-center justify-between gap-sm">
+                      <span className="font-mono text-mono-xs text-text-secondary">{filtered.length} results</span>
+                      <button type="button" onClick={clearFilters} className="font-mono text-mono-xs text-primary hover:underline underline-offset-4">Clear filters</button>
+                    </div>
+                  )}
                 </div>
               </div>
 
               <div className="border border-dashed border-border/80 rounded-2xl overflow-hidden">
                 {loading ? (
                   <div className="p-2xl flex items-center justify-center gap-sm"><Spinner /><p className="font-mono text-mono-xs text-text-secondary">Loading resources...</p></div>
+                ) : error ? (
+                  <div className="p-2xl text-center space-y-md">
+                    <p className="font-display text-headline-sm text-on-background">Couldn’t load resources</p>
+                    <p className="font-body text-body-sm text-text-secondary">{error}</p>
+                  </div>
                 ) : filtered.length > 0 ? (
                   <div className="grid grid-cols-1 md:grid-cols-2 items-stretch">
                     {filtered.map((resource, idx) => {

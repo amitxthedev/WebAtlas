@@ -21,7 +21,7 @@ export default function NewResourcesPage() {
           <div className="max-w-xl space-y-xs mb-xl">
             <p className="font-mono text-mono-xs text-primary uppercase tracking-wider">New resources</p>
             <h1 className="font-display text-display-lg-mobile md:text-display-lg text-on-background tracking-tight">Recently added</h1>
-            <p className="font-body text-body-md text-text-secondary">Fresh finds for curious minds—newly added resources, checked and worth your time.</p>
+            <p className="font-body text-body-md text-text-secondary">The latest websites and tools added to WebAtlas.</p>
           </div>
           <div className="border border-dashed border-border/80 rounded-2xl overflow-hidden">
             <div className="grid grid-cols-1 md:grid-cols-2 items-stretch">

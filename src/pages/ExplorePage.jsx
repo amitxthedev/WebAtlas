@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+﻿import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { useData } from '../context/DataContext';
 import ResourceCard from '../components/resources/ResourceCard';
@@ -20,8 +20,8 @@ export default function ExplorePage() {
         <div className="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl py-2xl lg:py-3xl">
           <div className="max-w-xl mb-2xl">
             <p className="font-mono text-mono-xs text-primary uppercase tracking-wider mb-sm">Explore</p>
-            <h1 className="font-display text-display-lg-mobile md:text-display-lg text-on-background tracking-tight mb-md">Explore the internet, by category</h1>
-            <p className="font-body text-body-lg text-text-secondary">Browse the directory by what you’re looking for—design tools, developer utilities, communities, learning, and quiet corners worth a tab.</p>
+            <h1 className="font-display text-display-lg-mobile md:text-display-lg text-on-background tracking-tight mb-md">Browse by category</h1>
+            <p className="font-body text-body-lg text-text-secondary">Pick a category to find design tools, developer utilities, communities, learning resources, and other useful sites.</p>
           </div>
 
           <div className="border border-dashed border-border/80 rounded-2xl overflow-hidden mb-2xl">
@@ -88,3 +88,4 @@ export default function ExplorePage() {
     </main>
   );
 }
+

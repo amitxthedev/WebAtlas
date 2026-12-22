@@ -17,7 +17,7 @@ export default function CategoryPage() {
   }
 
   if (!category || category.id === 'all') {
-    return <NotFoundPage title="Category not found" message="This category doesnâ€™t exist. Browse the full directory instead." backTo="/lists" backLabel="Browse all lists" />;
+    return <NotFoundPage title="Category not found" message="This category doesn't exist. Browse the full directory instead." backTo="/lists" backLabel="Browse all lists" />;
   }
 
   const faqs = [
@@ -55,7 +55,7 @@ export default function CategoryPage() {
             <div className="space-y-xs max-w-xl">
               <p className="font-mono text-mono-xs text-primary uppercase tracking-wider">Category</p>
               <h1 className="font-display text-display-lg-mobile md:text-display-lg text-on-background tracking-tight">{category.name}</h1>
-              <p className="font-body text-body-md text-text-secondary">Curated {category.name.toLowerCase()} resources from the WebAtlas directory.</p>
+              <p className="font-body text-body-md text-text-secondary">{category.description || `Browse ${category.name.toLowerCase()} resources from the WebAtlas directory.`}</p>
             </div>
             <span className="font-mono text-mono-xs text-text-secondary">{list.length} {list.length === 1 ? 'resource' : 'resources'}</span>
           </div>
@@ -78,14 +78,14 @@ export default function CategoryPage() {
           ) : (
             <div className="border border-dashed border-border/80 rounded-2xl p-2xl text-center bg-surface/30">
               <p className="font-display text-headline-md text-on-background mb-sm">No resources yet</p>
-              <p className="font-body text-body-md text-text-secondary mb-lg">This category is being curated. Check back soon.</p>
+              <p className="font-body text-body-md text-text-secondary mb-lg">No resources in this category yet. You can browse all lists or submit a useful site.</p>
               <Link to="/lists" className="inline-flex items-center gap-sm bg-primary text-on-primary hover:bg-primary-hover px-lg py-2 rounded-full font-label text-label-md transition-colors duration-[150ms]">Browse all lists</Link>
             </div>
           )}
 
           <section className="mt-2xl pt-xl border-t border-dashed border-border/80">
             <p className="font-mono text-mono-xs text-primary uppercase tracking-wider mb-sm">FAQ</p>
-            <h2 className="font-display text-headline-lg text-on-background tracking-tight mb-lg">About {category.name.toLowerCase()} resources</h2>
+            <h2 className="font-display text-headline-lg text-on-background tracking-tight mb-lg">Common questions</h2>
             <div className="space-y-sm">
               {faqs.map((f) => (
                 <details key={f.q} className="border border-dashed border-border/80 rounded-xl bg-surface/30 p-md">
@@ -100,4 +100,5 @@ export default function CategoryPage() {
     </main>
   );
 }
+
 
