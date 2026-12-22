@@ -259,7 +259,7 @@ export default function HomePage() {
               <span className="hidden sm:inline-flex items-center align-middle mx-1 -translate-y-0.5 sm:w-14 sm:h-14 lg:w-[72px] lg:h-[72px] rounded-full overflow-hidden border border-border bg-black shadow-lg" aria-hidden="true">
                 <img src="/images/earth.png" alt="" className="w-full h-full object-cover" />
               </span>{' '}
-              is<br className="hidden sm:inline" /> bigger than you think.
+              is<br className="hidden sm:inline" /> <span className="text-gradient-animated">bigger than you think.</span>
             </h1>
 
             <p className="animate-hero-3 font-body text-body-md sm:text-[17px] sm:leading-[28px] text-text-secondary max-w-[540px] mx-auto text-balance">
