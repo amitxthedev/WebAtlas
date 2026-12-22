@@ -62,7 +62,7 @@ export default function Navbar() {
               <span className="font-mono text-mono-sm text-on-surface-secondary uppercase hidden sm:inline">Showcase</span>
             </Link>
 
-            <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-1 p-1 rounded-full bg-surface-elevated/55 backdrop-blur-xl border border-border/70">
+            <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-1 p-1 rounded-full bg-surface-elevated/55 backdrop-blur-xl border border-border/70">
               {navItems.map((item) => {
                 const Icon = item.icon;
                 return (
@@ -75,14 +75,14 @@ export default function Navbar() {
             </nav>
           </div>
 
-          <div className="flex items-center gap-gutter-md">
-            <button type="button" aria-label="Search websites" onClick={() => setSearchOpen(true)} className="hidden sm:flex items-center h-9 w-64 px-gutter-md rounded-lg bg-surface-elevated/60 backdrop-blur-md border border-border/70 text-on-surface-secondary gap-gutter-sm hover:border-border-strong transition-colors">
+          <div className="flex items-center gap-gutter-sm sm:gap-gutter-md min-w-0">
+            <button type="button" aria-label="Search websites" onClick={() => setSearchOpen(true)} className="hidden md:flex items-center h-9 w-44 lg:w-56 xl:w-64 px-gutter-md rounded-lg bg-surface-elevated/60 backdrop-blur-md border border-border/70 text-on-surface-secondary gap-gutter-sm hover:border-border-strong transition-colors min-w-0">
               <Search className="w-4 h-4 shrink-0" strokeWidth={1.8} aria-hidden="true" />
-              <span className="text-body-sm text-on-surface-secondary flex-1 text-left">Search websites...</span>
-              <kbd className="font-mono text-mono-sm text-on-surface-secondary">⌘K</kbd>
+              <span className="text-body-sm text-on-surface-secondary flex-1 text-left truncate">Search websites...</span>
+              <kbd className="font-mono text-mono-sm text-on-surface-secondary hidden xl:inline">Ctrl K</kbd>
             </button>
 
-            <button type="button" aria-label="Search" onClick={() => setSearchOpen(true)} className="sm:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg bg-surface-elevated/60 backdrop-blur-md border border-border/70 text-on-surface-secondary hover:text-on-surface">
+            <button type="button" aria-label="Search" onClick={() => setSearchOpen(true)} className="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg bg-surface-elevated/60 backdrop-blur-md border border-border/70 text-on-surface-secondary hover:text-on-surface shrink-0">
               <Search className="w-4 h-4" strokeWidth={1.8} aria-hidden="true" />
             </button>
 
@@ -96,7 +96,7 @@ export default function Navbar() {
               {savedIds.length > 0 && <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-neon-cyan" />}
             </button>
 
-            <Link to="/account" aria-label="Account" className="hidden md:flex items-center gap-gutter-xs shrink-0 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue" onClick={close}>
+            <Link to="/account" aria-label="Account" className="hidden sm:flex items-center gap-gutter-xs shrink-0 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue" onClick={close}>
               {user?.avatar_url ? (
                 <img src={user.avatar_url} alt={user.name || 'Account'} className="w-8 h-8 rounded-full object-cover border border-border-strong hover:border-electric-blue transition-colors" referrerPolicy="no-referrer" />
               ) : (
@@ -104,7 +104,7 @@ export default function Navbar() {
               )}
             </Link>
 
-            <button type="button" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen((v) => !v)} className="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg bg-surface-elevated/60 backdrop-blur-md border border-border/70 text-on-surface">
+            <button type="button" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen((v) => !v)} className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg bg-surface-elevated/60 backdrop-blur-md border border-border/70 text-on-surface shrink-0">
               {open ? <X className="w-4 h-4" strokeWidth={1.8} aria-hidden="true" /> : <Menu className="w-4 h-4" strokeWidth={1.8} aria-hidden="true" />}
             </button>
           </div>
@@ -142,7 +142,7 @@ export default function Navbar() {
         </div>
       )}
 
-      <div className={`md:hidden fixed inset-0 z-[200] ${open ? 'pointer-events-auto' : 'pointer-events-none'}`} aria-hidden={!open}>
+      <div className={`lg:hidden fixed inset-0 z-[200] ${open ? 'pointer-events-auto' : 'pointer-events-none'}`} aria-hidden={!open}>
         <button type="button" aria-label="Close menu overlay" onClick={close} className={`absolute inset-0 bg-black/55 backdrop-blur-[2px] transition-opacity duration-300 ${open ? 'opacity-100' : 'opacity-0'}`} />
         <div id="mobile-menu" className={`absolute top-0 left-0 bottom-0 w-[min(86vw,340px)] bg-surface border-r border-border shadow-2xl transition-transform duration-300 ease-[cubic-bezier(.22,1,.36,1)] ${open ? 'translate-x-0' : '-translate-x-full'}`}>
           <div className="h-16 px-page-mobile flex items-center justify-between border-b border-border/80">

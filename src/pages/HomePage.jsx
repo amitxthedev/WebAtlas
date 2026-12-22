@@ -6,6 +6,7 @@ import { useData } from '../context/DataContext';
 import { useSaved } from '../context/SavedContext';
 import { resourceLogo, resourcePreview } from '../utils/image';
 import ShowcaseShell from '../components/layout/ShowcaseShell';
+import { ResourceCardSkeleton, SideCardSkeleton, Skeleton } from '../components/common/Skeleton';
 
 const feedTabs = [
   { id: 'featured', label: 'Featured', icon: Flame },
@@ -29,6 +30,7 @@ function timeLabel(dateStr) {
 function ProjectCard({ item, index, saved, onToggleSave }) {
   const logo = resourceLogo(item);
   const when = timeLabel(item.date);
+  const meta = [item.categoryLabel || item.type, item.pricing].filter(Boolean).join(' · ');
   return (
     <article className="group p-gutter-lg rounded-xl bg-surface-card/65 backdrop-blur-xl border border-border/70 hover:border-border-strong hover:bg-surface-elevated/60 transition-all duration-200 flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-lg">
       <div className="flex items-start gap-gutter-md sm:gap-gutter-lg min-w-0 flex-1">
@@ -40,22 +42,15 @@ function ProjectCard({ item, index, saved, onToggleSave }) {
         </Link>
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-gutter-sm min-w-0">
-            <span className="font-mono text-mono-sm text-electric-blue tabular-nums shrink-0">{String(index + 1).padStart(2, '0')}</span>
+            <span className="font-mono text-mono-sm text-on-surface-secondary tabular-nums shrink-0">{String(index + 1).padStart(2, '0')}</span>
             <Link to={`/resource/${item.id}`} className="font-headline text-headline-sm text-on-surface hover:text-neon-cyan transition-colors truncate">{item.name}</Link>
-            {when ? <span className="font-mono text-mono-sm text-on-surface-secondary hidden sm:inline shrink-0">· {when}</span> : null}
+            {when ? <span className="font-mono text-mono-sm text-on-surface-secondary hidden sm:inline shrink-0">{when}</span> : null}
           </div>
           <p className="text-body-sm text-on-surface-secondary mt-0.5 line-clamp-2">{item.description || 'A useful website worth exploring.'}</p>
-          <div className="flex flex-wrap items-center gap-2 mt-gutter-sm">
-            <span className="inline-flex items-center gap-1.5 text-body-sm text-on-surface-secondary mr-1 min-w-0">
-              <span className="text-on-surface font-medium truncate">{item.domain || item.name}</span>
-              <span className="font-mono text-mono-sm text-on-surface-secondary truncate">· {item.categoryLabel || item.type || 'Resource'}</span>
-            </span>
-            {item.pricing ? (
-              <span className="h-7 px-2.5 rounded-full bg-surface-elevated/65 border border-border/60 inline-flex items-center font-mono text-mono-sm text-on-surface-secondary">
-                {item.pricing}
-              </span>
-            ) : null}
-          </div>
+          <p className="text-body-sm text-on-surface-secondary mt-gutter-sm truncate">
+            <span className="text-on-surface/90">{item.domain || item.name}</span>
+            {meta ? <span className="text-on-surface-secondary"> · {meta}</span> : null}
+          </p>
         </div>
       </div>
 
@@ -91,7 +86,7 @@ function SideCard({ title, action, children }) {
 }
 
 export default function HomePage() {
-  const { resources, collections, loading, categories } = useData();
+  const { resources, collections, loading, error, refresh, categories } = useData();
   const { isSaved, toggleSaved } = useSaved();
   const [activeTab, setActiveTab] = useState('featured');
   const [query, setQuery] = useState('');
@@ -127,60 +122,74 @@ export default function HomePage() {
 
       <ShowcaseShell
         right={
-          <>
-            <SideCard title="Today’s pick">
-              {todaysPick ? (
-                <>
-                  <Link to={`/resource/${todaysPick.id}`} className="block overflow-hidden rounded-lg border border-border/80 group">
-                    <img src={resourcePreview(todaysPick)} alt={`${todaysPick.name} preview`} className="w-full aspect-[16/10] object-cover transition-transform duration-300 group-hover:scale-105 bg-surface-elevated" loading="lazy" onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = resourceLogo(todaysPick); e.currentTarget.className = 'w-full aspect-[16/10] object-contain p-8 bg-surface-elevated'; }} />
-                  </Link>
-                  <div>
-                    <h3 className="font-headline text-headline-sm text-on-surface">{todaysPick.name}</h3>
-                    <p className="text-body-sm text-on-surface-secondary mt-1 line-clamp-3">{todaysPick.description}</p>
-                  </div>
-                  <a href={todaysPick.url} target="_blank" rel="noopener noreferrer" className="group w-full py-gutter-sm rounded-full bg-ink-primary text-on-ink-primary font-label text-label-md inline-flex items-center justify-center gap-1.5 hover:bg-on-surface/90 active:scale-[0.98] transition-all duration-200 shadow-sm">
-                    <span>Visit website</span>
-                    <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={2} aria-hidden="true" />
-                  </a>
-                </>
-              ) : (
-                <p className="text-body-sm text-on-surface-secondary">No resources available yet.</p>
-              )}
-            </SideCard>
-
-            <SideCard title="Categories" action={<Link to="/lists" className="font-label text-label-sm text-on-surface-secondary hover:text-on-surface transition-colors">View all</Link>}>
-              <div className="flex flex-col gap-1">
-                {topCategories.map((c) => (
-                  <Link key={c.id} to={`/categories/${c.id}`} className="group flex items-center justify-between text-body-sm text-on-surface-secondary hover:text-on-surface transition-colors py-1">
-                    <span className="truncate">{c.name}</span>
-                    <span className="font-mono text-mono-sm text-on-surface-secondary group-hover:text-on-surface shrink-0">{c.count ?? ''}</span>
-                  </Link>
-                ))}
-                {!topCategories.length && <p className="text-body-sm text-on-surface-secondary">No categories yet.</p>}
+          loading ? (
+            <>
+              <div className="rounded-xl bg-surface-card/65 backdrop-blur-xl border border-border/70 p-gutter-lg space-y-gutter-md">
+                <Skeleton className="h-5 w-28" />
+                <Skeleton className="w-full aspect-[16/10] rounded-lg" />
+                <Skeleton className="h-4 w-2/3" />
+                <Skeleton className="h-3.5 w-full" />
+                <Skeleton className="h-3.5 w-5/6" />
+                <Skeleton className="h-10 w-full rounded-full" />
               </div>
-            </SideCard>
+              <SideCardSkeleton lines={5} />
+              <SideCardSkeleton lines={4} />
+            </>
+          ) : (
+            <>
+              <SideCard title="Today's pick">
+                {todaysPick ? (
+                  <>
+                    <Link to={`/resource/${todaysPick.id}`} className="block overflow-hidden rounded-lg border border-border/80 group">
+                      <img src={resourcePreview(todaysPick)} alt={`${todaysPick.name} preview`} className="w-full aspect-[16/10] object-cover transition-transform duration-300 group-hover:scale-105 bg-surface-elevated" loading="lazy" onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = resourceLogo(todaysPick); e.currentTarget.className = 'w-full aspect-[16/10] object-contain p-8 bg-surface-elevated'; }} />
+                    </Link>
+                    <div>
+                      <h3 className="font-headline text-headline-sm text-on-surface">{todaysPick.name}</h3>
+                      <p className="text-body-sm text-on-surface-secondary mt-1 line-clamp-3">{todaysPick.description}</p>
+                    </div>
+                    <a href={todaysPick.url} target="_blank" rel="noopener noreferrer" className="group w-full py-gutter-sm rounded-full bg-ink-primary text-on-ink-primary font-label text-label-md inline-flex items-center justify-center gap-1.5 hover:bg-on-surface/90 active:scale-[0.98] transition-all duration-200 shadow-sm">
+                      <span>Visit website</span>
+                      <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={2} aria-hidden="true" />
+                    </a>
+                  </>
+                ) : (
+                  <p className="text-body-sm text-on-surface-secondary">No resources available yet.</p>
+                )}
+              </SideCard>
 
-            <SideCard title="Collections" action={<Link to="/collections" className="font-label text-label-sm text-on-surface-secondary hover:text-on-surface transition-colors">Browse</Link>}>
-              <div className="flex flex-col gap-gutter-sm">
-                {curated.map((c) => (
-                  <Link key={c.id} to={`/collections/${c.id}`} className="group flex items-center justify-between text-body-sm text-on-surface-secondary hover:text-on-surface transition-colors">
-                    <span className="truncate">{c.title}</span>
-                    <span className="font-mono text-mono-sm text-on-surface-secondary group-hover:text-on-surface shrink-0">{Array.isArray(c.resourceIds) ? c.resourceIds.length : 0}</span>
-                  </Link>
-                ))}
-                {!curated.length && <p className="text-body-sm text-on-surface-secondary">No collections yet.</p>}
-              </div>
-            </SideCard>
-          </>
+              <SideCard title="Categories" action={<Link to="/lists" className="font-label text-label-sm text-on-surface-secondary hover:text-on-surface transition-colors">View all</Link>}>
+                <div className="flex flex-col gap-1">
+                  {topCategories.map((c) => (
+                    <Link key={c.id} to={`/categories/${c.id}`} className="group flex items-center justify-between text-body-sm text-on-surface-secondary hover:text-on-surface transition-colors py-1">
+                      <span className="truncate">{c.name}</span>
+                      <span className="font-mono text-mono-sm text-on-surface-secondary group-hover:text-on-surface shrink-0">{c.count ?? ''}</span>
+                    </Link>
+                  ))}
+                  {!topCategories.length && <p className="text-body-sm text-on-surface-secondary">No categories yet.</p>}
+                </div>
+              </SideCard>
+
+              <SideCard title="Collections" action={<Link to="/collections" className="font-label text-label-sm text-on-surface-secondary hover:text-on-surface transition-colors">Browse</Link>}>
+                <div className="flex flex-col gap-gutter-sm">
+                  {curated.map((c) => (
+                    <Link key={c.id} to={`/collections/${c.id}`} className="group flex items-center justify-between text-body-sm text-on-surface-secondary hover:text-on-surface transition-colors">
+                      <span className="truncate">{c.title}</span>
+                      <span className="font-mono text-mono-sm text-on-surface-secondary group-hover:text-on-surface shrink-0">{Array.isArray(c.resourceIds) ? c.resourceIds.length : 0}</span>
+                    </Link>
+                  ))}
+                  {!curated.length && <p className="text-body-sm text-on-surface-secondary">No collections yet.</p>}
+                </div>
+              </SideCard>
+            </>
+          )
         }
       >
         <div className="flex flex-col gap-gutter-xl">
           <div className="flex flex-col gap-gutter-md">
             <div className="flex flex-wrap items-end justify-between gap-gutter-md">
               <div>
-                <p className="font-mono text-mono-sm text-electric-blue uppercase mb-1">WebAtlas Showcase</p>
-                <h1 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">Discover useful websites</h1>
-                <p className="text-body-sm text-on-surface-secondary mt-1">Curated tools, products, and websites worth knowing.</p>
+                <h1 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface tracking-tight">Discover useful websites</h1>
+                <p className="text-body-sm text-on-surface-secondary mt-1.5">Curated tools, products, and websites worth knowing.</p>
               </div>
               <div className="flex items-center h-9 w-full sm:w-72 px-gutter-md rounded-lg bg-surface-elevated/60 backdrop-blur-md border border-border/70 text-on-surface-secondary gap-gutter-sm focus-within:border-electric-blue">
                 <Search className="w-4 h-4 shrink-0" strokeWidth={1.8} aria-hidden="true" />
@@ -211,15 +220,27 @@ export default function HomePage() {
 
           <div aria-label="Resources" className="flex flex-col gap-gutter-md">
             {loading ? (
-              <div className="p-gutter-xl rounded-xl bg-surface-card/65 backdrop-blur-xl border border-border/70 text-body-sm text-on-surface-secondary">Loading resources...</div>
+              Array.from({ length: 6 }).map((_, i) => <ResourceCardSkeleton key={i} />)
+            ) : error ? (
+              <div className="p-gutter-xl rounded-xl bg-surface-card/65 backdrop-blur-xl border border-border/70 text-center space-y-md">
+                <p className="font-headline text-headline-sm text-on-surface">Couldn't load resources</p>
+                <p className="text-body-sm text-on-surface-secondary">There was a problem loading the feed. Please try again.</p>
+                <button type="button" onClick={refresh} className="inline-flex items-center px-md py-2 rounded-full bg-ink-primary text-on-ink-primary font-label text-label-md">Retry</button>
+              </div>
             ) : feedItems.length === 0 ? (
               <div className="p-gutter-xl rounded-xl bg-surface-card/65 backdrop-blur-xl border border-border/70">
                 <p className="font-headline text-headline-sm text-on-surface">No resources found</p>
                 <p className="text-body-sm text-on-surface-secondary mt-1">Try a different filter or search term.</p>
               </div>
             ) : (
-              feedItems.map((item, idx) => (
-                <ProjectCard key={item.id} item={item} index={idx} saved={isSaved(item.id)} onToggleSave={toggleSaved} />
+              feedItems.map((item, index) => (
+                <ProjectCard
+                  key={item.id}
+                  item={item}
+                  index={index}
+                  saved={isSaved(item.id)}
+                  onToggleSave={toggleSaved}
+                />
               ))
             )}
           </div>

@@ -4,7 +4,7 @@ import { Search, SlidersHorizontal, X } from 'lucide-react';
 import { useData } from '../context/DataContext';
 import { useSaved } from '../context/SavedContext';
 import { resourceLogo } from '../utils/image';
-import Spinner from '../components/common/Spinner';
+import { ResourceGridCardSkeleton } from '../components/common/Skeleton';
 import SEO from '../components/SEO';
 
 const pricingFilters = ['All', 'Free', 'Freemium', 'Paid'];
@@ -144,7 +144,9 @@ export default function AllListsPage() {
 
           <div className="lg:col-span-9 xl:col-span-9 min-w-0">
             {loading ? (
-              <div className="p-2xl flex items-center justify-center gap-sm rounded-xl border border-border/70 bg-surface-card/55"><Spinner /><p className="font-mono text-mono-sm text-on-surface-secondary">Loading resources...</p></div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-md" aria-label="Loading resources" aria-busy="true">
+                {Array.from({ length: 8 }).map((_, i) => <ResourceGridCardSkeleton key={i} />)}
+              </div>
             ) : error ? (
               <div className="p-2xl text-center space-y-md rounded-xl border border-border/70 bg-surface-card/55">
                 <p className="font-headline text-headline-sm text-on-surface">Couldn't load resources</p>
@@ -164,7 +166,7 @@ export default function AllListsPage() {
                             <div className="min-w-0">
                               <div className="flex items-center gap-xs">
                                 <h3 className="font-headline text-headline-sm text-on-surface truncate">{resource.name}</h3>
-                                {resource.isNew ? <span className="font-mono text-mono-xs bg-red-600 text-white px-1.5 py-0.5 rounded-sm shrink-0">NEW</span> : null}
+                                {resource.isNew ? <span className="font-mono text-mono-sm text-on-surface-secondary shrink-0">New</span> : null}
                               </div>
                               <p className="font-mono text-mono-sm text-on-surface-secondary truncate">{resource.domain} · {resource.categoryLabel}</p>
                             </div>
