@@ -154,25 +154,16 @@ export default function CollectionDetailPage() {
           </div>
 
           {resources.length > 0 ? (
-            <div className="border border-dashed border-border/70 rounded-2xl overflow-hidden">
-              <div className="grid grid-cols-1 md:grid-cols-2 items-stretch">
-                {resources.map((resource, idx) => {
-                  const isLastOdd = resources.length % 2 === 1 && idx === resources.length - 1;
-                  const isRightCol = idx % 2 === 1;
-                  const isLastRow = idx >= resources.length - (resources.length % 2 === 0 ? 2 : 1);
-                  return (
-                    <div key={resource.id} className={`p-lg ${!isLastRow ? 'border-b border-dashed border-border/70' : ''} ${!isRightCol && !isLastOdd ? 'md:border-r border-dashed border-border/70' : ''}`}>
-                      <ResourceCard resource={resource} showDate />
-                    </div>
-                  );
-                })}
-              </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              {resources.map((resource) => (
+                <ResourceCard key={resource.id} resource={resource} showDate />
+              ))}
             </div>
           ) : (
-            <div className="border border-dashed border-border/70 rounded-2xl p-2xl text-center bg-surface/30">
-              <p className="font-display text-headline-md text-on-surface mb-sm">No resources yet</p>
+            <div className="rounded-xl border border-border/70 bg-surface-card/65 backdrop-blur-xl p-gutter-xl text-center">
+              <p className="font-headline text-headline-sm text-on-surface mb-sm">No resources yet</p>
               <p className="font-body text-body-md text-on-surface-secondary mb-lg">This collection doesn't have resources yet. Explore the full directory in the meantime.</p>
-              <Link to="/lists" className="inline-flex items-center gap-sm bg-primary text-on-primary hover:bg-primary-hover px-lg py-2 rounded-full font-label text-label-md transition-colors duration-[150ms]">
+              <Link to="/lists" className="inline-flex items-center gap-sm h-10 px-gutter-lg rounded-full bg-ink-primary text-on-ink-primary font-label text-label-md hover:bg-on-surface/90 transition-colors">
                 <span>Browse all lists</span>
                 <ArrowUpRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
               </Link>

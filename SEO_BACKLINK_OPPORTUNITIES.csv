@@ -1,0 +1,16 @@
+﻿domain,opportunity_url,type,relevance,why_relevant,competitor_reference,submission_method,status,acquired_url,notes
+github.com,https://github.com/sindresorhus/awesome,resource list,high,Developer/design/free-resource audiences; relevant if WebAtlas page is genuinely useful,AlternativeTo/Free-for.dev style resource lists,Pull request / contribution guidelines,not_started,,Only suggest if a specific WebAtlas page adds unique value. No spam.
+github.com,https://github.com/ripienaar/free-for-dev,resource list,high,Free developer resources audience,Free-for.dev,Pull request,not_started,,Submit only accurate free resources.
+reddit.com,https://www.reddit.com/r/InternetIsBeautiful/,community,medium,Useful websites discovery audience,Many resource directories,Follow subreddit rules; share genuinely useful page,not_started,,No promotional spam. Participate first.
+reddit.com,https://www.reddit.com/r/SideProject/,community,medium,Startup/product discovery,,Share when relevant and useful,not_started,,No automated posting.
+reddit.com,https://www.reddit.com/r/webdev/,community,medium,Developer resources audience,,Answer questions with relevant links only,not_started,,Value-first.
+producthunt.com,https://www.producthunt.com/,launch/community,high,Product discovery audience,Product Hunt,Launch product page with accurate info,not_started,,Requires real maker account and launch assets.
+alternativeto.net,https://alternativeto.net/,directory,high,Alternatives intent users,AlternativeTo,Create/list product per site rules,not_started,,Use accurate listing; no fake reviews.
+saashub.com,https://www.saashub.com/,directory,medium,Software alternatives discovery,SaaSHub,Submit product,not_started,,Check submission guidelines.
+news.ycombinator.com,https://news.ycombinator.com/show,community,medium,Tech audience for useful tools,,Show HN if genuinely useful,not_started,,Must be real/value.
+dev.to,https://dev.to/,community/blog,medium,Developer audience,,Publish useful article linking to relevant WebAtlas pages,not_started,,Original content only.
+hashnode.com,https://hashnode.com/,community/blog,medium,Developer audience,,Original article/tutorial,not_started,,No duplicate content.
+indiehackers.com,https://www.indiehackers.com/,community,medium,Founders/startup tools audience,,Share useful resource collections,not_started,,No spam.
+betalist.com,https://betalist.com/,startup directory,medium,Early adopters/startups,,Submit product,not_started,,Check fit.
+futurepedia.io,https://www.futurepedia.io/submit-tool,directory,low,AI tool listing only (not WebAtlas as a whole),Futurepedia,Submit only if appropriate,not_started,,Relevant only if listing WebAtlas itself fits their criteria.
+theresanaiforthat.com,https://theresanaiforthat.com/,directory,low,AI tool directory,There’s An AI For That,Check submission rules,not_started,,Only if relevant.

@@ -10,12 +10,17 @@ async function getJson(url) {
 }
 
 const now = new Date().toISOString().slice(0, 10);
-const [rRes, rCat, rCol, rBlog] = await Promise.all([
-  getJson(`${API}/resources`),
-  getJson(`${API}/categories`),
-  getJson(`${API}/collections`),
-  getJson(`${API}/blog?limit=100`).catch(() => ({ items: [] })),
-]);
+let rRes={items:[]}, rCat={items:[]}, rCol={items:[]}, rBlog={items:[]};
+try {
+  [rRes, rCat, rCol, rBlog] = await Promise.all([
+    getJson(`${API}/resources`),
+    getJson(`${API}/categories`),
+    getJson(`${API}/collections`),
+    getJson(`${API}/blog?limit=100`).catch(() => ({ items: [] })),
+  ]);
+} catch (e) {
+  console.warn('Sitemap: API fetch failed, generating static URLs only:', e.message);
+}
 const resources = rRes.items || rRes.resources || [];
 const categories = rCat.items || rCat.categories || [];
 const collections = rCol.items || rCol.collections || [];

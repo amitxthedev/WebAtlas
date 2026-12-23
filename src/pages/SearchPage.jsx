@@ -32,7 +32,7 @@ export default function SearchPage() {
   const query = q.trim();
   return (
     <main>
-      <SEO title="Search" description="Search useful websites, free tools, and curated resources on WebAtlas." path="/search" />
+      <SEO title="Search" description="Search useful websites, free tools, and curated resources on WebAtlas." path="/search" noindex={true} />
       <ShowcaseShell>
         <div className="space-y-gutter-xl">
           <div className="max-w-xl">

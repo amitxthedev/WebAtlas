@@ -91,7 +91,7 @@ export default function AllListsPage() {
 
   return (
     <main>
-      <SEO title="Browse All Resources" description="Browse the full WebAtlas directory of useful websites, free tools, and curated resources." path="/lists" />
+      <SEO title="Browse Free Tools & Useful Websites" description="Browse the WebAtlas directory of useful websites, free AI tools, developer resources, design tools, and curated online resources by category." path="/lists" />
       <div className="space-y-gutter-xl">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-lg">
           <div className="max-w-xl">

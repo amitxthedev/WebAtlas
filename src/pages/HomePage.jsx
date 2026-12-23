@@ -108,15 +108,25 @@ export default function HomePage() {
     <main className="relative">
       <SEO
         title="Discover Useful Websites & Free Tools"
-        description="Discover useful websites, free online tools, AI resources, digital communities, and hidden corners of the internet worth knowing."
+        description="Find useful websites, free AI tools, developer resources, design tools, and curated online resources. WebAtlas helps you discover the best free tools and websites by category."
         path="/"
-        jsonLd={{
-          '@context': 'https://schema.org',
-          '@type': 'WebSite',
-          name: 'WebAtlas',
-          url: SITE_URL + '/',
-          description: 'A curated directory of useful websites, free tools, and digital resources.',
-        }}
+        jsonLd={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'WebSite',
+            name: 'WebAtlas',
+            url: SITE_URL + '/',
+            description: 'A curated directory of useful websites, free tools, AI resources, and digital communities.',
+            potentialAction: { '@type': 'SearchAction', target: SITE_URL + '/search?q={search_term_string}', 'query-input': 'required name=search_term_string' }
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'Organization',
+            name: 'WebAtlas',
+            url: SITE_URL + '/',
+            logo: SITE_URL + '/favicon.svg'
+          }
+        ]}
       />
 
       <ShowcaseShell
@@ -243,6 +253,27 @@ export default function HomePage() {
               ))
             )}
           </div>
+
+          <section className="rounded-xl border border-border/70 bg-surface-card/55 backdrop-blur-xl p-gutter-xl space-y-gutter-md">
+            <div>
+              <p className="font-mono text-mono-sm text-electric-blue uppercase mb-1">Browse by intent</p>
+              <h2 className="font-headline text-headline-sm text-on-surface tracking-tight">Find the right free tools and websites</h2>
+              <p className="text-body-md text-on-surface-secondary mt-2 max-w-3xl">WebAtlas organizes useful websites and online resources by category so people can quickly find free AI tools, developer tools, design resources, learning platforms, and productivity software.</p>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md">
+              {[
+                { title: 'Free AI tools', to: '/categories/ai-tools', desc: 'Discover AI websites for writing, coding, design, and everyday work.' },
+                { title: 'Developer resources', to: '/categories/developer-tools', desc: 'Find developer tools, APIs, and websites for building products.' },
+                { title: 'Design resources', to: '/categories/design-resources', desc: 'Explore design tools, inspiration, and creative resources.' },
+                { title: 'Curated collections', to: '/collections', desc: 'Browse themed collections of useful websites and free tools.' },
+              ].map((card) => (
+                <Link key={card.title} to={card.to} className="rounded-lg border border-border/60 bg-surface-elevated/35 p-gutter-lg hover:border-border-strong hover:bg-surface-elevated/55 transition-colors">
+                  <h3 className="font-label text-label-lg text-on-surface">{card.title}</h3>
+                  <p className="text-body-sm text-on-surface-secondary mt-1.5">{card.desc}</p>
+                </Link>
+              ))}
+            </div>
+          </section>
         </div>
       </ShowcaseShell>
     </main>

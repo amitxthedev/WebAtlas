@@ -41,8 +41,15 @@ export default function ResourceDetailPage() {
 
   return (
     <main>
-      <SEO title={`${resource.name} - ${resource.categoryLabel || 'Resource'}`} description={resource.description || `Discover ${resource.name} on WebAtlas.`} path={canonicalPath} type="article"
-        jsonLd={{ '@context': 'https://schema.org', '@type': 'WebPage', name: `${resource.name} - WebAtlas`, url: SITE_URL + canonicalPath, description: resource.description || resource.longDescription || '' }} />
+      <SEO title={`${resource.name} - ${resource.categoryLabel || 'Free Tool / Resource'}`} description={resource.description || `Discover ${resource.name} on WebAtlas. Learn what it does, who it is for, and explore similar useful websites.`} path={canonicalPath} type="article"
+        jsonLd={[
+          { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL + '/' },
+            { '@type': 'ListItem', position: 2, name: resource.categoryLabel || 'Resources', item: SITE_URL + (resource.category ? '/categories/' + resource.category : '/lists') },
+            { '@type': 'ListItem', position: 3, name: resource.name, item: SITE_URL + canonicalPath },
+          ]},
+          { '@context': 'https://schema.org', '@type': 'WebPage', name: `${resource.name} - WebAtlas`, url: SITE_URL + canonicalPath, description: resource.description || resource.longDescription || '', about: { '@type': 'Thing', name: resource.name } }
+        ]} />
 
       <div className="space-y-gutter-xl">
         <Link to="/lists" className="inline-flex items-center gap-xs text-on-surface-secondary hover:text-on-surface font-label text-label-sm transition-colors">
