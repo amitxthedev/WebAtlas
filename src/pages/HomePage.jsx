@@ -125,6 +125,16 @@ export default function HomePage() {
             name: 'WebAtlas',
             url: SITE_URL + '/',
             logo: SITE_URL + '/favicon.svg'
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: [
+              { '@type': 'Question', name: 'What is WebAtlas?', acceptedAnswer: { '@type': 'Answer', text: 'WebAtlas is a curated directory of useful websites, free tools, AI resources, developer tools, design resources, and online communities.' } },
+              { '@type': 'Question', name: 'Are the tools on WebAtlas free?', acceptedAnswer: { '@type': 'Answer', text: 'Many listings are free or freemium. Each resource page shows pricing information when available so you can check before visiting.' } },
+              { '@type': 'Question', name: 'How can I find the right resource?', acceptedAnswer: { '@type': 'Answer', text: 'Browse by category, open a curated collection, or use search to find tools by name, use case, or domain.' } },
+              { '@type': 'Question', name: 'Can I submit a website to WebAtlas?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. You can submit a useful website or tool from the Submit page. Submissions are stored as real listings.' } }
+            ]
           }
         ]}
       />
@@ -263,14 +273,38 @@ export default function HomePage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md">
               {[
                 { title: 'Free AI tools', to: '/categories/ai-tools', desc: 'Discover AI websites for writing, coding, design, and everyday work.' },
-                { title: 'Developer resources', to: '/categories/developer-tools', desc: 'Find developer tools, APIs, and websites for building products.' },
-                { title: 'Design resources', to: '/categories/design-resources', desc: 'Explore design tools, inspiration, and creative resources.' },
-                { title: 'Curated collections', to: '/collections', desc: 'Browse themed collections of useful websites and free tools.' },
+                { title: 'Developer tools', to: '/categories/developer-tools', desc: 'Find developer tools, APIs, and websites for building software.' },
+                { title: 'Design & UI resources', to: '/categories/design-ui', desc: 'Explore design tools, UI inspiration, and creative resources.' },
+                { title: 'Student resources', to: '/categories/student-resources', desc: 'Find free websites and tools for studying, learning, and projects.' },
               ].map((card) => (
                 <Link key={card.title} to={card.to} className="rounded-lg border border-border/60 bg-surface-elevated/35 p-gutter-lg hover:border-border-strong hover:bg-surface-elevated/55 transition-colors">
                   <h3 className="font-label text-label-lg text-on-surface">{card.title}</h3>
                   <p className="text-body-sm text-on-surface-secondary mt-1.5">{card.desc}</p>
                 </Link>
+              ))}
+            </div>
+            <div className="flex flex-wrap gap-2 pt-1">
+              {[
+                ['AI Tools','/categories/ai-tools'],['Developer Tools','/categories/developer-tools'],['Design & UI','/categories/design-ui'],['Productivity','/categories/productivity'],['Learning & Courses','/categories/learning-courses'],['Marketing & SEO','/categories/marketing-seo'],['Open Source','/categories/open-source'],['Free Assets','/categories/free-assets'],['Startup & Business','/categories/startup-business'],['Student Resources','/categories/student-resources'],
+              ].map(([name,to]) => (
+                <Link key={to} to={to} className="inline-flex items-center h-9 px-4 rounded-full border border-border/70 bg-surface-elevated/40 text-body-sm text-on-surface-secondary hover:text-on-surface hover:border-border-strong transition-colors">{name}</Link>
+              ))}
+            </div>
+          </section>
+
+          <section className="rounded-xl border border-border/70 bg-surface-card/55 backdrop-blur-xl p-gutter-xl">
+            <h2 className="font-headline text-headline-sm text-on-surface tracking-tight mb-gutter-md">Frequently asked questions</h2>
+            <div className="space-y-sm">
+              {[
+                { q: 'What is WebAtlas?', a: 'WebAtlas is a curated directory of useful websites, free tools, AI resources, developer tools, design resources, and online communities.' },
+                { q: 'Are the tools on WebAtlas free?', a: 'Many listings are free or freemium. Each resource page shows pricing information when available so you can check before visiting.' },
+                { q: 'How can I find the right resource?', a: 'Browse by category, open a curated collection, or use search to find tools by name, use case, or domain.' },
+                { q: 'Can I submit a website to WebAtlas?', a: 'Yes. You can submit a useful website or tool from the Submit page. Submissions are stored as real listings.' },
+              ].map((f) => (
+                <details key={f.q} className="border border-border/70 rounded-xl bg-surface-elevated/25 p-md">
+                  <summary className="font-body text-body-md text-on-surface cursor-pointer">{f.q}</summary>
+                  <p className="mt-sm font-body text-body-sm text-on-surface-secondary">{f.a}</p>
+                </details>
               ))}
             </div>
           </section>
