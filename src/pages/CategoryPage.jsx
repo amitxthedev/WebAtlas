@@ -13,7 +13,7 @@ export default function CategoryPage() {
   const list = useMemo(() => resources.filter((r) => r.category === categoryId || r.category_id === categoryId || (category?.name && r.category === category.name)), [resources, categoryId, category]);
 
   if (loading) {
-    return <main><div className=" py-2xl"><p className="font-mono text-mono-xs text-on-surface-secondary">Loading category...</p></div></main>;
+    return <main><div className="py-2xl"><p className="font-mono text-mono-sm text-on-surface-secondary">Loading category...</p></div></main>;
   }
 
   if (!category || category.id === 'all') {
@@ -61,34 +61,35 @@ export default function CategoryPage() {
           </div>
 
           {list.length > 0 ? (
-            <div className="border border-dashed border-border/70 rounded-2xl overflow-hidden">
-              <div className="grid grid-cols-1 md:grid-cols-2 items-stretch">
-                {list.map((resource, idx) => {
-                  const isLastOdd = list.length % 2 === 1 && idx === list.length - 1;
-                  const isRightCol = idx % 2 === 1;
-                  const isLastRow = idx >= list.length - (list.length % 2 === 0 ? 2 : 1);
-                  return (
-                    <div key={resource.id} className={`p-lg ${!isLastRow ? 'border-b border-dashed border-border/70' : ''} ${!isRightCol && !isLastOdd ? 'md:border-r border-dashed border-border/70' : ''}`}>
-                      <ResourceCard resource={resource} showDate />
-                    </div>
-                  );
-                })}
-              </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              {list.map((resource) => (
+                <ResourceCard key={resource.id} resource={resource} showDate />
+              ))}
             </div>
           ) : (
-            <div className="border border-dashed border-border/70 rounded-2xl p-2xl text-center bg-surface/30">
-              <p className="font-display text-headline-md text-on-surface mb-sm">No resources yet</p>
+            <div className="rounded-xl border border-border/70 bg-surface-card/65 backdrop-blur-xl p-gutter-xl text-center">
+              <p className="font-headline text-headline-sm text-on-surface mb-sm">No resources yet</p>
               <p className="font-body text-body-md text-on-surface-secondary mb-lg">No resources in this category yet. You can browse all lists or submit a useful site.</p>
-              <Link to="/lists" className="inline-flex items-center gap-sm bg-primary text-on-primary hover:bg-primary-hover px-lg py-2 rounded-full font-label text-label-md transition-colors duration-[150ms]">Browse all lists</Link>
+              <Link to="/lists" className="inline-flex items-center gap-sm h-10 px-gutter-lg rounded-full bg-ink-primary text-on-ink-primary hover:bg-on-surface/90 font-label text-label-md transition-colors">Browse all lists</Link>
             </div>
           )}
 
-          <section className="mt-2xl pt-xl border-t border-dashed border-border/70">
-            <p className="font-mono text-mono-sm text-on-surface-secondary mb-sm">FAQ</p>
+          <section className="mt-2xl pt-xl border-t border-border/60">
+            <h2 className="font-headline text-headline-sm text-on-surface tracking-tight mb-md">Explore more categories</h2>
+            <div className="flex flex-wrap gap-2">
+              {(categories || []).filter((c) => c.id !== 'all' && c.id !== category.id).slice(0, 12).map((c) => (
+                <Link key={c.id} to={`/categories/${c.id}`} className="inline-flex items-center h-9 px-4 rounded-full border border-border/70 bg-surface-elevated/40 text-body-sm text-on-surface-secondary hover:text-on-surface hover:border-border-strong transition-colors">
+                  {c.name}
+                </Link>
+              ))}
+            </div>
+          </section>
+
+          <section className="mt-2xl pt-xl border-t border-border/60">
             <h2 className="font-headline text-headline-sm text-on-surface tracking-tight mb-lg">Common questions</h2>
             <div className="space-y-sm">
               {faqs.map((f) => (
-                <details key={f.q} className="border border-dashed border-border/70 rounded-xl bg-surface/30 p-md">
+                <details key={f.q} className="border border-border/70 rounded-xl bg-surface-card/55 p-md">
                   <summary className="font-body text-body-md text-on-surface cursor-pointer">{f.q}</summary>
                   <p className="mt-sm font-body text-body-sm text-on-surface-secondary">{f.a}</p>
                 </details>
