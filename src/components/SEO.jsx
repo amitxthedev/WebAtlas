@@ -48,7 +48,7 @@ export default function SEO({
   jsonLd,
 }) {
   useEffect(() => {
-    const fullTitle = title ? `${title} | ${SITE_NAME}` : `${SITE_NAME} - The Internet, Better Discovered`;
+    const fullTitle = title ? `${title} | ${SITE_NAME}` : `${SITE_NAME} - Discover Free Tools, Useful Websites & Resources`;
     const url = `${SITE_URL}${path.startsWith('/') ? path : `/${path}`}`;
     const desc = (description || DEFAULT_DESCRIPTION).slice(0, 160);
     const robots = noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large';

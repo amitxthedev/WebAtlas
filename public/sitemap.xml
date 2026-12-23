@@ -1,73 +1,274 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://webatlas.top/</loc><lastmod>2026-12-20</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
-  <url><loc>https://webatlas.top/explore</loc><lastmod>2026-12-20</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
-  <url><loc>https://webatlas.top/lists</loc><lastmod>2026-12-20</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
-  <url><loc>https://webatlas.top/new</loc><lastmod>2026-12-20</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://webatlas.top/trending</loc><lastmod>2026-12-20</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://webatlas.top/daily-discovery</loc><lastmod>2026-12-20</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
-  <url><loc>https://webatlas.top/categories</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://webatlas.top/collections</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://webatlas.top/communities</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://webatlas.top/about</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
-  <url><loc>https://webatlas.top/contact</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://webatlas.top/submit</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
-  <url><loc>https://webatlas.top/privacy</loc><lastmod>2026-12-20</lastmod><changefreq>yearly</changefreq><priority>0.2</priority></url>
-  <url><loc>https://webatlas.top/terms</loc><lastmod>2026-12-20</lastmod><changefreq>yearly</changefreq><priority>0.2</priority></url>
-  <url><loc>https://webatlas.top/cookies</loc><lastmod>2026-12-20</lastmod><changefreq>yearly</changefreq><priority>0.2</priority></url>
-  <url><loc>https://webatlas.top/changelog</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://webatlas.top/editorial-notes</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://webatlas.top/categories/ai-tools</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://webatlas.top/categories/developer-tools</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://webatlas.top/categories/design-ui</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://webatlas.top/categories/no-code-builders</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://webatlas.top/categories/productivity</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://webatlas.top/categories/learning-courses</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://webatlas.top/categories/marketing-seo</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://webatlas.top/categories/content-creation</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://webatlas.top/categories/video-audio</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://webatlas.top/categories/writing-notes</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://webatlas.top/categories/career-jobs</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://webatlas.top/categories/startup-business</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://webatlas.top/categories/open-source</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://webatlas.top/categories/cybersecurity-privacy</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://webatlas.top/categories/data-analytics</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://webatlas.top/categories/student-resources</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://webatlas.top/categories/communities-forums</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://webatlas.top/categories/free-assets</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://webatlas.top/categories/utilities-converters</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://webatlas.top/categories/inspiration-discovery</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://webatlas.top/collections/collection-ai-tools</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://webatlas.top/collections/collection-design-ui</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://webatlas.top/collections/collection-developer-tools</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://webatlas.top/collections/collection-no-code-builders</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://webatlas.top/collections/collection-career-jobs</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://webatlas.top/collections/collection-communities-forums</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://webatlas.top/collections/collection-cybersecurity-privacy</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://webatlas.top/collections/collection-data-analytics</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://webatlas.top/collections/collection-free-assets</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://webatlas.top/collections/collection-inspiration-discovery</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://webatlas.top/collections/collection-open-source</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://webatlas.top/collections/collection-startup-business</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://webatlas.top/collections/collection-student-resources</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://webatlas.top/collections/collection-utilities-converters</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://webatlas.top/collections/collection-writing-notes</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://webatlas.top/collections/collection-content-creation</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://webatlas.top/collections/collection-learning-courses</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://webatlas.top/collections/collection-marketing-seo</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://webatlas.top/collections/collection-productivity</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://webatlas.top/collections/collection-video-audio</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://webatlas.top/</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
+  <url><loc>https://webatlas.top/explore</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://webatlas.top/lists</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://webatlas.top/new</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://webatlas.top/trending</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://webatlas.top/daily-discovery</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://webatlas.top/categories</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://webatlas.top/collections</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://webatlas.top/communities</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://webatlas.top/blog</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://webatlas.top/about</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://webatlas.top/contact</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://webatlas.top/submit</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://webatlas.top/privacy</loc><lastmod>2026-12-23</lastmod><changefreq>yearly</changefreq><priority>0.2</priority></url>
+  <url><loc>https://webatlas.top/terms</loc><lastmod>2026-12-23</lastmod><changefreq>yearly</changefreq><priority>0.2</priority></url>
+  <url><loc>https://webatlas.top/cookies</loc><lastmod>2026-12-23</lastmod><changefreq>yearly</changefreq><priority>0.2</priority></url>
+  <url><loc>https://webatlas.top/changelog</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://webatlas.top/editorial-notes</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://webatlas.top/categories/ai-tools</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://webatlas.top/categories/developer-tools</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://webatlas.top/categories/design-ui</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://webatlas.top/categories/no-code-builders</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://webatlas.top/categories/productivity</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://webatlas.top/categories/learning-courses</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://webatlas.top/categories/marketing-seo</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://webatlas.top/categories/content-creation</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://webatlas.top/categories/video-audio</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://webatlas.top/categories/writing-notes</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://webatlas.top/categories/career-jobs</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://webatlas.top/categories/startup-business</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://webatlas.top/categories/open-source</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://webatlas.top/categories/cybersecurity-privacy</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://webatlas.top/categories/data-analytics</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://webatlas.top/categories/student-resources</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://webatlas.top/categories/communities-forums</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://webatlas.top/categories/free-assets</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://webatlas.top/categories/utilities-converters</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://webatlas.top/categories/inspiration-discovery</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://webatlas.top/categories/ai-agent-skills</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://webatlas.top/categories/free-templates</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://webatlas.top/categories/free-learning-resources</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://webatlas.top/categories/free-stock-resources</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://webatlas.top/categories/free-hosting-deployment</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://webatlas.top/collections/collection-free-ai-chatbots</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://webatlas.top/collections/collection-free-ai-image-generators</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://webatlas.top/collections/collection-ai-tools</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://webatlas.top/collections/collection-design-ui</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://webatlas.top/collections/collection-developer-tools</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://webatlas.top/collections/collection-no-code-builders</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://webatlas.top/collections/collection-free-no-code-builders</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://webatlas.top/collections/collection-free-ai-tools-for-students</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://webatlas.top/collections/collection-free-browser-utilities</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://webatlas.top/collections/collection-free-devops-tools</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://webatlas.top/collections/collection-free-email-marketing-tools</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://webatlas.top/collections/collection-free-icon-libraries</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://webatlas.top/collections/collection-free-learning-platforms</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://webatlas.top/collections/collection-free-privacy-security-tools</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://webatlas.top/collections/collection-free-tools-for-creators</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://webatlas.top/collections/collection-free-tools-for-startups</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://webatlas.top/collections/collection-best-free-note-taking-apps</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://webatlas.top/collections/collection-free-ai-writing-tools</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://webatlas.top/collections/collection-free-analytics-tools</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://webatlas.top/collections/collection-free-design-assets</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://webatlas.top/collections/collection-free-image-optimization-tools</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://webatlas.top/collections/collection-free-project-management-tools</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://webatlas.top/collections/collection-free-screen-recording-tools</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://webatlas.top/collections/collection-free-seo-tools</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://webatlas.top/collections/collection-free-video-editing-tools</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://webatlas.top/collections/collection-free-website-builders</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://webatlas.top/collections/collection-free-developer-playgrounds</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://webatlas.top/collections/collection-free-developer-utilities</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://webatlas.top/collections/collection-free-open-source-self-hosted-tools</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://webatlas.top/collections/collection-free-pdf-tools</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://webatlas.top/collections/collection-free-photoshop-alternatives</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://webatlas.top/collections/collection-free-remote-work-tools</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://webatlas.top/collections/collection-free-ui-design-tools</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://webatlas.top/collections/collection-free-website-hosting</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://webatlas.top/collections/collection-career-jobs</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://webatlas.top/collections/collection-communities-forums</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://webatlas.top/collections/collection-cybersecurity-privacy</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://webatlas.top/collections/collection-data-analytics</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://webatlas.top/collections/collection-free-assets</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://webatlas.top/collections/collection-inspiration-discovery</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://webatlas.top/collections/collection-open-source</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://webatlas.top/collections/collection-startup-business</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://webatlas.top/collections/collection-student-resources</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://webatlas.top/collections/collection-utilities-converters</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://webatlas.top/collections/collection-writing-notes</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://webatlas.top/collections/collection-content-creation</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://webatlas.top/collections/collection-learning-courses</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://webatlas.top/collections/collection-marketing-seo</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://webatlas.top/collections/collection-productivity</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://webatlas.top/collections/collection-video-audio</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://webatlas.top/resource/hosting-aws-amplify</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/hosting-cloudflare-workers</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/hosting-northflank</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/hosting-azure-static-web-apps</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/hosting-deno-deploy</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/hosting-firebase-hosting</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/hosting-fly-io</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/hosting-gitlab-pages</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/hosting-koyeb</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/hosting-surge</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/appwrite</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/bitbucket</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/cal-com</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/carbon</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/codesandbox</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/crontab-guru</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/dbeaver</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/gitignore-io</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/gtmetrix</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/insomnia</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/it-tools</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/jsoncrack</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/jwt-io</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/n8n</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/pagespeed-insights</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/pocketbase</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/ray-so</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/readme-so</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/replit</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/resend</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/stackblitz</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/tinywow</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/transform-tools</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/umami</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/uptime-kuma</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/whatsmydns</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/stock-burst-shopify</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/stock-coverr</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/stock-freesound</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/stock-lifeofpix</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/stock-mixkit</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/stock-pexels</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/stock-pixabay</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/stock-stocksnap</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/stock-unsplash</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/stock-wikimedia-commons</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/tpl-bootstrapmade</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/tpl-canva-templates</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/tpl-colorlib-templates</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/tpl-figma-community</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/tpl-google-docs-templates</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/tpl-html5up</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/tpl-latextemplates</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/tpl-notion-templates</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/tpl-slidesgo</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/tpl-start-bootstrap</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/learn-cs50</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/learn-devdocs</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/learn-freecodecamp</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/learn-khan-academy</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/learn-mdn-web-docs</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/learn-mit-ocw</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/learn-openlearn</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/learn-roadmap-sh</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/learn-the-odin-project</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/learn-w3schools</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-artifacts</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-basin</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-cf-cli</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-cli-creator</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-cloudflare-email-service</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-cloudflare-one</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-figma-code-connect-components</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-remotion-best-practices</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-remotion-captions</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-remotion-create</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-remotion-maps</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-remotion-markup</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-remotion-multimedia</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-remotion-render</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-remotion-studio</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-remotion-upgrade</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-sandbox-stable</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-slack-gif-creator</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-speech</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-supabase</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-transcribe</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-web-artifacts-builder</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-academy-guide</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-connect-recommend</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-connect-required-verification-information</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-define-goal</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-discernment-nudge</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-doc-coauthoring</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-docx</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-internal-comms</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-linear</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-migrate-to-codex</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-notion-knowledge-capture</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-notion-meeting-intelligence</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-notion-spec-to-implementation</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-pdf</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-plugin-creator</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-pptx</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-remotion-saas</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-skill-installer</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-stripe-directory</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-stripe-docs</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-stripe-implementation-planner</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-stripe-pay</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-stripe-projects</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-writing-guidelines</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-chatgpt-apps</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-claude-api</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-frameworks-on-cloudflare</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-gateway-workers</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-gh-address-comments</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-gh-fix-ci</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-jupyter-notebook</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-mcp-builder</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-metronome</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-nextjs-on-cloudflare</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-notion-research-documentation</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-openai-docs</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-playwright</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-playwright-interactive</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-screenshot</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-security-best-practices</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-security-ownership-map</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-security-threat-model</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-sentry</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-skill-creator</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-stripe-apps</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-stripe-bfcm-dashboard</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-turnstile-spin</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-webapp-testing</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-winui-app</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-xlsx</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-yeet</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-algorithmic-art</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-aspnet-core</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-brand-guidelines</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-canvas-design</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-cloudflare</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-cloudflare-deploy</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-deploy-to-vercel</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-durable-objects</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-figma</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-figma-create-design-system-rules</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-figma-generate-design</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-figma-generate-library</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-figma-implement-design</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-figma-use</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-frontend-design</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-netlify-deploy</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-react-native-skills</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-render-deploy</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-stripe-best-practices</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-supabase-postgres-best-practices</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-theme-factory</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-vercel-composition-patterns</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-vercel-deploy</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-vercel-react-best-practices</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-vercel-react-view-transitions</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/skill-web-design-guidelines</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/res-design-ui-fontjoy</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://webatlas.top/resource/res-free-assets-dafont</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://webatlas.top/resource/res-free-assets-graphicburger</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://webatlas.top/resource/res-free-assets-publicdomainvectors</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://webatlas.top/resource/res-free-assets-unblast</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://webatlas.top/resource/res-design-ui-fontjoy</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://webatlas.top/resource/res-design-ui-inkscape</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://webatlas.top/resource/res-design-ui-krita</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://webatlas.top/resource/res-design-ui-planner-5d</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://webatlas.top/resource/res-free-assets-openclipart</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://webatlas.top/resource/res-free-assets-poly-pizza</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://webatlas.top/resource/res-free-assets-vecteezy</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/res-design-ui-inkscape</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/res-design-ui-krita</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/res-design-ui-planner-5d</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://webatlas.top/resource/res-free-assets-color-hunt</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://webatlas.top/resource/res-free-assets-svg-repo</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://webatlas.top/resource/res-free-assets-undraw</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -152,19 +353,19 @@
   <url><loc>https://webatlas.top/resource/res-ai-tools-openai-whisper</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://webatlas.top/resource/res-ai-tools-microsoft-copilot</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://webatlas.top/resource/res-ai-tools-ollama</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://webatlas.top/resource/res-developer-tools-caddy</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://webatlas.top/resource/res-developer-tools-dbeaver-community</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://webatlas.top/resource/res-developer-tools-pgadmin</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://webatlas.top/resource/res-developer-tools-playwright</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://webatlas.top/resource/res-developer-tools-mongodb-atlas</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://webatlas.top/resource/res-developer-tools-neon</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://webatlas.top/resource/res-developer-tools-portainer-community-edition</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://webatlas.top/resource/res-developer-tools-cloudflare-pages</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://webatlas.top/resource/res-developer-tools-coolify</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://webatlas.top/resource/res-developer-tools-bruno</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://webatlas.top/resource/res-developer-tools-hoppscotch</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://webatlas.top/resource/res-developer-tools-git</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://webatlas.top/resource/res-developer-tools-github-pages</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/res-developer-tools-caddy</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/res-developer-tools-dbeaver-community</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/res-developer-tools-pgadmin</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/res-developer-tools-playwright</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/res-developer-tools-cloudflare-pages</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/res-developer-tools-coolify</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/res-developer-tools-mongodb-atlas</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/res-developer-tools-neon</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/res-developer-tools-portainer-community-edition</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/res-developer-tools-bruno</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/res-developer-tools-hoppscotch</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/res-developer-tools-git</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/res-developer-tools-github-pages</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://webatlas.top/resource/res-utilities-converters-usagov</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://webatlas.top/resource/res-communities-forums-wikihow</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://webatlas.top/resource/res-communities-forums-wikipedia</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -338,11 +539,6 @@
   <url><loc>https://webatlas.top/resource/res-open-source-lobste-rs</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://webatlas.top/resource/res-open-source-mozilla</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://webatlas.top/resource/res-open-source-npm</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://webatlas.top/resource/res-open-source-open-hub</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://webatlas.top/resource/res-open-source-openssf</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://webatlas.top/resource/res-open-source-product-hunt-open-source</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://webatlas.top/resource/res-open-source-pypi</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://webatlas.top/resource/res-open-source-sourcegraph</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://webatlas.top/resource/res-career-jobs-angellist-wellfound</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://webatlas.top/resource/res-career-jobs-behance-jobs</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://webatlas.top/resource/res-career-jobs-canva-resume-builder</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -403,8 +599,21 @@
   <url><loc>https://webatlas.top/resource/res-cybersecurity-privacy-ublock-origin</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://webatlas.top/resource/res-cybersecurity-privacy-urlscan-io</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://webatlas.top/resource/res-cybersecurity-privacy-virustotal</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/res-writing-notes-logseq</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/res-writing-notes-microsoft-onenote</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/res-writing-notes-milanote</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/res-writing-notes-notion</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/res-writing-notes-obsidian</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/res-writing-notes-roam-research</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/res-writing-notes-standard-notes</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/res-writing-notes-typora</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://webatlas.top/resource/res-writing-notes-zenmode</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://webatlas.top/resource/res-writing-notes-zettlr</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/res-open-source-open-hub</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/res-open-source-openssf</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/res-open-source-product-hunt-open-source</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/res-open-source-pypi</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/res-open-source-sourcegraph</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://webatlas.top/resource/res-startup-business-airtable</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://webatlas.top/resource/res-startup-business-amplitude</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://webatlas.top/resource/res-startup-business-carta</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -455,14 +664,7 @@
   <url><loc>https://webatlas.top/resource/res-writing-notes-ia-writer</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://webatlas.top/resource/res-writing-notes-joplin</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://webatlas.top/resource/res-writing-notes-languagetool</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://webatlas.top/resource/res-writing-notes-logseq</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://webatlas.top/resource/res-writing-notes-microsoft-onenote</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://webatlas.top/resource/res-writing-notes-milanote</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://webatlas.top/resource/res-writing-notes-notion</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://webatlas.top/resource/res-writing-notes-obsidian</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://webatlas.top/resource/res-writing-notes-roam-research</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://webatlas.top/resource/res-writing-notes-standard-notes</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://webatlas.top/resource/res-writing-notes-typora</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/res-productivity-asana</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://webatlas.top/resource/res-productivity-calendly</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://webatlas.top/resource/res-productivity-clickup</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://webatlas.top/resource/res-productivity-discord</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -482,20 +684,29 @@
   <url><loc>https://webatlas.top/resource/res-productivity-todoist</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://webatlas.top/resource/res-productivity-toggl-track</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://webatlas.top/resource/res-productivity-trello</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://webatlas.top/resource/res-developer-tools-github</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://webatlas.top/resource/res-developer-tools-gitlab</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://webatlas.top/resource/res-developer-tools-jsfiddle</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://webatlas.top/resource/res-developer-tools-mdn-web-docs</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://webatlas.top/resource/res-developer-tools-netlify</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://webatlas.top/resource/res-developer-tools-postman</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://webatlas.top/resource/res-developer-tools-railway</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://webatlas.top/resource/res-developer-tools-regex101</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://webatlas.top/resource/res-developer-tools-render</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://webatlas.top/resource/res-developer-tools-sentry</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://webatlas.top/resource/res-developer-tools-stack-overflow</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://webatlas.top/resource/res-developer-tools-supabase</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://webatlas.top/resource/res-developer-tools-vercel</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://webatlas.top/resource/res-developer-tools-vs-code</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/res-design-ui-storybook</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/res-design-ui-tailwind-ui</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/res-design-ui-ui8</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/res-developer-tools-can-i-use</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/res-developer-tools-cloudflare</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/res-developer-tools-codepen</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/res-developer-tools-devdocs</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/res-developer-tools-docker</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/res-developer-tools-firebase</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/res-developer-tools-github</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/res-developer-tools-gitlab</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/res-developer-tools-jsfiddle</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/res-developer-tools-mdn-web-docs</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/res-developer-tools-netlify</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/res-developer-tools-postman</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/res-developer-tools-railway</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/res-developer-tools-regex101</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/res-developer-tools-render</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/res-developer-tools-sentry</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/res-developer-tools-stack-overflow</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/res-developer-tools-supabase</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/res-developer-tools-vercel</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/resource/res-developer-tools-vs-code</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://webatlas.top/resource/res-learning-courses-class-central</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://webatlas.top/resource/res-learning-courses-coursera</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://webatlas.top/resource/res-learning-courses-cs50</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -549,7 +760,6 @@
   <url><loc>https://webatlas.top/resource/res-no-code-builders-wix</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://webatlas.top/resource/res-no-code-builders-wordpress</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://webatlas.top/resource/res-no-code-builders-zapier</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://webatlas.top/resource/res-productivity-asana</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://webatlas.top/resource/res-ai-tools-adobe-firefly</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://webatlas.top/resource/res-ai-tools-canva-magic-studio</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://webatlas.top/resource/res-ai-tools-chatgpt</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -587,13 +797,12 @@
   <url><loc>https://webatlas.top/resource/res-design-ui-penpot</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://webatlas.top/resource/res-design-ui-realtime-colors</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://webatlas.top/resource/res-design-ui-shadcn-ui</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://webatlas.top/resource/res-design-ui-storybook</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://webatlas.top/resource/res-design-ui-tailwind-ui</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://webatlas.top/resource/res-design-ui-ui8</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://webatlas.top/resource/res-developer-tools-can-i-use</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://webatlas.top/resource/res-developer-tools-cloudflare</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://webatlas.top/resource/res-developer-tools-codepen</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://webatlas.top/resource/res-developer-tools-devdocs</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://webatlas.top/resource/res-developer-tools-docker</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://webatlas.top/resource/res-developer-tools-firebase</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webatlas.top/blog/best-free-photoshop-alternatives</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://webatlas.top/blog/best-free-ai-chatbots</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://webatlas.top/blog/free-website-hosting-platforms-for-side-projects</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://webatlas.top/blog/free-pdf-tools-that-save-time</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://webatlas.top/blog/best-free-note-taking-apps</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://webatlas.top/blog/free-seo-tools-for-small-websites</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://webatlas.top/blog/free-ui-design-tools</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://webatlas.top/blog/free-open-source-tools-you-can-self-host</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
 </urlset>
