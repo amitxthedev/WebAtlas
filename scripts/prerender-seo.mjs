@@ -7,7 +7,7 @@ const API = process.env.WEBATLAS_API || `${SITE}/api`;
 
 function esc(s='') { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function clean(s='') { return String(s || '').replace(/\s+/g,' ').trim(); }
-function truncate(s='', n=160) { s = clean(s); return s.length > n ? s.slice(0, n - 1).trimEnd() + 'â€¦' : s; }
+function truncate(s='', n=160) { s = clean(s); return s.length > n ? s.slice(0, n - 1).trimEnd() + '\u2026' : s; }
 
 async function getJson(url) {
   const res = await fetch(url);
@@ -134,7 +134,6 @@ function faqSchema(items) {
     { path: '/', title: 'Discover Useful Websites & Free Tools', description: 'Discover useful websites, free online tools, AI resources, digital communities, and hidden corners of the internet worth knowing.', jsonLd: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'WebAtlas', url: `${SITE}/`, potentialAction: { '@type': 'SearchAction', target: `${SITE}/search?q={search_term_string}`, 'query-input': 'required name=search_term_string' } }, { '@context': 'https://schema.org', '@type': 'WebPage', name: 'WebAtlas - The Internet, Better Discovered', url: `${SITE}/`, description: 'Discover useful websites, free online tools, AI resources, digital communities, and hidden corners of the internet worth knowing.', primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE}/og-image.png`, width: 1200, height: 630 } }, faqSchema(FAQS.home)] },
     { path: '/explore', title: 'Explore Free Resources', description: 'Browse curated websites, free tools, AI resources, and digital communities by category.' },
     { path: '/lists', title: 'Browse All Resources', description: 'Browse the full WebAtlas directory of useful websites, free tools, and curated resources.' },
-    { path: '/categories', title: 'Categories', description: 'Explore WebAtlas categories for free tools, AI resources, design assets, developer tools, and more.' },
     { path: '/collections', title: 'Curated Collections', description: 'Explore curated collections of the best free tools and websites on WebAtlas.' },
     { path: '/new', title: 'New Resources', description: 'See newly added websites and tools on WebAtlas.' },
     { path: '/trending', title: 'Trending Resources', description: 'Browse trending and popular resources on WebAtlas.' },
@@ -147,7 +146,6 @@ function faqSchema(items) {
     { path: '/terms', title: 'Terms of Service', description: 'WebAtlas terms of service.' },
     { path: '/cookies', title: 'Cookie Policy', description: 'WebAtlas cookie policy.' },
     { path: '/changelog', title: 'Changelog', description: 'See what is new and updated on WebAtlas.' },
-    { path: '/editorial-notes', title: 'Editorial Notes', description: 'Read WebAtlas editorial notes and curation principles.' },
     { path: '/search', title: 'Search Resources', description: 'Search useful websites, free tools, and curated resources on WebAtlas.' },
     { path: '/contributors', title: 'Contributors', description: 'Meet the WebAtlas contributors discovering and sharing useful free resources. See rankings and approved contributions.' },
     { path: '/blog', title: 'Blog - Free Tools Guides & Web Resources', description: 'Practical guides about free tools, AI tools, design resources, developer tools, and useful websites curated by WebAtlas.' },
@@ -236,7 +234,7 @@ function faqSchema(items) {
     const description = r.description || `Discover ${r.name} on WebAtlas.`;
     const jsonLd = [
       breadcrumb([{ name: 'Home', path: '/' }, { name: 'Resources', path: '/lists' }, { name: r.name, path: `/resource/${r.id}` }]),
-      { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: r.name, applicationCategory: r.category_label || 'WebApplication', operatingSystem: 'Web', url: r.url, description: clean(r.long_description || r.description || ''), offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', category: r.pricing || 'Free' } },
+      { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: r.name, applicationCategory: r.category_label || 'WebApplication', operatingSystem: 'Web', url: r.url, description: clean(r.long_description || r.description || ''), ...(/^free$/i.test(r.pricing || '') ? { offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', category: 'Free' } } : {}) },
       faqSchema([
         [`Is ${r.name} free?`, `${r.name} is listed as ${r.pricing || 'Free'} on WebAtlas.${r.pricing_detail ? ` ${r.pricing_detail}` : ''}`],
         [`What is ${r.name} used for?`, clean(r.long_description || r.description || `${r.name} is a useful web resource listed on WebAtlas.`)],

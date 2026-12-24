@@ -31,11 +31,11 @@ const add = (p, cf='weekly', pr='0.7', lm=now) => urls.push({ loc: `${SITE}${p}`
 
 add('/','daily','1.0'); add('/explore','daily','0.9'); add('/lists','daily','0.9');
 add('/new','daily','0.8'); add('/trending','daily','0.8'); add('/daily-discovery','daily','0.7');
-add('/categories','weekly','0.8'); add('/collections','weekly','0.8'); add('/communities','weekly','0.7');
+add('/collections','weekly','0.8'); add('/communities','weekly','0.7');
 add('/blog','daily','0.8');
 add('/about','monthly','0.4'); add('/contact','monthly','0.3'); add('/submit','monthly','0.4');
 add('/privacy','yearly','0.2'); add('/terms','yearly','0.2'); add('/cookies','yearly','0.2');
-add('/changelog','weekly','0.3'); add('/editorial-notes','monthly','0.3');
+add('/changelog','weekly','0.3');
 
 for (const cat of categories) { const id = cat.id || cat.slug; if (id && id !== 'all') add(`/categories/${encodeURIComponent(id)}`,'weekly','0.8'); }
 for (const col of collections) { const id = col.id || col.slug; if (id) add(`/collections/${encodeURIComponent(id)}`,'weekly','0.7'); }
