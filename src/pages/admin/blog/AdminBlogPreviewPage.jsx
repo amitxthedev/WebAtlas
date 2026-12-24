@@ -26,7 +26,7 @@ export default function AdminBlogPreviewPage() {
         <Link to={`/admin/blogs/${post.slug}/edit`} className="inline-flex items-center gap-xs px-md py-2 rounded-full bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md transition-colors whitespace-nowrap"><Pencil className="w-4 h-4" strokeWidth={1.5} /><span>Edit</span></Link>
       </>
     ) : null}>
-      {error && <div className="bg-badge-new/10 border border-badge-new/30 text-red-400 rounded-xl px-md py-sm font-body text-body-sm">{error}</div>}
+      {error && <div className="bg-badge-new/10 border border-badge-new/30 text-badge-new rounded-xl px-md py-sm font-body text-body-sm">{error}</div>}
       {!post && !error && <div className="bg-surface border border-border rounded-2xl p-lg font-mono text-mono-xs text-text-secondary">Loading...</div>}
       {post && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">

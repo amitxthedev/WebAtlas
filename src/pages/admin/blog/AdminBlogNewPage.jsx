@@ -55,7 +55,7 @@ export default function AdminBlogNewPage() {
       </>
     )}>
       <div className="space-y-md">
-        {error && <div className="bg-badge-new/10 border border-badge-new/30 text-red-400 rounded-xl px-md py-sm font-body text-body-sm">{error}</div>}
+        {error && <div className="bg-badge-new/10 border border-badge-new/30 text-badge-new rounded-xl px-md py-sm font-body text-body-sm">{error}</div>}
         <div className="flex sm:hidden flex-wrap items-center gap-xs">
           <button type="button" disabled={saving} onClick={() => save('draft')} className="px-md py-1.5 rounded-full border border-border bg-surface-elevated font-label text-label-md text-on-surface">Save Draft</button>
           <button type="button" disabled={saving} onClick={() => save(form.status || 'draft')} className="px-md py-1.5 rounded-full border border-border bg-surface font-label text-label-md text-verified">Save</button>

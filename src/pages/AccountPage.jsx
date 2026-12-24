@@ -68,33 +68,33 @@ export default function AccountPage() {
   }, [user, loginWithGoogle, navigate, from]);
 
   return (
-    <main>
+    <main className="bg-surface">
       <SEO title="Account" description="Your WebAtlas account." path="/account" noindex={true} />
-      <div>
-        <div className=" min-h-[60vh]">
+      <div className="border-t border-b border-dashed border-border/80 rounded-t-3xl bg-black">
+        <div className="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl py-2xl lg:py-3xl min-h-[60vh]">
           <nav aria-label="Breadcrumb" className="mb-lg">
-            <Link to="/" className="group inline-flex items-center gap-xs px-md py-1.5 rounded-full border border-border bg-surface text-on-surface-secondary hover:text-on-surface hover:border-text-muted font-label text-label-md transition-colors duration-[150ms]">
+            <Link to="/" className="group inline-flex items-center gap-xs px-md py-1.5 rounded-full border border-border bg-surface text-text-secondary hover:text-on-surface hover:border-text-muted font-label text-label-md transition-colors duration-[150ms]">
               <ArrowLeft className="w-3.5 h-3.5 transition-transform duration-[150ms] group-hover:-translate-x-0.5" strokeWidth={1.5} aria-hidden="true" />
               <span>Home</span>
             </Link>
           </nav>
 
           <div className="max-w-5xl">
-            <p className="font-mono text-mono-sm text-on-surface-secondary mb-sm">Account</p>
-            <h1 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface tracking-tight mb-md">
+            <p className="font-mono text-mono-xs text-primary uppercase tracking-wider mb-sm">Account</p>
+            <h1 className="font-display text-display-lg-mobile md:text-display-lg text-on-background tracking-tight mb-md">
               {user ? 'Your profile' : 'Sign in'}
             </h1>
-            <p className="font-body text-body-md text-on-surface-secondary mb-xl max-w-2xl">
+            <p className="font-body text-body-md text-text-secondary mb-xl max-w-2xl">
               {user ? 'Manage your WebAtlas account and quickly get back to your saved resources.' : 'Save resources and keep your personal index in one place.'}
             </p>
 
             {loading ? (
-              <div className="border border-dashed border-border/70 rounded-2xl bg-surface/30 p-xl">
-                <p className="font-mono text-mono-xs text-on-surface-secondary">Checking session...</p>
+              <div className="border border-dashed border-border/80 rounded-2xl bg-surface/30 p-xl">
+                <p className="font-mono text-mono-xs text-text-secondary">Checking session...</p>
               </div>
             ) : user ? (
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-lg items-start">
-                <div className="lg:col-span-7 border border-dashed border-border/70 rounded-2xl bg-surface/30 p-lg sm:p-xl">
+                <div className="lg:col-span-7 border border-dashed border-border/80 rounded-2xl bg-surface/30 p-lg sm:p-xl">
                   <div className="flex items-start gap-md">
                     {user.avatar_url ? (
                       <img src={user.avatar_url} alt={user.name || 'Profile'} className="w-16 h-16 rounded-full object-cover border border-border bg-surface-elevated shrink-0" referrerPolicy="no-referrer" />
@@ -105,15 +105,17 @@ export default function AccountPage() {
                     )}
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-sm flex-wrap">
-                        <p className="font-display text-headline-md text-on-surface truncate">{user.name || 'WebAtlas user'}</p>
-                <span className="font-mono text-mono-sm text-on-surface-secondary">{isAdmin ? 'Admin' : 'Member'}</span>
+                        <p className="font-display text-headline-md text-on-background truncate">{user.name || 'WebAtlas user'}</p>
+                        <span className={`font-mono text-mono-xs px-2 py-0.5 rounded-full border ${isAdmin ? 'text-primary border-primary/30 bg-primary/5' : 'text-text-secondary border-border bg-surface'}`}>
+                          {isAdmin ? 'Admin' : 'Member'}
+                        </span>
                       </div>
-                      <p className="font-body text-body-sm text-on-surface-secondary mt-1 break-all">{user.email}</p>
-                      <p className="font-mono text-mono-xs text-on-surface-secondary mt-3">Signed in with Google</p>
+                      <p className="font-body text-body-sm text-text-secondary mt-1 break-all">{user.email}</p>
+                      <p className="font-mono text-mono-xs text-text-muted mt-3">Signed in with Google</p>
                     </div>
                   </div>
 
-                  <div className="mt-xl pt-lg border-t border-dashed border-border/70 flex flex-wrap gap-sm">
+                  <div className="mt-xl pt-lg border-t border-dashed border-border/80 flex flex-wrap gap-sm">
                     <Link to="/saved" className="inline-flex items-center justify-center gap-xs h-10 px-md rounded-full border border-border bg-surface font-label text-label-md text-on-surface hover:border-text-muted transition-colors">
                       <Bookmark className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
                       <span>Saved resources</span>
@@ -127,7 +129,7 @@ export default function AccountPage() {
                         <span>Admin panel</span>
                       </Link>
                     )}
-                    <button type="button" onClick={logout} className="inline-flex items-center justify-center gap-xs h-10 px-md rounded-full bg-surface-elevated border border-border font-label text-label-md text-on-surface-secondary hover:text-on-surface hover:border-text-muted transition-colors">
+                    <button type="button" onClick={logout} className="inline-flex items-center justify-center gap-xs h-10 px-md rounded-full bg-surface-elevated border border-border font-label text-label-md text-text-secondary hover:text-on-surface hover:border-text-muted transition-colors">
                       <LogOut className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
                       <span>Sign out</span>
                     </button>
@@ -136,14 +138,14 @@ export default function AccountPage() {
 
                 <div className="lg:col-span-5 space-y-md">
                   <div className="rounded-2xl border border-border bg-surface p-lg">
-                    <p className="font-mono text-mono-sm text-on-surface-secondary mb-2">Your library</p>
+                    <p className="font-mono text-mono-xs text-text-muted uppercase tracking-wider mb-2">Your library</p>
                     <p className="font-display text-display-sm text-primary">{savedIds.length}</p>
-                    <p className="font-body text-body-sm text-on-surface-secondary mt-1">Saved {savedIds.length === 1 ? 'resource' : 'resources'} in your personal index.</p>
+                    <p className="font-body text-body-sm text-text-secondary mt-1">Saved {savedIds.length === 1 ? 'resource' : 'resources'} in your personal index.</p>
                     <Link to="/saved" className="inline-flex mt-md font-label text-label-md text-primary hover:underline underline-offset-4">Open saved resources</Link>
                   </div>
-                  <div className="rounded-2xl border border-dashed border-border/70 bg-surface/20 p-lg">
-                    <p className="font-mono text-mono-sm text-on-surface-secondary mb-2">Privacy</p>
-                    <p className="font-body text-body-sm text-on-surface-secondary leading-relaxed">
+                  <div className="rounded-2xl border border-dashed border-border/80 bg-surface/20 p-lg">
+                    <p className="font-mono text-mono-xs text-text-muted uppercase tracking-wider mb-2">Privacy</p>
+                    <p className="font-body text-body-sm text-text-secondary leading-relaxed">
                       WebAtlas uses Google Sign-In only to authenticate your account. You can manage cookie preferences anytime.
                     </p>
                     <div className="flex gap-md mt-md flex-wrap">
@@ -155,19 +157,19 @@ export default function AccountPage() {
               </div>
             ) : (
               <div className="max-w-md">
-                <div className="border border-dashed border-border/70 rounded-2xl bg-surface/30 p-lg sm:p-xl space-y-md">
+                <div className="border border-dashed border-border/80 rounded-2xl bg-surface/30 p-lg sm:p-xl space-y-md">
                   {!GOOGLE_CLIENT_ID && (
                     <div className="p-md rounded-xl bg-background border border-border">
                       <p className="font-label text-label-md text-on-surface">Google sign-in not configured</p>
-                      <p className="font-mono text-mono-xs text-on-surface-secondary mt-1">Set <span className="text-primary">VITE_GOOGLE_CLIENT_ID</span> to enable Google sign-in.</p>
+                      <p className="font-mono text-mono-xs text-text-secondary mt-1">Set <span className="text-primary">VITE_GOOGLE_CLIENT_ID</span> to enable Google sign-in.</p>
                     </div>
                   )}
                   <div className="flex justify-center min-h-[44px]" ref={btnRef} />
-                  {busy && <p className="font-mono text-mono-xs text-on-surface-secondary text-center">Signing in...</p>}
-                  {error && <p className="font-mono text-mono-xs text-red-400 text-center">{error}</p>}
-                  <p className="font-body text-body-sm text-on-surface-secondary text-center">Google One Tap may also appear automatically. You can use this button anytime as a fallback.</p>
+                  {busy && <p className="font-mono text-mono-xs text-text-secondary text-center">Signing in...</p>}
+                  {error && <p className="font-mono text-mono-xs text-badge-new text-center">{error}</p>}
+                  <p className="font-body text-body-sm text-text-muted text-center">Google One Tap may also appear automatically. You can use this button anytime as a fallback.</p>
                 </div>
-                <p className="font-body text-body-sm text-on-surface-secondary mt-lg text-center">
+                <p className="font-body text-body-sm text-text-muted mt-lg text-center">
                   Admin? <Link to="/admin/login" className="text-primary hover:underline underline-offset-4">Go to admin sign-in</Link>.
                 </p>
               </div>

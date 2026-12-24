@@ -1,50 +1,31 @@
-﻿@import "tailwindcss";
+@import "tailwindcss";
 
 @theme {
-  /* Stitch Showcase design tokens (source of truth) */
-  --color-section-ground: #050608;
-  --color-background: #08090D;
-  --color-on-background: #FAFAFA;
-  --color-surface: #08090D;
-  --color-on-surface: #FAFAFA;
-  --color-surface-secondary: #0E0E11;
-  --color-on-surface-secondary: #A1A1AA;
-  --color-surface-card: #121215;
-  --color-on-surface-card: #FAFAFA;
-  --color-surface-elevated: #18181B;
-  --color-on-surface-elevated: #FAFAFA;
-  --color-on-surface-muted: #71717A;
-  --color-ink-primary: #FAFAFA;
-  --color-on-ink-primary: #08090D;
-  --color-primary: #FAFAFA;
-  --color-on-primary: #08090D;
-  --color-primary-hover: #E4E4E7;
-  --color-electric-blue: #6384F7;
-  --color-on-electric-blue: #08090D;
-  --color-neon-cyan: #2DD4BF;
-  --color-on-neon-cyan: #08090D;
-  --color-emerald-accent: #10B981;
-  --color-on-emerald-accent: #08090D;
-  --color-accent-surface: #18181B;
-  --color-on-accent-surface: #6384F7;
+  --color-section-ground: #000000;
+  --color-background: #080A09;
+  --color-on-background: #F5F7F3;
+  --color-surface: #101310;
+  --color-on-surface: #F5F7F3;
+  --color-surface-elevated: #171C18;
+  --color-on-surface-elevated: #F5F7F3;
+  --color-primary: #B8F36B;
+  --color-on-primary: #080A09;
+  --color-primary-hover: #A4E653;
+  --color-accent-surface: #1B2617;
+  --color-on-accent-surface: #B8F36B;
   --color-badge-new: #DC2626;
   --color-on-badge-new: #FFFFFF;
-  --color-verified: #6384F7;
-  --color-text-secondary: #A1A1AA;
-  --color-text-muted: #71717A;
-  --color-border: #27272A;
-  --color-border-strong: #3F3F46;
-  --color-success: #22C55E;
-  --color-warning: #F59E0B;
-  --color-error: #EF4444;
+  --color-verified: #1D9BF0;
+  --color-text-secondary: #A3AAA3;
+  --color-text-muted: #747D75;
+  --color-border: #292F29;
 
   --radius-none: 0px;
-  --radius-xs: 2px;
   --radius-sm: 4px;
   --radius: 6px;
   --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
   --radius-2xl: 16px;
   --radius-3xl: 24px;
   --radius-full: 9999px;
@@ -57,17 +38,8 @@
   --spacing-xl: 32px;
   --spacing-2xl: 48px;
   --spacing-3xl: 64px;
-  --spacing-gutter-xs: 4px;
-  --spacing-gutter-sm: 8px;
-  --spacing-gutter-md: 12px;
-  --spacing-gutter-lg: 16px;
-  --spacing-gutter-xl: 24px;
-  --spacing-gutter-2xl: 32px;
-  --spacing-section-sm: 48px;
-  --spacing-section-lg: 72px;
-  --spacing-page-desktop: 48px;
-  --spacing-page-mobile: 16px;
 
+  /* Restore named max-width scale (spacing tokens above override these names in Tailwind v4) */
   --max-width-xs: 20rem;
   --max-width-sm: 24rem;
   --max-width-md: 28rem;
@@ -81,80 +53,59 @@
   --max-width-7xl: 80rem;
 
   --font-display: "Space Grotesk", sans-serif;
-  --font-headline: "Space Grotesk", sans-serif;
-  --font-accent: "Sora", sans-serif;
+  --font-headline: "Inter", sans-serif;
   --font-body: "Inter", sans-serif;
   --font-label: "Inter", sans-serif;
   --font-mono: "IBM Plex Mono", monospace;
 
-  --text-display-xl: 72px;
-  --text-display-xl--line-height: 74px;
-  --text-display-xl--letter-spacing: -2px;
+  --text-display-xl: 64px;
+  --text-display-xl--line-height: 68px;
+  --text-display-xl--letter-spacing: -1.8px;
   --text-display-xl--font-weight: 700;
-  --text-display-xl-mobile: 36px;
-  --text-display-xl-mobile--line-height: 40px;
-  --text-display-xl-mobile--letter-spacing: -0.8px;
+  --text-display-xl-mobile: 32px;
+  --text-display-xl-mobile--line-height: 36px;
+  --text-display-xl-mobile--letter-spacing: -0.9px;
   --text-display-xl-mobile--font-weight: 700;
-  --text-display-lg: 42px;
+  --text-display-lg: 44px;
   --text-display-lg--line-height: 48px;
-  --text-display-lg--letter-spacing: -0.9px;
+  --text-display-lg--letter-spacing: -1.1px;
   --text-display-lg--font-weight: 700;
   --text-display-lg-mobile: 28px;
-  --text-display-lg-mobile--line-height: 34px;
-  --text-display-lg-mobile--letter-spacing: -0.5px;
+  --text-display-lg-mobile--line-height: 32px;
+  --text-display-lg-mobile--letter-spacing: -0.6px;
   --text-display-lg-mobile--font-weight: 700;
-  --text-headline-lg: 36px;
-  --text-headline-lg--line-height: 42px;
-  --text-headline-lg--letter-spacing: -0.7px;
+  --text-headline-lg: 32px;
+  --text-headline-lg--line-height: 38px;
+  --text-headline-lg--letter-spacing: -0.6px;
   --text-headline-lg--font-weight: 600;
-  --text-headline-lg-mobile: 26px;
-  --text-headline-lg-mobile--line-height: 32px;
-  --text-headline-lg-mobile--letter-spacing: -0.4px;
-  --text-headline-lg-mobile--font-weight: 600;
-  --text-headline-md: 24px;
-  --text-headline-md--line-height: 30px;
-  --text-headline-md--letter-spacing: -0.4px;
+  --text-headline-md: 22px;
+  --text-headline-md--line-height: 28px;
+  --text-headline-md--letter-spacing: -0.3px;
   --text-headline-md--font-weight: 600;
-  --text-headline-sm: 20px;
-  --text-headline-sm--line-height: 26px;
-  --text-headline-sm--letter-spacing: -0.3px;
+  --text-headline-sm: 18px;
+  --text-headline-sm--line-height: 24px;
+  --text-headline-sm--letter-spacing: -0.2px;
   --text-headline-sm--font-weight: 600;
-  --text-accent-editorial: 22px;
-  --text-accent-editorial--line-height: 28px;
-  --text-accent-editorial--letter-spacing: -0.3px;
-  --text-accent-editorial--font-weight: 600;
-  --text-body-lg: 16px;
-  --text-body-lg--line-height: 25px;
+  --text-body-lg: 17px;
+  --text-body-lg--line-height: 27px;
   --text-body-lg--letter-spacing: -0.1px;
   --text-body-lg--font-weight: 400;
   --text-body-md: 15px;
   --text-body-md--line-height: 23px;
   --text-body-md--letter-spacing: 0px;
   --text-body-md--font-weight: 400;
-  --text-body-sm: 14px;
-  --text-body-sm--line-height: 20px;
+  --text-body-sm: 13px;
+  --text-body-sm--line-height: 19px;
   --text-body-sm--letter-spacing: 0px;
   --text-body-sm--font-weight: 400;
   --text-label-lg: 14px;
   --text-label-lg--line-height: 20px;
   --text-label-lg--letter-spacing: 0px;
-  --text-label-lg--font-weight: 600;
-  --text-label-md: 14px;
-  --text-label-md--line-height: 20px;
-  --text-label-md--letter-spacing: 0px;
+  --text-label-lg--font-weight: 500;
+  --text-label-md: 13px;
+  --text-label-md--line-height: 18px;
+  --text-label-md--letter-spacing: 0.1px;
   --text-label-md--font-weight: 500;
-  --text-label-sm: 12px;
-  --text-label-sm--line-height: 16px;
-  --text-label-sm--letter-spacing: 0.1px;
-  --text-label-sm--font-weight: 500;
-  --text-mono-md: 13px;
-  --text-mono-md--line-height: 18px;
-  --text-mono-md--letter-spacing: 0.2px;
-  --text-mono-md--font-weight: 500;
-  --text-mono-sm: 12px;
-  --text-mono-sm--line-height: 16px;
-  --text-mono-sm--letter-spacing: 0.5px;
-  --text-mono-sm--font-weight: 500;
   --text-mono-xs: 12px;
   --text-mono-xs--line-height: 14px;
   --text-mono-xs--letter-spacing: 0.6px;
@@ -171,15 +122,15 @@
   }
 
   html {
-    background: #08090D;
+    background: #080A09;
     overflow-x: hidden;
   }
 
   body {
     margin: 0;
     min-width: 320px;
-    background: #08090D;
-    color: #FAFAFA;
+    background: #080A09;
+    color: #F5F7F3;
     font-family: "Inter", sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -237,8 +188,8 @@
   }
 
   ::selection {
-    background: #6384F7;
-    color: #08090D;
+    background: #B8F36B;
+    color: #080A09;
   }
 }
 
@@ -283,6 +234,7 @@
   }
 }
 
+
 /* hide scrollbars */
 * {
   -ms-overflow-style: none;
@@ -291,6 +243,9 @@
 *::-webkit-scrollbar {
   display: none;
 }
+
+
+
 
 /* scroll animations */
 .reveal {
@@ -330,9 +285,10 @@
   .reveal, .reveal.is-visible, .stack-card, .scroll-float { transition: none !important; transform: none !important; filter: none !important; opacity: 1 !important; animation: none !important; }
 }
 
+
 /* animated gradient text */
 .text-gradient-animated {
-  background: linear-gradient(90deg, #FAFAFA 0%, #6384F7 35%, #2DD4BF 65%, #FAFAFA 100%);
+  background: linear-gradient(90deg, #ffffff 0%, #d4ff5e 35%, #ffffff 65%, #d4ff5e 100%);
   background-size: 220% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -347,12 +303,12 @@
 
 @keyframes routebar { 0% { transform: translateX(-100%); width: 30%; } 60% { width: 50%; } 100% { transform: translateX(260%); width: 40%; } }
 
+
 /* Accessibility: visible keyboard focus */
 :where(a, button, input, select, textarea, [role="button"]):focus-visible {
-  outline: 2px solid #6384F7;
+  outline: 2px solid #B8F36B;
   outline-offset: 2px;
 }
 :where(a, button, [role="button"]):focus:not(:focus-visible) {
   outline: none;
 }
-

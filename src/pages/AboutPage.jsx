@@ -33,63 +33,63 @@ export default function AboutPage() {
   const collectionCount = collections.length;
 
   return (
-    <main>
+    <main className="bg-surface">
       <SEO title="About WebAtlas" description="Learn how WebAtlas curates useful websites, free tools, and digital resources." path="/about" noindex={false} />
-      <div>
-        <div className="">
+      <div className="border-t border-b border-dashed border-border/80 rounded-t-3xl bg-black">
+        <div className="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl py-2xl lg:py-3xl">
           <nav aria-label="Breadcrumb" className="mb-lg">
-            <Link to="/" className="group inline-flex items-center gap-xs px-md py-1.5 rounded-full border border-border bg-surface text-on-surface-secondary hover:text-on-surface hover:border-text-muted font-label text-label-md transition-colors duration-[150ms]">
+            <Link to="/" className="group inline-flex items-center gap-xs px-md py-1.5 rounded-full border border-border bg-surface text-text-secondary hover:text-on-surface hover:border-text-muted font-label text-label-md transition-colors duration-[150ms]">
               <ArrowLeft className="w-3.5 h-3.5 transition-transform duration-[150ms] group-hover:-translate-x-0.5" strokeWidth={1.5} aria-hidden="true" />
               <span>Home</span>
             </Link>
           </nav>
 
           <div className="max-w-3xl space-y-md mb-2xl">
-            <p className="font-mono text-mono-sm text-on-surface-secondary">About WebAtlas</p>
-            <h1 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface tracking-tight text-balance">
+            <p className="font-mono text-mono-xs text-primary uppercase tracking-wider">About WebAtlas</p>
+            <h1 className="font-display text-display-lg-mobile md:text-display-lg text-on-background tracking-tight text-balance">
               A better way to find useful websites.
             </h1>
-            <p className="font-body text-body-lg text-on-surface-secondary text-pretty max-w-2xl">
+            <p className="font-body text-body-lg text-text-secondary text-pretty max-w-2xl">
               WebAtlas is a curated directory of websites, tools, and communities. We add the kind of links worth keeping — the ones you bookmark, share with a friend, or come back to later.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-px bg-border/60 border border-dashed border-border/70 rounded-2xl overflow-hidden mb-2xl">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-px bg-border/60 border border-dashed border-border/80 rounded-2xl overflow-hidden mb-2xl">
             <div className="bg-surface p-lg">
               <p className="font-display text-display-sm text-primary">{resourceCount || '—'}</p>
-              <p className="font-mono text-mono-xs text-on-surface-secondary mt-1 uppercase tracking-wider">Resources indexed</p>
+              <p className="font-mono text-mono-xs text-text-secondary mt-1 uppercase tracking-wider">Resources indexed</p>
             </div>
             <div className="bg-surface p-lg">
               <p className="font-display text-display-sm text-primary">{categoryCount || '—'}</p>
-              <p className="font-mono text-mono-xs text-on-surface-secondary mt-1 uppercase tracking-wider">Categories</p>
+              <p className="font-mono text-mono-xs text-text-secondary mt-1 uppercase tracking-wider">Categories</p>
             </div>
             <div className="bg-surface p-lg">
               <p className="font-display text-display-sm text-primary">{collectionCount || '—'}</p>
-              <p className="font-mono text-mono-xs text-on-surface-secondary mt-1 uppercase tracking-wider">Curated collections</p>
+              <p className="font-mono text-mono-xs text-text-secondary mt-1 uppercase tracking-wider">Curated collections</p>
             </div>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-xl mb-2xl">
             <div className="lg:col-span-5 space-y-sm">
-              <h2 className="font-headline text-headline-sm text-on-surface tracking-tight">Why this exists</h2>
+              <h2 className="font-display text-headline-lg text-on-background tracking-tight">Why this exists</h2>
             </div>
             <div className="lg:col-span-7 space-y-md">
-              <p className="font-body text-body-md text-on-surface-secondary leading-relaxed">
+              <p className="font-body text-body-md text-text-secondary leading-relaxed">
                 The web has a lot of great tools and small websites, but they’re easy to miss. Search results are noisy, feeds move fast, and good projects get buried.
               </p>
-              <p className="font-body text-body-md text-on-surface-secondary leading-relaxed">
+              <p className="font-body text-body-md text-text-secondary leading-relaxed">
                 WebAtlas keeps a curated index of resources that are practical and worth your time. Each listing includes a short note so you can decide quickly whether it’s useful for you.
               </p>
-              <p className="font-body text-body-md text-on-surface-secondary leading-relaxed">
+              <p className="font-body text-body-md text-text-secondary leading-relaxed">
                 It’s a public collection of good links — organized by category, easy to browse, and free to use.
               </p>
             </div>
           </div>
 
-          <div className="border-t border-dashed border-border/70 pt-2xl mb-2xl">
+          <div className="border-t border-dashed border-border/80 pt-2xl mb-2xl">
             <div className="max-w-xl space-y-xs mb-xl">
-              <p className="font-mono text-mono-sm text-on-surface-secondary">Our principles</p>
-              <h2 className="font-headline text-headline-sm text-on-surface tracking-tight">What we care about</h2>
+              <p className="font-mono text-mono-xs text-primary uppercase tracking-wider">Our principles</p>
+              <h2 className="font-display text-headline-lg text-on-background tracking-tight">What we care about</h2>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-lg">
               {principles.map((p) => {
@@ -100,17 +100,17 @@ export default function AboutPage() {
                       <Icon className="w-5 h-5" strokeWidth={1.5} aria-hidden="true" />
                     </div>
                     <h3 className="font-display text-headline-sm text-on-surface">{p.title}</h3>
-                    <p className="font-body text-body-sm text-on-surface-secondary leading-relaxed">{p.body}</p>
+                    <p className="font-body text-body-sm text-text-secondary leading-relaxed">{p.body}</p>
                   </article>
                 );
               })}
             </div>
           </div>
 
-          <div className="border border-dashed border-border/70 rounded-2xl bg-surface/30 p-lg sm:p-xl flex flex-col md:flex-row md:items-center justify-between gap-lg">
+          <div className="border border-dashed border-border/80 rounded-2xl bg-surface/30 p-lg sm:p-xl flex flex-col md:flex-row md:items-center justify-between gap-lg">
             <div className="space-y-xs max-w-xl">
-              <h2 className="font-display text-headline-md text-on-surface tracking-tight">Know a site worth adding?</h2>
-              <p className="font-body text-body-md text-on-surface-secondary">We welcome suggestions from the community. If a resource is useful and thoughtfully made, we want to see it.</p>
+              <h2 className="font-display text-headline-md text-on-background tracking-tight">Know a site worth adding?</h2>
+              <p className="font-body text-body-md text-text-secondary">We welcome suggestions from the community. If a resource is useful and thoughtfully made, we want to see it.</p>
             </div>
             <div className="flex items-center gap-sm shrink-0">
               <Link to="/submit" className="group inline-flex items-center gap-sm bg-primary text-on-primary hover:bg-primary-hover pl-md pr-1.5 py-1.5 rounded-full font-label text-label-md shadow-[inset_0_1px_0_rgba(255,255,255,0.45)] transition-all duration-[150ms]">

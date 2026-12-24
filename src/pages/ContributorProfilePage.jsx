@@ -101,7 +101,9 @@ export default function ContributorProfilePage() {
                     <p className="font-['IBM_Plex_Mono'] text-[11px] tracking-[0.2em] uppercase text-[#B8F36B] mb-3">Contributor</p>
                     <h1 className="font-['Space_Grotesk'] text-3xl md:text-5xl text-[#F5F7F3] tracking-tight">{item.name}</h1>
                     <div className="mt-4 flex flex-wrap items-center gap-3">
-                      <span className="inline-flex items-center gap-1.5 font-['IBM_Plex_Mono'] text-[11px] text-[#A3AAA3]"><Icon className="w-3 h-3" />{item.badge?.name || 'Explorer'}</span>
+                      <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 border border-dashed font-['IBM_Plex_Mono'] text-[10px] tracking-[0.08em] uppercase ${badgeTone(item.badge?.tone)}`}>
+                        <Icon className="w-3 h-3" />{item.badge?.name || 'Explorer'}
+                      </span>
                       {item.joined_at && (
                         <span className="inline-flex items-center gap-1.5 font-['IBM_Plex_Mono'] text-[11px] text-[#A3AAA3] tabular-nums">
                           <Calendar className="w-3.5 h-3.5 text-[#747D75]" />Joined {fmtDate(item.joined_at)}

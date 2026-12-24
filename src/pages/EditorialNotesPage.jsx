@@ -62,35 +62,35 @@ export default function EditorialNotesPage() {
   const [openId, setOpenId] = useState(notes[0]?.id || null);
 
   return (
-    <main>
+    <main className="bg-surface">
       <SEO title="Editorial Notes" description="Read WebAtlas editorial notes and curation principles." path="/editorial-notes" noindex={false} />
-      <div>
-        <div className="">
+      <div className="border-t border-b border-dashed border-border/80 rounded-t-3xl bg-black">
+        <div className="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl py-2xl lg:py-3xl">
           <nav aria-label="Breadcrumb" className="mb-lg">
-            <Link to="/" className="group inline-flex items-center gap-xs px-md py-1.5 rounded-full border border-border bg-surface text-on-surface-secondary hover:text-on-surface hover:border-text-muted font-label text-label-md transition-colors duration-[150ms]">
+            <Link to="/" className="group inline-flex items-center gap-xs px-md py-1.5 rounded-full border border-border bg-surface text-text-secondary hover:text-on-surface hover:border-text-muted font-label text-label-md transition-colors duration-[150ms]">
               <ArrowLeft className="w-3.5 h-3.5 transition-transform duration-[150ms] group-hover:-translate-x-0.5" strokeWidth={1.5} aria-hidden="true" />
               <span>Home</span>
             </Link>
           </nav>
 
           <div className="max-w-3xl space-y-md mb-2xl">
-            <p className="font-mono text-mono-sm text-on-surface-secondary inline-flex items-center gap-xs">
+            <p className="font-mono text-mono-xs text-primary uppercase tracking-wider inline-flex items-center gap-xs">
               <PenLine className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
               <span>Editorial Notes</span>
             </p>
-            <h1 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface tracking-tight text-balance">
+            <h1 className="font-display text-display-lg-mobile md:text-display-lg text-on-background tracking-tight text-balance">
               Notes on curation, discovery, and the web.
             </h1>
-            <p className="font-body text-body-lg text-on-surface-secondary text-pretty max-w-2xl">
+            <p className="font-body text-body-lg text-text-secondary text-pretty max-w-2xl">
               Short essays and updates from the WebAtlas editorial desk.
             </p>
           </div>
 
-          <div className="max-w-4xl border border-dashed border-border/70 rounded-2xl overflow-hidden bg-surface/20">
+          <div className="max-w-4xl border border-dashed border-border/80 rounded-2xl overflow-hidden bg-surface/20">
             {notes.map((note, idx) => {
               const open = openId === note.id;
               return (
-                <article key={note.id} className={`${idx !== notes.length - 1 ? 'border-b border-dashed border-border/70' : ''}`}>
+                <article key={note.id} className={`${idx !== notes.length - 1 ? 'border-b border-dashed border-border/80' : ''}`}>
                   <button
                     type="button"
                     onClick={() => setOpenId(open ? null : note.id)}
@@ -101,17 +101,17 @@ export default function EditorialNotesPage() {
                     <div className="flex items-start justify-between gap-md">
                       <div className="space-y-sm min-w-0">
                         <div className="flex items-center gap-sm flex-wrap">
-                          <span className="font-mono text-mono-sm text-on-surface-secondary">{note.tag}</span>
-                          <span className="font-mono text-mono-xs text-on-surface-secondary">{note.date}</span>
-                          <span className="inline-flex items-center gap-1 font-mono text-mono-xs text-on-surface-secondary">
+                          <span className="font-mono text-mono-xs text-primary uppercase tracking-wider">{note.tag}</span>
+                          <span className="font-mono text-mono-xs text-text-muted">{note.date}</span>
+                          <span className="inline-flex items-center gap-1 font-mono text-mono-xs text-text-muted">
                             <Clock className="w-3 h-3" strokeWidth={1.5} aria-hidden="true" />
                             {note.readTime}
                           </span>
                         </div>
-                        <h2 className="font-display text-headline-md text-on-surface tracking-tight">{note.title}</h2>
-                        <p className="font-body text-body-md text-on-surface-secondary max-w-2xl">{note.excerpt}</p>
+                        <h2 className="font-display text-headline-md text-on-background tracking-tight">{note.title}</h2>
+                        <p className="font-body text-body-md text-text-secondary max-w-2xl">{note.excerpt}</p>
                       </div>
-                      <span className={`mt-1 shrink-0 w-8 h-8 rounded-full border border-border bg-surface flex items-center justify-center text-on-surface-secondary transition-transform duration-[150ms] ${open ? 'rotate-90' : ''}`} aria-hidden="true">
+                      <span className={`mt-1 shrink-0 w-8 h-8 rounded-full border border-border bg-surface flex items-center justify-center text-text-secondary transition-transform duration-[150ms] ${open ? 'rotate-90' : ''}`} aria-hidden="true">
                         <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
                       </span>
                     </div>
@@ -120,7 +120,7 @@ export default function EditorialNotesPage() {
                     <div id={`note-${note.id}`} className="px-lg sm:px-xl pb-lg sm:pb-xl -mt-1">
                       <div className="max-w-2xl space-y-md border-t border-dashed border-border/60 pt-md">
                         {note.body.map((para) => (
-                          <p key={para} className="font-body text-body-md text-on-surface-secondary leading-relaxed">{para}</p>
+                          <p key={para} className="font-body text-body-md text-text-secondary leading-relaxed">{para}</p>
                         ))}
                       </div>
                     </div>
@@ -130,10 +130,10 @@ export default function EditorialNotesPage() {
             })}
           </div>
 
-          <div className="max-w-4xl mt-xl border border-dashed border-border/70 rounded-2xl bg-surface/30 p-lg sm:p-xl flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+          <div className="max-w-4xl mt-xl border border-dashed border-border/80 rounded-2xl bg-surface/30 p-lg sm:p-xl flex flex-col sm:flex-row sm:items-center justify-between gap-md">
             <div>
               <p className="font-label text-label-lg text-on-surface">Have a resource we should feature?</p>
-              <p className="font-body text-body-sm text-on-surface-secondary mt-1">The best editorial picks start as community suggestions.</p>
+              <p className="font-body text-body-sm text-text-secondary mt-1">The best editorial picks start as community suggestions.</p>
             </div>
             <Link to="/submit" className="group inline-flex items-center gap-sm bg-primary text-on-primary hover:bg-primary-hover pl-md pr-1.5 py-1.5 rounded-full font-label text-label-md shadow-[inset_0_1px_0_rgba(255,255,255,0.45)] transition-all duration-[150ms] self-start sm:self-auto">
               <span>Submit a resource</span>

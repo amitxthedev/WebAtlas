@@ -12,14 +12,10 @@ export default function MainLayout() {
 
   return (
     <ConsentProvider>
-      <div className="min-h-screen bg-surface text-on-surface font-body antialiased relative overflow-x-hidden">
-        <div aria-hidden="true" className="pointer-events-none fixed inset-0 overflow-hidden z-0">
-          <div className="absolute -top-32 left-1/4 w-[520px] h-[520px] rounded-full bg-electric-blue/10 blur-[140px]" />
-          <div className="absolute top-1/3 right-1/6 w-[440px] h-[440px] rounded-full bg-neon-cyan/5 blur-[140px]" />
-        </div>
+      <div className="min-h-screen bg-background text-on-background font-body antialiased">
         <RouteLoadingBar />
         <Navbar />
-        <div className="pt-16 relative z-10">
+        <div className="pt-16">
           <Outlet />
         </div>
         {!hideFooter && <Footer />}

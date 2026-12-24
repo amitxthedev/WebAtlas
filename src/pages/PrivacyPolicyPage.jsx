@@ -67,33 +67,33 @@ const sections = [
 
 export default function PrivacyPolicyPage() {
   return (
-    <main>
+    <main className="bg-surface">
       <SEO title="Privacy Policy" description="WebAtlas privacy policy." path="/privacy" noindex={false} />
-      <div>
-        <div className="">
+      <div className="border-t border-b border-dashed border-border/80 rounded-t-3xl bg-black">
+        <div className="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl py-2xl lg:py-3xl">
           <nav aria-label="Breadcrumb" className="mb-lg">
-            <Link to="/" className="group inline-flex items-center gap-xs px-md py-1.5 rounded-full border border-border bg-surface text-on-surface-secondary hover:text-on-surface hover:border-text-muted font-label text-label-md transition-colors duration-[150ms]">
+            <Link to="/" className="group inline-flex items-center gap-xs px-md py-1.5 rounded-full border border-border bg-surface text-text-secondary hover:text-on-surface hover:border-text-muted font-label text-label-md transition-colors duration-[150ms]">
               <ArrowLeft className="w-3.5 h-3.5 transition-transform duration-[150ms] group-hover:-translate-x-0.5" strokeWidth={1.5} aria-hidden="true" />
               <span>Home</span>
             </Link>
           </nav>
 
           <div className="max-w-3xl mb-xl space-y-md">
-            <p className="font-mono text-mono-sm text-on-surface-secondary">Legal</p>
-            <h1 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface tracking-tight">Privacy Policy</h1>
-            <p className="font-body text-body-md text-on-surface-secondary max-w-2xl">
+            <p className="font-mono text-mono-xs text-primary uppercase tracking-wider">Legal</p>
+            <h1 className="font-display text-display-lg-mobile md:text-display-lg text-on-background tracking-tight">Privacy Policy</h1>
+            <p className="font-body text-body-md text-text-secondary max-w-2xl">
               How WebAtlas handles information when you browse, sign in, or submit a resource.
             </p>
-            <p className="font-mono text-mono-xs text-on-surface-secondary">Last updated: December 19, 2026</p>
+            <p className="font-mono text-mono-xs text-text-muted">Last updated: December 19, 2026</p>
           </div>
 
-          <div className="max-w-3xl space-y-0 border border-dashed border-border/70 rounded-2xl overflow-hidden bg-surface/20">
+          <div className="max-w-3xl space-y-0 border border-dashed border-border/80 rounded-2xl overflow-hidden bg-surface/20">
             {sections.map((section, idx) => (
-              <section key={section.title} className={`p-lg sm:p-xl ${idx !== sections.length - 1 ? 'border-b border-dashed border-border/70' : ''}`}>
-                <h2 className="font-display text-headline-sm text-on-surface mb-sm">{section.title}</h2>
+              <section key={section.title} className={`p-lg sm:p-xl ${idx !== sections.length - 1 ? 'border-b border-dashed border-border/80' : ''}`}>
+                <h2 className="font-display text-headline-sm text-on-background mb-sm">{section.title}</h2>
                 <div className="space-y-sm">
                   {section.body.map((para) => (
-                    <p key={para} className="font-body text-body-sm text-on-surface-secondary leading-relaxed">{para}</p>
+                    <p key={para} className="font-body text-body-sm text-text-secondary leading-relaxed">{para}</p>
                   ))}
                 </div>
               </section>
